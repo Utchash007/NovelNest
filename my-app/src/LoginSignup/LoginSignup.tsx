@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./loginstyle.css";
 import { useAuth } from "../AuthContext";
+import { account } from "../appwrite";
 
 const LoginSignup: React.FC = () => {
   const [isActive, setIsActive] = useState(false);
@@ -11,9 +12,20 @@ const LoginSignup: React.FC = () => {
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const [showForgot, setShowForgot] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
+  const [forgotLoading, setForgotLoading] = useState(false);
 
   const navigate = useNavigate();
-  const { login, register } = useAuth();
+  const { isAuthenticated, login, register } = useAuth();
+
+  // Redirect authenticated users away from login page
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/", { replace: true });
+    }
+  }, [isAuthenticated, navigate]);
 
   const handleLoginSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -27,6 +39,31 @@ const LoginSignup: React.FC = () => {
       navigate("/");
     } else {
       setErrorMsg("Invalid credentials. Please try again.");
+    }
+  };
+
+  const handleForgotSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setErrorMsg("");
+    setSuccessMsg("");
+
+    if (!forgotEmail) {
+      setErrorMsg("Please enter your email address.");
+      return;
+    }
+
+    setForgotLoading(true);
+    try {
+      // Call Appwrite Client SDK to send recovery email
+      await account.createRecovery({
+        email: forgotEmail,
+        url: `${window.location.origin}/reset-password`,
+      });
+      setSuccessMsg("Recovery email sent! Check your inbox.");
+    } catch (err: any) {
+      setErrorMsg(err.message || "Failed to request password recovery.");
+    } finally {
+      setForgotLoading(false);
     }
   };
 
@@ -84,24 +121,47 @@ const LoginSignup: React.FC = () => {
           </div>
 
           <div className="form-container sign-in">
-            <form onSubmit={handleLoginSubmit}>
-              <h1>Sign In</h1>
-              {errorMsg && <p className="error-text" style={{ color: "red", fontSize: "14px" }}>{errorMsg}</p>}
-              <input
-                type="email"
-                placeholder="Email"
-                value={loginEmail}
-                onChange={(e) => setLoginEmail(e.target.value)}
-              />
-              <input
-                type="password"
-                placeholder="Password"
-                value={loginPassword}
-                onChange={(e) => setLoginPassword(e.target.value)}
-              />
-              <a href="#">Forget Your Password?</a>
-              <button type="submit">Sign In</button>
-            </form>
+            {showForgot ? (
+              <form onSubmit={handleForgotSubmit}>
+                <h1>Forgot Password</h1>
+                {errorMsg && <p className="error-text" style={{ color: "red", fontSize: "14px" }}>{errorMsg}</p>}
+                {successMsg && <p className="success-text" style={{ color: "green", fontSize: "14px" }}>{successMsg}</p>}
+                <input
+                  type="email"
+                  placeholder="Enter your Email"
+                  value={forgotEmail}
+                  onChange={(e) => setForgotEmail(e.target.value)}
+                  disabled={forgotLoading}
+                />
+                <button type="submit" disabled={forgotLoading}>
+                  {forgotLoading ? "Sending..." : "Send Reset Link"}
+                </button>
+                <a href="#" onClick={(e) => { e.preventDefault(); setShowForgot(false); setErrorMsg(""); setSuccessMsg(""); }}>
+                  Back to Sign In
+                </a>
+              </form>
+            ) : (
+              <form onSubmit={handleLoginSubmit}>
+                <h1>Sign In</h1>
+                {errorMsg && <p className="error-text" style={{ color: "red", fontSize: "14px" }}>{errorMsg}</p>}
+                <input
+                  type="email"
+                  placeholder="Email"
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                />
+                <input
+                  type="password"
+                  placeholder="Password"
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                />
+                <a href="#" onClick={(e) => { e.preventDefault(); setShowForgot(true); setErrorMsg(""); setSuccessMsg(""); }}>
+                  Forget Your Password?
+                </a>
+                <button type="submit">Sign In</button>
+              </form>
+            )}
           </div>
 
           <div className="toggle-container">

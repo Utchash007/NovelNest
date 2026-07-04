@@ -63,14 +63,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = useCallback(async (email: string, password: string) => {
     try {
       setIsLoading(true);
+      // Clear any stale Appwrite session before creating a new one
+      // This prevents "user_session_already_exists" (Appwrite 401)
+      try { await account.deleteSession("current"); } catch { /* no existing session — safe to ignore */ }
       await account.createEmailPasswordSession(email, password);
       await fetchProfile();
-      setIsLoading(false);
       return true;
     } catch (error) {
       console.error("Login failed:", error);
-      setIsLoading(false);
       return false;
+    } finally {
+      setIsLoading(false);
     }
   }, []);
 
@@ -79,25 +82,33 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setIsLoading(true);
       const response = await api.post("/api/auth/register", { email, password, name });
       if (response.status === 201 || response.status === 200) {
+        // Clear any stale Appwrite session before creating a new one
+        try { await account.deleteSession("current"); } catch { /* ignore */ }
         await account.createEmailPasswordSession(email, password);
         await fetchProfile();
-        setIsLoading(false);
         return true;
       }
-      setIsLoading(false);
       return false;
     } catch (error) {
       console.error("Registration failed:", error);
-      setIsLoading(false);
       return false;
+    } finally {
+      setIsLoading(false);
     }
   }, []);
 
   const logout = useCallback(async () => {
     try {
       setIsLoading(true);
-      await account.deleteSession("current");
-      await api.post("/api/auth/logout").catch(() => {});
+      // Try deleting just the current session first
+      try {
+        await account.deleteSession("current");
+      } catch {
+        // If that fails, nuke ALL sessions as a fallback
+        try { await account.deleteSessions(); } catch { /* truly offline — ignore */ }
+      }
+      // Best-effort backend logout (non-blocking)
+      api.post("/api/auth/logout").catch(() => {});
     } catch (error) {
       console.error("Logout warning:", error);
     } finally {

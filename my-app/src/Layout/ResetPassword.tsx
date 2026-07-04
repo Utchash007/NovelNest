@@ -45,6 +45,10 @@ const ResetPassword: React.FC = () => {
     try {
       await account.updateRecovery({ userId, secret, password });
       setSuccessMsg("Password has been reset successfully.");
+      setSuccessMsg("Password reset successfully! Redirecting to login...");
+      setTimeout(() => {
+        navigate("/login");
+      }, 3000);
     } catch (err: any) {
       setErrorMsg(err.message || "Failed to reset password. Please try again.");
     } finally {
@@ -119,6 +123,35 @@ const ResetPassword: React.FC = () => {
               </button>
             </form>
           )}
+          <form onSubmit={handleResetSubmit}>
+            <h1>Reset Password</h1>
+            <p style={{ color: "#666", fontSize: "14px", marginBottom: "20px" }}>
+              Enter your new secure password below.
+            </p>
+            {errorMsg && <p style={{ color: "red", fontSize: "14px", marginBottom: "15px" }}>{errorMsg}</p>}
+            {successMsg && <p style={{ color: "green", fontSize: "14px", marginBottom: "15px" }}>{successMsg}</p>}
+            
+            <input
+              type="password"
+              placeholder="New Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={loading || !!successMsg}
+              style={{ width: "100%", padding: "10px", margin: "8px 0" }}
+            />
+            <input
+              type="password"
+              placeholder="Confirm New Password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              disabled={loading || !!successMsg}
+              style={{ width: "100%", padding: "10px", margin: "8px 0" }}
+            />
+            
+            <button type="submit" disabled={loading || !!successMsg} style={{ marginTop: "20px" }}>
+              {loading ? "Resetting..." : "Update Password"}
+            </button>
+          </form>
         </div>
       </div>
     </div>

@@ -16,6 +16,7 @@ const AllNovels = lazy(() => import("./Layout/AllNovels"));
 const AdvSearchResultLayout = lazy(() => import("./Layout/AdvSearchResultLayout"));
 const Bookmark = lazy(() => import("./Layout/Bookmark"));
 const NotFound = lazy(() => import("./Layout/NotFound"));
+const ResetPassword = lazy(() => import("./Layout/ResetPassword"));
 const ProtectedRoute = lazy(() => import("./PrivateRouter"));
 
 const LoadingFallback = () => (
@@ -46,6 +47,7 @@ const App: React.FC = () => {
             <Route path="/search/advanced" element={<AdvSearchResultLayout />} />
             <Route path="/bookmarks" element={<Bookmark />} />
           </Route>
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/login" element={<LoginSignup />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -5,6 +5,7 @@ import { account } from "../appwrite";
 const ResetPassword: React.FC = () => {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
   const [loading, setLoading] = useState(false);
@@ -43,6 +44,7 @@ const ResetPassword: React.FC = () => {
     setLoading(true);
     try {
       await account.updateRecovery({ userId, secret, password });
+      setSuccessMsg("Password has been reset successfully.");
       setSuccessMsg("Password reset successfully! Redirecting to login...");
       setTimeout(() => {
         navigate("/login");
@@ -58,6 +60,69 @@ const ResetPassword: React.FC = () => {
     <div className="loginWrap">
       <div className="container" style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
         <div className="form-container" style={{ width: "100%", padding: "40px" }}>
+          {successMsg ? (
+            <div style={{ textAlign: "center" }}>
+              <h1 style={{ color: "green", marginBottom: "20px" }}>Success</h1>
+              <p style={{ fontSize: "16px", marginBottom: "30px", color: "#333" }}>{successMsg}</p>
+              <button 
+                onClick={() => navigate("/login")} 
+                style={{ 
+                  padding: "12px 24px", 
+                  backgroundColor: "#4CAF50", 
+                  color: "white", 
+                  border: "none", 
+                  borderRadius: "4px", 
+                  cursor: "pointer",
+                  fontSize: "16px",
+                  fontWeight: "bold"
+                }}
+              >
+                Go to Login
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleResetSubmit}>
+              <h1>Reset Password</h1>
+              <p style={{ color: "#666", fontSize: "14px", marginBottom: "20px" }}>
+                Enter your new secure password below.
+              </p>
+              {errorMsg && <p style={{ color: "red", fontSize: "14px", marginBottom: "15px" }}>{errorMsg}</p>}
+              
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="New Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
+                style={{ width: "100%", padding: "10px", margin: "8px 0" }}
+              />
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Confirm New Password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                disabled={loading}
+                style={{ width: "100%", padding: "10px", margin: "8px 0" }}
+              />
+
+              <div style={{ display: "flex", alignItems: "center", margin: "10px 0", cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  id="show-password-checkbox"
+                  checked={showPassword}
+                  onChange={() => setShowPassword(!showPassword)}
+                  style={{ marginRight: "8px", width: "auto" }}
+                />
+                <label htmlFor="show-password-checkbox" style={{ fontSize: "14px", userSelect: "none", cursor: "pointer", color: "#666" }}>
+                  Show Password
+                </label>
+              </div>
+              
+              <button type="submit" disabled={loading} style={{ marginTop: "20px", width: "100%" }}>
+                {loading ? "Resetting..." : "Update Password"}
+              </button>
+            </form>
+          )}
           <form onSubmit={handleResetSubmit}>
             <h1>Reset Password</h1>
             <p style={{ color: "#666", fontSize: "14px", marginBottom: "20px" }}>

@@ -63,12 +63,12 @@ const ResetPassword: React.FC = () => {
           {successMsg ? (
             <div style={{ textAlign: "center" }}>
               <h1 style={{ color: "green", marginBottom: "20px" }}>Success</h1>
-              <p style={{ fontSize: "16px", marginBottom: "30px", color: "#333" }}>{successMsg}</p>
+              <p style={{ fontSize: "16px", marginBottom: "30px", color: "var(--color-ink-2)" }}>{successMsg}</p>
               <button 
                 onClick={() => navigate("/login")} 
                 style={{ 
                   padding: "12px 24px", 
-                  backgroundColor: "#4CAF50", 
+                  backgroundColor: "var(--color-success)", 
                   color: "white", 
                   border: "none", 
                   borderRadius: "4px", 
@@ -83,7 +83,7 @@ const ResetPassword: React.FC = () => {
           ) : (
             <form onSubmit={handleResetSubmit}>
               <h1>Reset Password</h1>
-              <p style={{ color: "#666", fontSize: "14px", marginBottom: "20px" }}>
+              <p style={{ color: "var(--color-muted)", fontSize: "14px", marginBottom: "20px" }}>
                 Enter your new secure password below.
               </p>
               {errorMsg && <p style={{ color: "red", fontSize: "14px", marginBottom: "15px" }}>{errorMsg}</p>}
@@ -113,7 +113,7 @@ const ResetPassword: React.FC = () => {
                   onChange={() => setShowPassword(!showPassword)}
                   style={{ marginRight: "8px", width: "auto" }}
                 />
-                <label htmlFor="show-password-checkbox" style={{ fontSize: "14px", userSelect: "none", cursor: "pointer", color: "#666" }}>
+                <label htmlFor="show-password-checkbox" style={{ fontSize: "14px", userSelect: "none", cursor: "pointer", color: "var(--color-muted)" }}>
                   Show Password
                 </label>
               </div>
@@ -125,7 +125,7 @@ const ResetPassword: React.FC = () => {
           )}
           <form onSubmit={handleResetSubmit}>
             <h1>Reset Password</h1>
-            <p style={{ color: "#666", fontSize: "14px", marginBottom: "20px" }}>
+            <p style={{ color: "var(--color-muted)", fontSize: "14px", marginBottom: "20px" }}>
               Enter your new secure password below.
             </p>
             {errorMsg && <p style={{ color: "red", fontSize: "14px", marginBottom: "15px" }}>{errorMsg}</p>}

@@ -18,6 +18,37 @@ export function getGenres(novel: NovelGenres): string[] {
   ].filter(Boolean) as string[];
 }
 
+// Extract the payload from an API response envelope: { data: <payload> } or the body itself.
+function payloadOf(response: unknown): unknown {
+  if (!response || typeof response !== "object") return response;
+  const body = (response as { data?: unknown }).data;
+  if (body && typeof body === "object" && "data" in (body as Record<string, unknown>)) {
+    return (body as Record<string, unknown>).data;
+  }
+  return body;
+}
+
+/** List payload as an array; [] for anything else (e.g. an HTML fallback page served with 200). */
+export function unwrapList(response: unknown): any[] {
+  const payload = payloadOf(response);
+  return Array.isArray(payload) ? payload : [];
+}
+
+/** List payload as an array, wrapping a single plain-object payload; [] otherwise. */
+export function unwrapListOrSingle(response: unknown): any[] {
+  const payload = payloadOf(response);
+  if (Array.isArray(payload)) return payload;
+  return payload && typeof payload === "object" ? [payload] : [];
+}
+
+/** Object payload, or null for arrays/primitives (e.g. an HTML fallback page). */
+export function unwrapObject(response: unknown): Record<string, any> | null {
+  const payload = payloadOf(response);
+  return payload && typeof payload === "object" && !Array.isArray(payload)
+    ? (payload as Record<string, any>)
+    : null;
+}
+
 export const handleImgError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
   const img = e.currentTarget;
   const novelId = img.dataset.novelId;

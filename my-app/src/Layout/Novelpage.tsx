@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import api from "../api";
+import { unwrapList, unwrapListOrSingle } from "../utils";
 import { useParams, useNavigate } from "react-router-dom";
 import NovelDescription from "../template/NovelDescription";
 import NovelCpt from "../template/NovelCpt";
@@ -50,15 +51,12 @@ const Novelpage: React.FC = () => {
     ])
       .then(([chaptersRes, novelRes, authorsRes]) => {
         const getCptNo = (c: Chapter) => c.chapterNo ?? c.chapter_no ?? c.cptNo ?? c.cpt_no ?? 0;
-        const chaptersList = chaptersRes.data?.data || chaptersRes.data || [];
+        const chaptersList = unwrapList(chaptersRes);
         setChapterData(
           chaptersList.toSorted((a: Chapter, b: Chapter) => getCptNo(a) - getCptNo(b))
         );
-        // Supports array or single object response
-        const novelPayload = novelRes.data?.data !== undefined ? novelRes.data.data : novelRes.data;
-        const novelsList = Array.isArray(novelPayload) ? novelPayload : [novelPayload];
-        setNovelData(novelsList.filter(Boolean));
-        setAuthorData(authorsRes.data?.data || authorsRes.data || []);
+        setNovelData(unwrapListOrSingle(novelRes).filter(Boolean));
+        setAuthorData(unwrapList(authorsRes));
       })
       .catch(() => {});
   }, [id]);

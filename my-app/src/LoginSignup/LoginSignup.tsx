@@ -174,7 +174,7 @@ const LoginSignup: React.FC = () => {
                 </button>
               </div>
               <div className="toggle-panel toggle-right">
-                <h1>Don't have an account?</h1>
+                <h1>Don’t have an account?</h1>
                 <p>Register with your personal details to read novels</p>
                 <button className="hidden" onClick={() => { setIsActive(true); setErrorMsg(""); }} id="register">
                   Sign Up

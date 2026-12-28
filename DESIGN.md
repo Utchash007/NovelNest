@@ -1,47 +1,47 @@
 ---
 name: NovelNest
-description: A cozy, curated reading library for discovering novels by genre.
+description: A deep-green reading room for discovering novels by genre and continuing serialized reading.
 colors:
-  paper: "oklch(97% 0.012 95)"
-  paper-2: "oklch(94.5% 0.018 95)"
-  card: "oklch(98.8% 0.007 95)"
-  ink: "oklch(20% 0.014 255)"
-  ink-2: "oklch(29% 0.014 255)"
-  muted: "oklch(47% 0.014 255)"
-  rule: "oklch(87% 0.016 95)"
-  pear: "oklch(87% 0.175 96)"
-  pear-deep: "oklch(72% 0.16 92)"
-  action-blue: "oklch(50% 0.17 250)"
-  coral: "oklch(70% 0.2 22)"
+  paper: "oklch(41% 0.100 154)"
+  paper-2: "oklch(47% 0.105 154)"
+  paper-3: "oklch(34% 0.090 156)"
+  ink: "oklch(99% 0.005 90)"
+  ink-2: "oklch(94% 0.020 120)"
+  muted: "oklch(90% 0.030 150)"
+  rule: "oklch(55% 0.100 154)"
+  accent: "oklch(83% 0.115 56)"
+  accent-2: "oklch(74% 0.150 46)"
+  accent-ink: "oklch(30% 0.070 40)"
+  focus: "oklch(88% 0.14 85)"
+  card: "oklch(97% 0.012 85)"
+  card-ink: "oklch(24% 0.05 160)"
   error: "oklch(52% 0.19 27)"
   success: "oklch(50% 0.12 150)"
-  focus: "oklch(50% 0.17 250)"
 typography:
   display:
-    fontFamily: "Chillax, ui-rounded, ui-sans-serif, sans-serif"
+    fontFamily: "Gabarito, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.728rem"
-    fontWeight: 600
+    fontWeight: 800
     lineHeight: 1.05
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.025em"
   title:
-    fontFamily: "Chillax, ui-rounded, ui-sans-serif, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 500
+    fontFamily: "Gabarito, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 800
     lineHeight: 1.2
   body:
-    fontFamily: "Chillax, ui-rounded, ui-sans-serif, sans-serif"
+    fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.55
-  label-mono:
-    fontFamily: "Geist Mono, ui-monospace, monospace"
-    fontSize: "1rem"
-    fontWeight: 400
+  label:
+    fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 700
     lineHeight: 1.4
 rounded:
   card: "24px"
-  stock: "16px"
-  input: "14px"
+  control: "16px"
   pill: "999px"
 spacing:
   "2xs": "4px"
@@ -54,27 +54,27 @@ spacing:
   "3xl": "96px"
 components:
   button-primary:
-    backgroundColor: "{colors.action-blue}"
-    textColor: "{colors.paper}"
-    rounded: "8px"
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-ink}"
+    rounded: "{rounded.control}"
     padding: "12px 40px"
   button-primary-hover:
-    backgroundColor: "{colors.action-blue}"
+    backgroundColor: "{colors.accent-2}"
   input:
-    backgroundColor: "{colors.paper-2}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.input}"
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.card-ink}"
+    rounded: "{rounded.control}"
     padding: "12px 16px"
   nav-link:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
+    backgroundColor: "{colors.paper-3}"
+    textColor: "{colors.ink}"
     padding: "12px 24px"
   nav-link-active:
-    backgroundColor: "{colors.action-blue}"
-    textColor: "{colors.paper}"
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-ink}"
   card:
     backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.card-ink}"
     rounded: "{rounded.card}"
 ---
 
@@ -82,118 +82,107 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Cozy Reading Nook"**
+**Creative North Star: "The Green Reading Room"**
 
-NovelNest is a warm, rounded reading room. Cream paper surfaces and ink text set a quiet page-under-lamplight calm, while a single confident blue carries every primary action and a pear-yellow accent marks the moments that belong to the reader — trending labels, ratings, and selection. Corners are generous, shadows are soft and lifted, and type is a rounded sans that reads like a well-kept paperback rather than a dashboard.
+NovelNest is drenched in forest green: the page ground is a real-chroma green (`--color-paper`) with warm-white ink, and every screen reads as a market stall for stories — trending covers set large, genre shelves in lighter green tiles, and juicy peach controls that are the only warm accent in the room. Gabarito 800 heads over Manrope 500/700 body make the catalog feel cheerful and direct rather than quiet or bookish. The theme is Squeeze, picked for the playful genre.
 
-The system is deliberately light-only: `color-scheme: light` is declared in `tokens.css`, and the warm paper background is an intentional Hum-theme commitment, not an unfinished dark-mode placeholder. Discovery is curated — a trending slider over real covers, then genre shelves — so imagery is always real novel artwork, never decoration standing in for content.
+The system is a light scheme by declaration (`color-scheme: light` in `tokens.css`); the green ground is the committed palette, not a dark-mode surface. One exception is pinned by the product owner: the homepage hero slider keeps its previous Hum look — cream text, chillax display type, yellow accent — scoped under `.slider` using `--hero-*` tokens in `tokens.css`. Everything else uses Squeeze.
 
 **Key Characteristics:**
 
-- Warm cream paper canvas with ink text; one blue action color, one pear accent.
-- Rounded geometry everywhere: pill controls, 24px cards, soft lifted shadows.
-- Chillax rounded sans for display and body; Geist Mono reserved for utility glyphs.
-- Real covers and real catalog data as the signature imagery.
+- Drenched forest-green canvas with warm-white ink; peach controls with dark-brown ink.
+- One warm-white raised card (`--color-card`) for content that must stay readable: novel detail, chapters, auth, profile, bookmarks.
+- Gabarito 800 display over Manrope 500/700 body; no third face outside the pinned hero.
+- Rounded geometry: 24px tiles/cards, 16px controls, pill chips and menu rows; 2px rules, shadows only on raised surfaces.
+- Real covers and catalog data from the backend; bundled covers only as fallbacks.
 
 ## Colors
 
-A warm paper light theme with ink text, one action blue, and a pear-yellow accent reserved for reader-owned moments.
-
 ### Primary
 
-- **Action Blue** (oklch(50% 0.17 250)): Primary buttons, active navigation, links that carry the main action, the auth toggle panel, and the focus ring (`--color-focus` holds the same value).
-- **Pear** (oklch(87% 0.175 96)): The theme accent — selection, caret, slider genre labels, rating stars, status dot neighbors. Pair with ink text (`--color-accent-ink`, oklch(20% 0.014 255)), never white.
+- **Peach** (`--color-accent`, oklch(83% 0.115 56)): primary buttons, active nav, profile button, chosen states; always paired with `--color-accent-ink`.
+- **Peach Deep** (`--color-accent-2`, oklch(74% 0.150 46)): hover/pressed step for peach controls only.
+- **Accent Ink** (`--color-accent-ink`, oklch(30% 0.070 40)): text and icons on peach; never white on peach.
 
-### Secondary
+### Surfaces and neutrals
 
-- **Coral** (oklch(70% 0.2 22)): Small circular icon badges in the profile menu.
-- **Pear Deep** (oklch(72% 0.16 92)): Deeper pear for text-on-paper moments that need more weight than Pear.
-
-### Neutral
-
-- **Paper** (oklch(97% 0.012 95)): Page canvas and light text on ink/blue.
-- **Paper 2** (oklch(94.5% 0.018 95)): Input fields and raised wells.
-- **Card** (oklch(98.8% 0.007 95)): Card and panel surfaces on Paper.
-- **Ink** (oklch(20% 0.014 255)): Header/nav surfaces and primary text.
-- **Ink 2** (oklch(29% 0.014 255)): Secondary surfaces and menu pills.
-- **Muted** (oklch(47% 0.014 255)): Secondary text and placeholder text (clears 4.5:1 on Paper 2).
-- **Rule** (oklch(87% 0.016 95)): Hairline borders.
-
-### Semantic
-
-- **Error** (oklch(52% 0.19 27)): Form errors. Always paired with text, never color alone.
-- **Success** (oklch(50% 0.12 150)): Successful recovery/reset confirmations and the reset success action.
+- **Paper** (oklch(41% 0.100 154)): page ground and body background.
+- **Paper 2** (oklch(47% 0.105 154)): lighter green tiles, search input fill, menu pills.
+- **Paper 3** (oklch(34% 0.090 156)): deep bands — header, footer-ish nav bar, chapter content, auth toggle panel, sunk wells.
+- **Card** (oklch(97% 0.012 85)): the one warm-white raised surface for novel detail, auth card, profile edit, bookmark rows and filter overlay.
+- **Card Ink** (oklch(24% 0.05 160)): all text and icons on the warm-white card, including links and headings.
+- **Ink** (oklch(99% 0.005 90)): warm-white text on green surfaces.
+- **Ink 2** (oklch(94% 0.020 120)) / **Muted** (oklch(90% 0.030 150)): secondary text on green; `--color-placeholder` is the darker placeholder on light fields.
+- **Rule** (oklch(55% 0.100 154)): 2px borders and dividers on green surfaces; `--rule-hair` only between list rows.
+- **Error / Success**: form errors and recovery confirmations, always paired with text and a live region.
 
 ### Named Rules
 
-**The Light-Only Rule.** The theme is light by declaration (`color-scheme: light`); do not add a dark variant or invert mechanically. The cream paper is the committed Hum palette, not a missing dark mode.
+**The Green-Ground Rule.** Never a neutral page. White is only the warm-white card; grey does not exist. Bands are `--color-paper-2` or `--color-paper-3`, never white, grey, or peach.
 
-**The One Blue Rule.** Action Blue owns primary actions, active nav, and focus. Pear never fills a primary button; it marks selection and reader-owned state (rating, trending label, bookmark active state).
+**The Peach-on-Controls Rule.** Peach stays on controls: primary buttons, active nav, chosen rings, link hover underlines. Never peach body type and never a peach field.
+
+**The Card-Itself Rule.** Any component that sits on `--color-card` must swap its text to `--color-card-ink`; the light `--color-ink`/`--color-muted` tokens are for green grounds only.
+
+**The Pinned Hero Exception.** The `.slider` keeps the previous Hum palette and type (cream paper, navy ink, Chillax display, Geist Mono outlier, yellow accent) via `--hero-*` tokens scoped under `.slider`; do not extend that look to any other screen.
 
 ## Typography
 
-**Display / Body Font:** Chillax (`--font-display` and `--font-body` are the same rounded sans), with ui-rounded/system fallbacks. **Label-Mono Font:** Geist Mono for utility glyphs such as slider arrows.
-
-Chillax's rounded terminals keep long chapter reading friendly and shelves scannable; headings use tight tracking (-0.03em) and balanced wrapping so long novel titles break cleanly.
+**Display:** Gabarito 800 (`--font-display`), `--tracking-display` -0.025em, line-height 1.05, sentence case. **Body:** Manrope 500/700 (`--font-body`); links, labels and row titles at 700. **Pinned hero only:** Chillax 600/500 with Geist Mono outlier.
 
 ### Hierarchy
 
-- **Display** (Chillax 600, 1.728rem, line-height 1.05, tracking -0.03em): Page h1 titles only.
-- **Title** (Chillax 500, 1.25rem, line-height 1.2): Card titles (h3) and the "Synopsis"/"Chapters" h2s.
-- **Body** (Chillax 400, 1rem, line-height 1.55): Reading text, prose capped near 65ch.
-- **Label-Mono** (Geist Mono 400, 1rem): Icon-like utility text only, never body copy.
-
-Section headings on the homepage are h2 at 2rem/500 inside `.heading`; the slider headline is a deliberate display exception at 100px, stepping to 40px at ≤1200px.
+- **Display** (Gabarito 800, 1.728rem, line-height 1.05): page h1 titles.
+- **Section** (Gabarito 800, 1.2rem): h2 headings ("Synopsis", "Chapters", shelf titles).
+- **Title** (Gabarito 800, 1rem): card titles and h3s.
+- **Body** (Manrope 500, 1rem, line-height 1.55): reading text, prose capped near 65ch; labels and controls at Manrope 700 one step smaller (0.875rem).
 
 ## Layout
 
-A centered container (max 1440px) with a 64px gutter that steps to 24px at ≤60rem and 16px at ≤40rem. Homepage rhythm is slider, then bordered genre fields (`--color-sugar` tint, 1px Rule border, 12px radius) each holding a 3-column card grid that steps to 2 columns at ≤900px and 1 column at ≤560px. Spacing follows the token scale (4/8/12/16/24/40/64/96px) with tight groups inside components and generous separation between sections. Breakpoints in use: 1200px (slider), 900px (card grid), 640px (auth screens stack to one column), 560px (card grid single column), plus the 60rem/40rem gutter steps.
+Centered container (max 1440px, 64px gutter stepping to 24px at ≤60rem and 16px at ≤40rem). Homepage rhythm: pinned hero slider, then green-tile genre shelves each holding a 3-column card grid (2 columns ≤900px, 1 column ≤560px). Spacing follows the token scale (2/4/8/12/16/24/40/64/96/144px). Breakpoints: 1200px (slider), 900px (card grid), 640px (auth stack), 560px (card single column), 60rem/40rem gutters.
 
 ## Elevation & Depth
 
-Elevation is a soft ambient lift, never hard offset shadows: one declared shadow per surface, paired with tonal layering (Paper → Card → Paper 2) rather than borders under shadows.
-
-**Shadow Vocabulary:**
-
-- `--shadow-card`: `0 1px 2px oklch(20% 0.014 255 / 0.06), 0 12px 28px -14px oklch(20% 0.014 255 / 0.22)` — cards, dropdowns, raised panels.
-- `--shadow-paper`: layered drop-shadows ending `6px 14px 16px oklch(20% 0.014 255 / 0.13)` — the auth card.
+Depth comes from green lightness steps: page `paper` (bottom) → tiles `paper-2` → sunk wells `paper-3`. Shadows belong only to the warm-white `--color-card` and raised panels: `--shadow-card: 0 14px 32px -16px oklch(22% 0.05 160 / 0.5)`. Green tiles carry no border and no shadow; rules are 2px `--color-rule`.
 
 ## Shapes
 
-Generously rounded: cards 24px, stock surfaces 16px, inputs 14px, small controls 8px, pills 999px for menu rows and chips. The auth toggle panel keeps its signature asymmetric radius (150px/100px split) on desktop and squares off into the card on phones. Borders are 1px Rule hairlines; icon badges are true circles.
+24px card and tile radius (`--radius-card`), 16px controls (`--radius-control`), 999px pills (`--radius-pill`) for chips, menu rows and avatars. Auth toggle keeps its asymmetric radius on desktop and squares off on phones. Borders are 2px `--color-rule`; hairline rules only between list rows.
 
 ## Components
 
-**Primary buttons** — Action Blue fill, Paper text, 8px radius, 12px top/bottom padding (40px sides on auth submits), 600 weight. Hover darkens via an ink-mixed blue and lifts 1px; focus uses the global 2px Action Blue `:focus-visible` outline; disabled buttons drop to 55% opacity with a not-allowed cursor.
+**Primary buttons** — Peach fill, `--color-accent-ink` text, 16px radius, Manrope 700; hover steps to `--color-accent-2`, active presses 1px; focus uses the 2px `--color-focus` outline. Secondary buttons are 2px ink-outlined with transparent fill.
 
-**Inputs and search** — Paper 2 fill, no border, 14px radius, 12px/16px padding; placeholders in Muted at full opacity. Every input carries a real `<label>` (visually hidden where the placeholder shows). Mobile inputs are ≥44px tall at 16px to prevent iOS focus zoom.
+**Inputs and search** — 2px `--color-rule` border at 16px radius; on the warm-white card, fill is `--color-well` with `--color-card-ink` text and `--color-placeholder` placeholder; on green, fill is `--color-paper-2` with `--color-ink` text. Every input has a real label; mobile inputs are ≥44px at 16px.
 
-**Novel cards** — cover image (328/200 aspect, 1.5rem radius) over an ink header band; genre + title panel rides below and rises on hover, keyboard focus-within, and permanently on touch (`hover: none`). "Read More" is a real link named "Read {title}".
+**Novel cards** — cover image (328/200 aspect, 24px radius) above a warm-white data panel (`--color-card`, `--color-card-ink`, `--shadow-card`) that rises on hover/focus-within and stays up on touch. Genre label in Manrope 700, Gabarito title; "Read More" is a real link named "Read {title}" with a peach hover underline.
 
-**Trending slider (signature)** — full-bleed active cover with ink gradient scrim, "Trending" pear label, oversized title, and intro; thumbnails are real buttons with slide names. Autoplay pauses on hover/focus and never runs under reduced motion.
+**Trending slider (pinned hero)** — full-bleed active cover with Hum-era scrim, yellow "Trending" label, oversized Chillax title and intro; thumbnails are real buttons with slide names. Autoplay pauses on hover/focus and never runs under reduced motion. Do not restyle outside `.slider`.
 
-**Navigation and profile menu** — ink header and nav bar, Paper links with a 12px/24px pill hit area; active/hover fills Action Blue. The profile button is a real button with `aria-expanded`; menu rows are full-width pills with coral circular icon badges.
+**Navigation and profile menu** — deep-green header and nav bar (`--color-paper-3`) with warm-white links in 16px-radius pills; active/hover fills peach with accent ink. Profile button is a real button with `aria-expanded`; menu rows are 2px-rule pills carrying the icon at text size in currentColor.
 
-**Auth screens** — split card: form half (Paper/Card) against an Action Blue toggle half with Paper text and outlined ghost button. Under 640px the card stacks: active form full-width, mode switch as a panel below.
+**Auth screens** — one warm-white card beside a deep-green toggle panel with warm-white text and an outlined ghost button. Under 640px the card stacks with the active form above the mode switch.
 
-**Rating and bookmark** — five native radio stars filled Pear when selected (Paper 3 when not); bookmark is a toggle button with `aria-pressed` and a Save label.
+**Novel, chapter and profile surfaces** — warm-white `.novel_container` with 24px radius and `--shadow-card`; chapter reading sits on the deep-green band with warm-white ink; profile edit uses the warm-white card with well-filled inputs and peach submit.
+
+**Rating and bookmark** — five native radio stars filled peach when selected; bookmark is a toggle button with `aria-pressed` and a Save label.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** use Action Blue for primary actions, active nav, and focus rings — and nothing else at that saturation.
-- **Do** keep surfaces on the Paper/Card/Paper 2 tonal steps and text in Ink/Ink 2/Muted.
-- **Do** pair Pear with ink text; reserve it for selection, ratings, and trending labels.
+- **Do** keep the page ground green and draw cards and bands from `--color-paper-2` / `--color-paper-3` / `--color-card`.
+- **Do** pair peach with `--color-accent-ink` and use `--color-accent-2` only for hover/pressed.
+- **Do** swap text to `--color-card-ink` inside every warm-white card.
 - **Do** give every interactive element a visible `:focus-visible` state and a real accessible name.
-- **Do** keep card content reachable without hover: `:focus-within` on desktop, always visible on touch.
-- **Do** use the semantic Error/Success tokens for form states, announced via live regions.
+- **Do** keep card content reachable without hover and use the semantic Error/Success tokens with live regions.
+- **Do** leave the `.slider` hero exactly as pinned; scope any future hero work to `--hero-*`.
 
 ### Don't:
 
-- **Don't** add a dark-mode variant or invert the palette; the theme is light-only by declaration.
-- **Don't** hard-code colors in TSX inline styles; use the tokens in `tokens.css`.
-- **Don't** fill primary buttons with Pear — blue is the house primary action color.
-- **Don't** hide functionality behind hover-only reveals, `opacity: 0` focusable panels, or placeholder-as-label forms.
-- **Don't** use `!important` to win cascade fights in component styles; fix specificity instead.
+- **Don't** introduce a neutral/white page, grey text, or a peach band/type.
+- **Don't** hard-code colours outside `tokens.css`; lift any needed value into the token block.
+- **Don't** use a third font face outside the pinned hero (Gabarito + Manrope only).
+- **Don't** add a dark-mode variant or invert the palette mechanically.
+- **Don't** hide functionality behind hover-only reveals or placeholder-as-label forms.
 - **Don't** substitute stock decoration for real covers; imagery is the backend catalog or a bundled fallback.

@@ -53,7 +53,7 @@ const ProfileDropdown: React.FC = () => {
         </span>
         <span>
           {user_name}
-          <svg {...iconProps} width={14} height={14}>
+          <svg {...iconProps} aria-hidden="true" focusable="false" width={14} height={14}>
             <polyline points="6 9 12 15 18 9" />
           </svg>
         </span>
@@ -68,7 +68,7 @@ const ProfileDropdown: React.FC = () => {
         <li className="profile-dropdown-list-item" role="none">
           <Link to="/profile/edit" role="menuitem" onClick={closeDropdown}>
             <span className="dropdown-icon" aria-hidden="true">
-              <svg {...iconProps}>
+              <svg {...iconProps} aria-hidden="true" focusable="false">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                 <circle cx="12" cy="7" r="4" />
               </svg>
@@ -79,7 +79,7 @@ const ProfileDropdown: React.FC = () => {
         <li className="profile-dropdown-list-item" role="none">
           <Link to="/bookmarks" role="menuitem" onClick={closeDropdown}>
             <span className="dropdown-icon" aria-hidden="true">
-              <svg {...iconProps}>
+              <svg {...iconProps} aria-hidden="true" focusable="false">
                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
               </svg>
             </span>{" "}
@@ -98,7 +98,7 @@ const ProfileDropdown: React.FC = () => {
             }}
           >
             <span className="dropdown-icon" aria-hidden="true">
-              <svg {...iconProps}>
+              <svg {...iconProps} aria-hidden="true" focusable="false">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                 <polyline points="16 17 21 12 16 7" />
                 <line x1="21" y1="12" x2="9" y2="12" />

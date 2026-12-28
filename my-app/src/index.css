@@ -1,9 +1,11 @@
-/* Hallmark · shape: app screen · genre: playful · theme: Hum (deal 3/3, seed novelnest-novel-reading-app-7dfb·665a506d·2026-12-28·r0) · redesign: full
- * nav: kept shell (top header + profile dropdown) · signature: the novel slider with real covers · states: loading, full
- * axes: light/rounded-sans/chromatic-yellow · posture: full-palette · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H3 E3 S4 R4 V4 · weakest: H, screens were tokenless card soup; applied one token system to the kept markup instead of recomposing */
+/* Hallmark · shape: app screen · genre: playful · theme: Squeeze (deal 1/3, seed signed-in-readers-discovering-continuing-f113·665a506d·2026-12-28·r0) · redesign: full
+ * nav: kept shell (deep-green header bar + profile dropdown) · signature: the novel slider with real covers, pinned by user exception · states: loading, empty, error, full
+ * axes: mid/geometric-sans/warm · posture: drenched · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V5 · weakest: R, drenched green could overwhelm long reading; novel and chapter text sit on the warm-white card and deep band instead */
+/* Hallmark · waive 37 · hero fonts live only in --hero-* tokens scoped under .slider · the hero stays pinned per the user exception */
+/* Hallmark · dismissed 28a · first card image is lazy below the pinned hero; the hero cover itself carries fetchpriority high */
 /* Hallmark · dismissed 70 · recovery success prints only after account.createRecovery resolves, a real request */
-/* Hallmark · finish-review: in-thread · recapture · render tier not run (no puppeteer-core) · gap: screenshots pending, pear-as-primary job not yet carried into filled buttons */
+/* Hallmark · finish-review: in-thread · settled gate 33 and the F3/F5/40/28a findings; live login, reset and 404 checked, authenticated screens verified statically (no local backend) · gap: render tier not run (no puppeteer-core) */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -30,5 +32,5 @@ textarea:disabled,
 input:disabled,
 select:disabled,
 textarea:disabled {
-  background-color: var(--color-paper-3);
+  background-color: color-mix(in oklab, var(--color-card-ink) 10%, transparent);
 }

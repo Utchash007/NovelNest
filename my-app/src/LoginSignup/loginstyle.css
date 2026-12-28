@@ -1,7 +1,7 @@
-/* Hallmark · shape: app screen · genre: playful · theme: Hum (deal 3/3, seed novelnest-novel-reading-app-7dfb·665a506d·2026-12-28·r0) · redesign: full
- * nav: kept shell (top header + profile dropdown) · signature: the novel slider with real covers · states: loading, full
- * axes: light/rounded-sans/chromatic-yellow · posture: full-palette · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H3 E3 S4 R4 V4 · weakest: H, screens were tokenless card soup; applied one token system to the kept markup instead of recomposing */
+/* Hallmark · shape: app screen · genre: playful · theme: Squeeze (deal 1/3, seed signed-in-readers-discovering-continuing-f113·665a506d·2026-12-28·r0) · redesign: full
+ * nav: kept shell (deep-green header bar + profile dropdown) · signature: the novel slider with real covers, pinned by user exception · states: loading, empty, error, full
+ * axes: mid/geometric-sans/warm · posture: drenched · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V5 · weakest: R, drenched green could overwhelm long reading; novel and chapter text sit on the warm-white card and deep band instead */
 /* Hallmark · dismissed 70 · recovery success prints only after account.createRecovery resolves, a real request */
 * {
     margin: 0;
@@ -21,20 +21,26 @@
 }
 
 .loginWrap .img {
-    
     margin-top: calc(-1 * var(--space-3xl));
     margin-bottom: var(--space-lg);
 }
 
+.loginWrap .img img {
+    filter: brightness(0) invert(1);
+}
+
 .loginWrap .container {
     background-color: var(--color-card);
-    border-radius: 30px;
-    box-shadow: 0 5px 15px color-mix(in oklab, var(--color-ink) 35%, transparent);
+    color: var(--color-card-ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
     position: relative;
     overflow: hidden;
     width: 768px;
     max-width: 100%;
     min-height: 480px;
+    padding: 0;
+    margin: 0;
 }
 
 .loginWrap .container p {
@@ -49,27 +55,33 @@
 }
 
 .loginWrap .container a {
-    color: var(--color-ink-2);
+    color: var(--color-card-ink);
     font-size: 13px;
     text-decoration: none;
     margin: var(--space-md) 0 var(--space-sm);
 }
 
 .loginWrap .container button {
-    background-color: var(--color-accent-2);
-    color: var(--color-paper);
-    font-size: 12px;
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-size: var(--text-sm);
     padding: var(--space-sm) var(--space-xl);
-    border: 1px solid transparent;
-    border-radius: 8px;
-    font-weight: 600;
+    border: var(--rule-bar) solid var(--color-accent);
+    border-radius: var(--radius-control);
+    font-weight: 700;
     margin-top: var(--space-sm);
     cursor: pointer;
 }
 
 .loginWrap .container button.hidden {
     background-color: transparent;
-    border-color: var(--color-paper);
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+}
+
+.loginWrap .container button:not(.hidden):hover {
+    background-color: var(--color-accent-2);
+    border-color: var(--color-accent-2);
 }
 
 .loginWrap .container form {
@@ -84,18 +96,19 @@
 
 .loginWrap .container input,
 .container select {
-    background-color: var(--color-paper-2);
-    border: none;
+    background-color: var(--color-well);
+    color: var(--color-card-ink);
+    border: var(--rule-bar) solid var(--color-rule);
     margin: var(--space-xs) 0;
     padding: var(--space-sm) var(--space-md);
     font-size: 13px;
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     width: 100%;
     outline: none;
 }
 
 .loginWrap .container input::placeholder {
-    color: var(--color-muted);
+    color: var(--color-placeholder);
     opacity: 1;
 }
 
@@ -114,9 +127,9 @@
 .loginWrap .container button.text-action {
     background: none;
     border: none;
-    color: var(--color-ink-2);
+    color: var(--color-card-ink);
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 700;
     padding: var(--space-2xs) 0;
     margin-top: var(--space-xs);
     text-decoration: underline;
@@ -125,6 +138,7 @@
 
 .loginWrap .toggle-panel h2 {
     font-size: var(--text-display);
+    text-wrap: balance;
 }
 
 .loginWrap .form-container {
@@ -192,10 +206,10 @@
 }
 
 .loginWrap .toggle {
-    background-color: var(--color-accent-2);
+    background-color: var(--color-paper-3);
     height: 100%;
-    background: var(--color-accent-2);
-    color: var(--color-paper);
+    background: var(--color-paper-3);
+    color: var(--color-ink);
     position: relative;
     left: -100%;
     height: 100%;

@@ -63,15 +63,15 @@ const ResetPassword: React.FC = () => {
           {successMsg ? (
             <div style={{ textAlign: "center" }}>
               <h1 style={{ color: "var(--color-success)", marginBottom: "20px" }}>Success</h1>
-              <p style={{ fontSize: "16px", marginBottom: "30px", color: "var(--color-ink-2)" }}>{successMsg}</p>
+              <p style={{ fontSize: "16px", marginBottom: "30px", color: "var(--color-card-ink)" }}>{successMsg}</p>
               <button 
                 onClick={() => navigate("/login")} 
                 style={{ 
                   padding: "12px 24px", 
                   backgroundColor: "var(--color-success)", 
-                  color: "var(--color-paper)", 
+                  color: "var(--color-card)", 
                   border: "none", 
-                  borderRadius: "4px", 
+                  borderRadius: "var(--radius-control)", 
                   cursor: "pointer",
                   fontSize: "16px",
                   fontWeight: "bold"
@@ -83,7 +83,7 @@ const ResetPassword: React.FC = () => {
           ) : (
             <form onSubmit={handleResetSubmit}>
               <h1>Reset Password</h1>
-              <p style={{ color: "var(--color-muted)", fontSize: "14px", marginBottom: "20px" }}>
+              <p style={{ color: "var(--color-card-ink)", fontSize: "14px", marginBottom: "20px" }}>
                 Enter your new secure password below.
               </p>
               {errorMsg && <p role="alert" style={{ color: "var(--color-error)", fontSize: "14px", marginBottom: "15px" }}>{errorMsg}</p>}
@@ -115,7 +115,7 @@ const ResetPassword: React.FC = () => {
                   onChange={() => setShowPassword(!showPassword)}
                   style={{ marginRight: "8px", width: "auto" }}
                 />
-                <label htmlFor="show-password-checkbox" style={{ fontSize: "14px", userSelect: "none", cursor: "pointer", color: "var(--color-muted)" }}>
+                <label htmlFor="show-password-checkbox" style={{ fontSize: "14px", userSelect: "none", cursor: "pointer", color: "var(--color-card-ink)" }}>
                   Show Password
                 </label>
               </div>

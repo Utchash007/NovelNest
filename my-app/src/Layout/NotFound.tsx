@@ -12,7 +12,7 @@ const NotFound: React.FC = () => {
       textAlign: "center",
       padding: "2rem",
     }}>
-      <h1 style={{ fontSize: "6rem", margin: 0, color: "var(--color-accent-2)" }}>404</h1>
+      <h1 style={{ fontSize: "6rem", margin: 0, color: "var(--color-ink)" }}>404</h1>
       <h2 style={{ fontSize: "1.5rem", marginBottom: "1rem", color: "var(--color-ink-2)" }}>
         Page Not Found
       </h2>
@@ -23,12 +23,12 @@ const NotFound: React.FC = () => {
         to="/"
         style={{
           padding: "var(--space-sm) var(--space-lg)",
-          backgroundColor: "var(--color-accent-2)",
-          color: "var(--color-paper)",
-          borderRadius: "20px",
+          backgroundColor: "var(--color-accent)",
+          color: "var(--color-accent-ink)",
+          borderRadius: "var(--radius-control)",
           textDecoration: "none",
           fontSize: "1rem",
-          fontWeight: 500,
+          fontWeight: 700,
           transition: "background-color 0.3s",
         }}
       >

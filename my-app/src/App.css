@@ -8,7 +8,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: color-mix(in oklab, var(--color-ink) 85%, transparent); /* Dark overlays */
+  background: color-mix(in oklab, var(--color-paper-3) 88%, transparent); /* Deep-green overlay */
   z-index: 99999;
 }
 

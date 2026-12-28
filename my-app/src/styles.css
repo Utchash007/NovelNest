@@ -11,8 +11,8 @@ body {
 }
 
 header {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    background-color: var(--color-paper-3);
+    color: var(--color-ink);
     padding: var(--space-sm) var(--space-lg);
     display: flex;
     align-items: center;
@@ -22,17 +22,17 @@ header {
 .logo {
     font-size: 1.5rem;
     text-decoration: none;
-    color: var(--color-paper);
+    color: var(--color-ink);
 }
 .logo img {
-  filter: brightness(70%); /* Adjust brightness to make it darker */
+  filter: brightness(0) invert(1); /* Warm-white wordmark on the deep-green header */
   width: 120px; /* Adjust width to make it bigger */
   height: auto;
   transition: filter 0.3s; /* Add transition effect */
 }
 
 .logo img:hover {
-  filter: brightness(110%); /* Adjust brightness on hover to make it brighter */
+  filter: brightness(0) invert(1) opacity(0.85); /* Trim on hover */
 }
 .search-bar {
     flex-grow: 1;
@@ -45,19 +45,33 @@ header {
 }
 
 .search-bar input[type="search"] {
-    padding: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
     width: 70%;
-    border: 1px solid var(--color-rule);
-    border-radius: 5px;
+    border: var(--rule-bar) solid var(--color-rule);
+    border-radius: var(--radius-control);
+    background-color: var(--color-paper-2);
+    color: var(--color-ink);
+}
+
+.search-bar input[type="search"]::placeholder {
+    color: var(--color-ink);
+    opacity: 0.85;
 }
 
 .search-bar button {
     padding: var(--space-xs) var(--space-sm);
-    border: 1px solid var(--color-paper);
+    border: var(--rule-bar) solid var(--color-ink);
     background-color: transparent;
-    color: var(--color-paper);
-    border-radius: 5px;
+    color: var(--color-ink);
+    border-radius: var(--radius-control);
     cursor: pointer;
+    font-weight: 700;
+}
+
+.search-bar button:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-ink);
 }
 
 /* Phone header: logo + profile on row one, search full-width on row two. */
@@ -113,9 +127,10 @@ header {
     width: 150px;
     border-radius: 25px; /* Adjust the value to create an oval shape */
     overflow: hidden; /* Hide overflow to maintain oval shape */
-    background-color: var(--color-accent-2);/* Set background color */
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
     cursor: pointer;
-    border: 2px solid var(--color-ink);
+    border: var(--rule-bar) solid var(--color-accent);
     transition: box-shadow 0.2s ease-in, background-color 0.2s ease-in,
       border 0.3s;
 
@@ -124,7 +139,7 @@ header {
   }
   
   .profile-dropdown-btn:hover {
-    background-color: var(--color-paper-2);
+    background-color: var(--color-accent-2);
     box-shadow: var(--shadow-card);
   }
   
@@ -144,8 +159,8 @@ header {
     width: 0.625rem;
     height: 0.625rem;
     border-radius: 50%;
-    background-color: var(--color-mint-deep);
-    border: 2px solid var(--color-paper);
+    background-color: var(--color-accent);
+    border: 2px solid var(--color-paper-3);
   }
 
   .profile-dropdown-btn span svg {
@@ -156,8 +171,9 @@ header {
   .profile-dropdown-btn span {
     margin: 0 var(--space-xs);
     margin-right: 0;
-    color: var(--color-paper);
+    color: var(--color-accent-ink);
     font-size: 1.1rem;
+    font-weight: 700;
   }
   
   .profile-dropdown-list {
@@ -166,7 +182,7 @@ header {
     width: 220px;
     right: 0;
     background-color: var(--color-card);
-    border-radius: 10px;
+    border-radius: var(--radius-card);
     max-height: 0;
     opacity: 0;
     overflow: hidden;
@@ -192,11 +208,11 @@ header {
     padding: var(--space-2xs) var(--space-sm) var(--space-2xs) var(--space-2xs);
     text-decoration: none;
     font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--color-paper);
-    background-color: var(--color-ink-2);
+    font-weight: 700;
+    color: var(--color-ink);
+    background-color: var(--color-paper-2);
     border-radius: var(--radius-pill);
-    border: 1px solid var(--color-rule);
+    border: var(--rule-bar) solid var(--color-rule);
   }
 
   .profile-dropdown-list-item a .dropdown-icon {
@@ -205,11 +221,7 @@ header {
     justify-content: center;
     flex: 0 0 auto;
     margin: 0;
-    width: 2.3rem;
-    height: 2.3rem;
-    background-color: var(--color-accent-3);
-    border-radius: 50%;
-    color: var(--color-paper);
+    color: currentColor;
   }
 
   .profile-dropdown-list-item a .dropdown-icon svg {
@@ -219,13 +231,21 @@ header {
   
   .profile-dropdown-list-item:hover {
     transform: translateX(var(--space-sm));
-    background-color: var(--color-paper-2);
+    background-color: var(--color-well);
   }
   
 
 
 /***********************************************************/
   .slider{
+    /* Hero pinned to the previous Hum look per user exception; values live in the token block. */
+    --color-paper: var(--hero-paper);
+    --color-ink: var(--hero-ink);
+    --color-accent: var(--hero-accent);
+    --font-display: var(--hero-font-display);
+    --font-outlier: var(--hero-font-outlier);
+    --display-weight: 600;
+    --tracking-display: -0.03em;
     height: 130vh;
     position: relative;
     color: var(--color-paper);
@@ -385,9 +405,9 @@ header {
 :root {
     /*========== Colors ==========*/
     /*Color mode HSL(hue, saturation, lightness)*/
-    --first-color: var(--color-accent-2);
-    --title-color: var(--color-ink);
-    --text-color: var(--color-ink-2);
+    --first-color: var(--color-card-ink);
+    --title-color: var(--color-card-ink);
+    --text-color: var(--color-card-ink);
     --body-color: var(--color-paper-2);
     --container-color: var(--color-card);
   
@@ -435,18 +455,20 @@ header {
     width: 100%;
     aspect-ratio: 328 / 200;
     object-fit: cover;
-    border-radius: 1.5rem;
+    border-radius: var(--radius-card);
     display: block;
-    background-color: var(--color-sugar);
+    background-color: var(--color-paper-2);
+    color: var(--color-ink);
   }
   
   .card__data {
     width: 85%;
     max-width: 320px;
     background-color: var(--container-color);
+    color: var(--color-card-ink);
     padding: var(--space-lg) var(--space-lg);
     box-shadow: var(--shadow-card);
-    border-radius: 1rem;
+    border-radius: var(--radius-card);
     position: absolute;
     bottom: -9rem;
     left: 0;
@@ -472,12 +494,14 @@ header {
   .card__button {
     text-decoration: none;
     font-size: var(--small-font-size);
-    font-weight: 500;
+    font-weight: 700;
     color: var(--first-color);
   }
-  
+
   .card__button:hover {
     text-decoration: underline;
+    text-decoration-color: var(--color-accent-2);
+    text-decoration-thickness: 2px;
   }
   
   /* Naming animations in hover and keyboard focus */
@@ -565,7 +589,7 @@ header {
 
 .heading h1, .heading h2 { text-wrap: balance;
     font-size: 2rem; /* Adjust as needed */
-    font-weight: 500;
+    font-weight: 800;
     text-align: center;
     color: var(--color-ink);
 }
@@ -575,15 +599,11 @@ header {
     margin-left: var(--space-md);
     margin-right: var(--space-md);
     margin-bottom: var(--space-md); /* Adjust as needed */
-    border: 2px solid var(--color-accent-2); /* Set border color */
-    border-radius: 10px; /* Adjust border radius */
     padding: var(--space-md); /* Adjust padding */
-    
-    background-color: var(--color-sugar);
-    border-radius: 12px;
-    border: 1px solid var(--color-rule);
 
-
+    background-color: var(--color-paper-3);
+    border-radius: var(--radius-card);
+    border: var(--rule-bar) solid var(--color-rule);
 }
 
 .searchresult .field{
@@ -591,13 +611,11 @@ header {
     margin-left: var(--space-md);
     margin-right: var(--space-md);
     margin-bottom: var(--space-md); /* Adjust as needed */
-    border: 2px solid var(--color-rule); /* Set border color */
-    border-radius: 10px; /* Adjust border radius */
     padding: var(--space-md); /* Adjust padding */
-  
+
     background-color: var(--color-paper-2);
-    border-radius: 12px;
-    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    border: var(--rule-bar) solid var(--color-rule);
 }
 
 .searchresult .field .heading h1{
@@ -607,13 +625,14 @@ header {
 
 /**rules for novelpage********************************/
 .novel_container {
-  
+
   max-width: 800px;
   margin: var(--space-2xs) auto;
   background-color: var(--color-card);
+  color: var(--color-card-ink);
   padding: var(--space-lg);
-  border-radius: 10px;
-  box-shadow: 0 0 10px color-mix(in oklab, var(--color-ink) 10%, transparent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .novel-header {
@@ -622,10 +641,10 @@ header {
 }
 
 .novel-header img {
-  
+
   width: 400px;
   height: 300px;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
 }
 
 .novel-info {
@@ -639,10 +658,10 @@ header {
 
 .novel-info .bookmarkBtn {
   width: 100px;
-  height: 40px;
-  border-radius: 40px;
-  border: 1px solid color-mix(in oklab, var(--color-paper) 35%, transparent);
-  background-color: var(--color-ink);
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: var(--rule-bar) solid var(--color-accent);
+  background-color: var(--color-accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -689,7 +708,8 @@ header {
 .novel-info .IconContainer {
   width: 30px;
   height: 30px;
-  background: var(--color-accent-3);
+  background: var(--color-card);
+  color: var(--color-accent-ink);
   border-radius: 50px;
   display: flex;
   align-items: center;
@@ -706,7 +726,8 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-paper);
+  color: var(--color-accent-ink);
+  font-weight: 700;
   z-index: 1;
   transition-duration: 0.3s;
   font-size: 1.04em;
@@ -731,7 +752,8 @@ header {
 }
 
 .author span {
-  color: var(--color-accent-2); /* blue for author name, adjust as needed */
+  color: var(--color-accent-ink);
+  font-weight: 700;
 }
 
 .novel-description {
@@ -769,7 +791,8 @@ margin-left: var(--space-xl)
 }
 
 .chapter-list ul li a {
-  color: var(--color-accent-2); /* blue for chapter links, adjust as needed */
+  color: var(--color-card-ink);
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -785,10 +808,11 @@ margin-left: var(--space-xl)
 }
 
 .titles {
-  background-color: var(--color-ink);
-  color: var(--color-paper);
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
   text-align: center;
   padding: var(--space-lg);
+  border-radius: var(--radius-card);
 }
 
 .titles h1 { text-wrap: balance;
@@ -798,7 +822,7 @@ margin-left: var(--space-xl)
 
 .booktitle {
   text-decoration: none;
-  color: var(--color-paper); /* White text */
+  color: var(--color-ink);
 }
 
 .chapter-title {
@@ -807,11 +831,12 @@ margin-left: var(--space-xl)
 }
 
 .chapter-content {
-  background-color: var(--color-ink);
-  color: var(--color-paper);
+  background-color: var(--color-paper-3);
+  color: var(--color-ink);
   margin-top: var(--space-lg);
   line-height: 1.6;
-  padding: var(--space-xl); 
+  padding: var(--space-xl);
+  border-radius: var(--radius-card);
 }
 
 
@@ -825,14 +850,15 @@ margin-left: var(--space-xl)
 .editProfilecontainer {
   max-width: 500px;
   margin: var(--space-xl) auto;
-  background-color: var(--color-paper-2);
+  background-color: var(--color-card);
+  color: var(--color-card-ink);
   padding: var(--space-lg);
-  border-radius: 5px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
 .editProfilecontainer h1{ text-wrap: balance;
   text-align: center;
-  color: var(--color-muted);
+  color: var(--color-card-ink);
 }
 
 .editProfilecontainer form{
@@ -849,22 +875,26 @@ margin-left: var(--space-xl)
 input[type="email"],
 input[type="password"] {
   padding: var(--space-sm);
-  border: 1px solid var(--color-rule);
-  border-radius: 3px;
+  border: var(--rule-bar) solid var(--color-rule);
+  border-radius: var(--radius-control);
+  background-color: var(--color-well);
+  color: var(--color-card-ink);
 }
 
 .editProfilecontainer input[type="submit"] {
   margin-top: var(--space-lg);
   padding: var(--space-sm);
-  background-color: var(--color-accent-2);
-  color: var(--color-paper);
-  border: none;
-  border-radius: 3px;
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 700;
+  border: var(--rule-bar) solid var(--color-accent);
+  border-radius: var(--radius-control);
   cursor: pointer;
 }
 
 .editProfilecontainer input[type="submit"]:hover {
-  background-color: color-mix(in oklab, var(--color-accent-2) 82%, var(--color-ink));
+  background-color: var(--color-accent-2);
+  border-color: var(--color-accent-2);
 }
 
 .navbutton{
@@ -882,20 +912,21 @@ input[type="password"] {
   margin-right: var(--space-2xs);
   padding: var(--space-xs) var(--space-md); /* Reduce padding for a smaller button */
   font-size: 20px; /* Smaller font size */
-  font-weight: 500; /* Keep text bold */
-  color: var(--color-paper); /* White text for contrast */
-  background-color: var(--color-accent-2); /* Button background color */
-  border: none; /* Remove border */
-  border-radius: 20px; /* Slightly smaller rounded edges */
-  box-shadow: 0 3px 5px color-mix(in oklab, var(--color-ink) 10%, transparent); /* Subtle shadow */
+  font-weight: 700;
+  color: var(--color-accent-ink);
+  background-color: var(--color-accent);
+  border: var(--rule-bar) solid var(--color-accent);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-card);
   cursor: pointer; /* Change cursor to pointer on hover */
   transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s; /* Smooth transitions */
 }
 
 .buttonBack:hover {
-  background-color: color-mix(in oklab, var(--color-accent-2) 82%, var(--color-ink)); /* Darken background on hover */
+  background-color: var(--color-accent-2);
+  border-color: var(--color-accent-2);
   transform: translateY(-1px); /* Slight lift effect */
-  box-shadow: 0 5px 7px color-mix(in oklab, var(--color-ink) 20%, transparent); /* Enhance shadow */
+  box-shadow: var(--shadow-card); /* Enhance shadow */
 }
 
 .buttonBack:active {
@@ -905,12 +936,12 @@ input[type="password"] {
 
 /**************Navbar********************/
 .navbar {
-  background-color: var(--color-ink);
+  background-color: var(--color-paper-3);
   padding: var(--space-sm) var(--space-xl);
 }
 
 .navbar ul {
-  background-color: var(--color-ink);
+  background-color: var(--color-paper-3);
   list-style-type: none;
   margin: 0;
   padding: 0;
@@ -918,7 +949,7 @@ input[type="password"] {
 }
 
 .navbar ul li {
-  background-color: var(--color-ink);
+  background-color: var(--color-paper-3);
   display: inline-block;
   vertical-align: middle;
   margin-right: var(--space-lg);
@@ -934,9 +965,10 @@ input[type="password"] {
   align-items: center;
   gap: var(--space-2xs);
   text-decoration: none;
-  color: var(--color-paper);
+  color: var(--color-ink);
+  font-weight: 700;
   padding: var(--space-sm) var(--space-lg);
-  border-radius: 5px;
+  border-radius: var(--radius-control);
   transition: background-color 0.3s ease;
 }
 
@@ -951,7 +983,13 @@ input[type="password"] {
 .navbar ul li button:hover,
 .navbar ul li a.active,
 .navbar ul li button.active {
-  background-color: var(--color-accent-2);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.navbar ul li button:hover .dropdown,
+.navbar ul li button.active .dropdown {
+  filter: none;
 }
 
 .overlay {
@@ -960,7 +998,7 @@ input[type="password"] {
     left: 0;
     width: 100%;
     height: calc(100% - 60px); /* Adjust based on the height of your navbar */
-    background-color: color-mix(in oklab, var(--color-ink) 80%, transparent);
+    background-color: color-mix(in oklab, var(--color-paper-3) 82%, transparent);
     z-index: 1000;
     display: none;
     opacity: 0;
@@ -1020,7 +1058,7 @@ body.lock-scroll {
   content: "";
   position: absolute;
   transform: rotate(0deg);
-  border: 0.1em solid color-mix(in oklab, var(--color-ink) 86%, transparent);
+  border: 0.1em solid var(--color-accent-ink);
   left: 0;
   top: 0;
   width: 1.1em;
@@ -1035,7 +1073,7 @@ body.lock-scroll {
   top: 0.25em;
   width: 0.25em;
   height: 0.5em;
-  border-color: transparent var(--color-paper) var(--color-paper) transparent;
+  border-color: transparent var(--color-accent-ink) var(--color-accent-ink) transparent;
   border-width: 0 0.15em 0.15em 0;
   border-radius: 0em;
   transform: rotate(45deg);
@@ -1049,16 +1087,18 @@ body.lock-scroll {
 }
 
 .checkmark_container span{
-  color : var(--color-paper)
+  color : var(--color-ink);
+  font-weight: 700;
 }
 
 
 .overlayForm button {
   display: inline-block;
-  border-radius: 4px;
-  background-color: var(--color-paper-2);
-  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  background-color: transparent;
+  border: var(--rule-bar) solid var(--color-ink);
   color: var(--color-ink);
+  font-weight: 700;
   text-align: center;
   font-size: 17px;
   padding: var(--space-md);
@@ -1068,29 +1108,10 @@ body.lock-scroll {
   margin: var(--space-2xs);
  }
  
-.overlayForm button span {
-  cursor: pointer;
-  display: inline-block;
-  position: relative;
-  transition: 0.5s;
- }
- 
- .overlayForm button span:after {
-  content: '»';
-  position: absolute;
-  opacity: 0;
-  top: 0;
-  right: -15px;
-  transition: 0.5s;
- }
- 
- .overlayForm button:hover span {
-  padding-right: var(--space-md);
- }
- 
- .overlayForm button:hover span:after {
-  opacity: 1;
-  right: 0;
+ .overlayForm button:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
  }
 
 
@@ -1100,13 +1121,15 @@ body.lock-scroll {
   margin-top: 0;
   height: 14px;
   width: 14px;
+  filter: invert(1);
 }
 
 .checkmark_textfield input{
-  background-color: var(--color-ink-2);
-  color: var(--color-paper);
-  height: 30px;
-  border-radius: 5px;
+  background-color: var(--color-paper-3);
+  color: var(--color-ink);
+  height: 44px;
+  border: var(--rule-bar) solid var(--color-rule);
+  border-radius: var(--radius-control);
 
 }
 
@@ -1124,7 +1147,8 @@ body.lock-scroll {
   margin-right: var(--space-sm);
   font-size: 16px;
   margin-left: 0px;
-  color: var(--color-ink-2);
+  color: var(--color-card-ink);
+  font-weight: 700;
 }
 
 .UserRating input {

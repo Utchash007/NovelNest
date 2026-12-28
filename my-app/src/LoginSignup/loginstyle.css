@@ -94,6 +94,39 @@
     outline: none;
 }
 
+.loginWrap .container input::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+}
+
+.loginWrap .container .form-error {
+    color: var(--color-error);
+    font-size: 14px;
+    margin: var(--space-xs) 0;
+}
+
+.loginWrap .container .form-success {
+    color: var(--color-success);
+    font-size: 14px;
+    margin: var(--space-xs) 0;
+}
+
+.loginWrap .container button.text-action {
+    background: none;
+    border: none;
+    color: var(--color-ink-2);
+    font-size: 13px;
+    font-weight: 500;
+    padding: var(--space-2xs) 0;
+    margin-top: var(--space-xs);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.loginWrap .toggle-panel h2 {
+    font-size: var(--text-display);
+}
+
 .loginWrap .form-container {
     position: absolute;
     top: 0;
@@ -220,4 +253,107 @@
  
 .loginWrap .container.active .toggle-right {
     transform: translateX(200%);
+}
+
+/* Phone layout: stack the form and its mode switch instead of squeezing a 50/50 split. */
+@media (max-width: 640px) {
+    .loginWrap {
+        height: auto;
+        min-height: 100dvh;
+        padding: var(--space-lg) var(--space-md);
+    }
+
+    .loginWrap .img {
+        margin-top: 0;
+    }
+
+    .loginWrap .container {
+        width: 100%;
+        max-width: 420px;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .loginWrap .form-container {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        margin-top: 0;
+        transform: none !important;
+        transition: none;
+    }
+
+    .loginWrap .container:not(.active) .sign-up {
+        display: none;
+    }
+
+    .loginWrap .container.active .sign-in {
+        display: none;
+    }
+
+    .loginWrap .sign-up {
+        opacity: 1;
+        z-index: auto;
+    }
+
+    .loginWrap .container.active .sign-up {
+        animation: none;
+    }
+
+    .loginWrap .toggle-container {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        border-radius: 0 0 24px 24px;
+        transition: none;
+    }
+
+    .loginWrap .toggle {
+        left: auto;
+        width: 100%;
+        transform: none !important;
+        transition: none;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .loginWrap .toggle-panel {
+        position: relative;
+        width: 100%;
+        height: auto;
+        transform: none !important;
+        padding: var(--space-lg);
+    }
+
+    .loginWrap .container:not(.active) .toggle-left {
+        display: none;
+    }
+
+    .loginWrap .container.active .toggle-right {
+        display: none;
+    }
+
+    .loginWrap .container form {
+        padding: var(--space-xl) var(--space-lg);
+    }
+
+    .loginWrap .container input,
+    .container select {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .loginWrap .container button {
+        min-height: 44px;
+    }
+
+    .loginWrap .toggle-panel h2 {
+        font-size: var(--text-xl);
+    }
 }

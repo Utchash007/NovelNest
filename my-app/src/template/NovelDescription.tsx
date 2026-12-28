@@ -107,9 +107,11 @@ const NovelDescription: React.FC<NovelDescriptionProps> = ({
         <div className="novel-header">
           <img
             src={image}
-            alt="Cover Image"
+            alt={title ? `${title} cover` : "Novel cover"}
             data-novel-id={id}
             onError={handleImgError}
+            decoding="async"
+            fetchPriority="high"
           />
           <div className="novel-info">
             <h1>{title}</h1>
@@ -123,8 +125,11 @@ const NovelDescription: React.FC<NovelDescriptionProps> = ({
               Author: <span>{author}</span>
             </p>
             <button
+              type="button"
               className={"bookmarkBtn" + (isActive ? " active" : "")}
               onClick={handleClick}
+              aria-pressed={isActive}
+              aria-label={isActive ? "Remove bookmark" : "Bookmark this novel"}
             >
               <span className="IconContainer">
                 <svg viewBox="0 0 384 512" height="0.9em" className="icon" aria-hidden="true">

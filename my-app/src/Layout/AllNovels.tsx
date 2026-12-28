@@ -36,7 +36,7 @@ const AllNovels: React.FC = () => {
     <div>
       <div className="field">
         <div className="heading">
-          <h1><a href="#">Novel List</a></h1>
+          <h1>Novel List</h1>
         </div>
         <div className="container">
           <div className="card__container">

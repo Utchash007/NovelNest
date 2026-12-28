@@ -9,37 +9,57 @@ const Navbar: React.FC = () => {
     setActiveLink((prev) => (prev === cls ? "" : cls));
   };
 
+  const isFilterOpen = activeLink === "advancedFilter";
+
   useEffect(() => {
-    if (activeLink === "advancedFilter") {
+    if (isFilterOpen) {
       document.body.classList.add("lock-scroll");
     } else {
       document.body.classList.remove("lock-scroll");
     }
-  }, [activeLink]);
+  }, [isFilterOpen]);
+
+  useEffect(() => {
+    if (!isFilterOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveLink("");
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isFilterOpen]);
 
   return (
     <div>
-      <nav className="navbar">
+      <nav className="navbar" aria-label="Primary">
         <ul>
           <li>
             <Link to="/novels">Novel List</Link>
           </li>
           <li>
-            <a
+            <button
+              type="button"
               onClick={() => handleClick("advancedFilter")}
-              className={activeLink === "advancedFilter" ? "active" : ""}
+              className={isFilterOpen ? "active" : ""}
+              aria-expanded={isFilterOpen}
+              aria-controls="advanced-filter-panel"
             >
               Advanced Filter
               <img
                 className="dropdown"
                 src="./Assets/arrow-drop-down-svgrepo-com.png"
-                alt="arrow-down"
+                alt=""
+                aria-hidden="true"
               />
-            </a>
+            </button>
           </li>
         </ul>
       </nav>
-      <div className={`overlay ${activeLink === "advancedFilter" ? "active" : ""}`}>
+      <div
+        id="advanced-filter-panel"
+        className={`overlay ${isFilterOpen ? "active" : ""}`}
+        inert={!isFilterOpen}
+        aria-hidden={!isFilterOpen}
+      >
         <OvrLayForm />
       </div>
     </div>

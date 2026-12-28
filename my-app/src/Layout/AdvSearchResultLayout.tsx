@@ -46,7 +46,7 @@ const AdvSearchResultLayout: React.FC = () => {
       <div className="searchresult">
         <div className="field">
           <div className="heading">
-            <h1><a href="#">Advanced Search Results</a></h1>
+            <h1>Advanced Search Results</h1>
           </div>
           <div className="container">
             <div className="card__container">

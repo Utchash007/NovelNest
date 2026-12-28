@@ -83,7 +83,7 @@ const Homepage: React.FC = () => {
   const renderSection = (title: string, novels: Novel[]) => (
     <div className="field">
       <div className="heading">
-        <h1><a href="#">{title}</a></h1>
+        <h2>{title}</h2>
       </div>
       <div className="container">
         <div className="card__container">
@@ -107,6 +107,7 @@ const Homepage: React.FC = () => {
 
   return (
     <div>
+      <h1 className="visually-hidden">Discover novels on NovelNest</h1>
       <Slider />
       {renderSection("Action", actionNovels)}
       {renderSection("Slice of Life", sliceoflifeNovels)}
@@ -116,7 +117,7 @@ const Homepage: React.FC = () => {
 
       <div className="field">
         <div className="heading">
-          <h1><a href="#">Continue Reading</a></h1>
+          <h2>Continue Reading</h2>
         </div>
         <div className="container">
           <div className="card__container">

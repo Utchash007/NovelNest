@@ -62,14 +62,14 @@ const ResetPassword: React.FC = () => {
         <div className="form-container" style={{ width: "100%", padding: "40px" }}>
           {successMsg ? (
             <div style={{ textAlign: "center" }}>
-              <h1 style={{ color: "green", marginBottom: "20px" }}>Success</h1>
+              <h1 style={{ color: "var(--color-success)", marginBottom: "20px" }}>Success</h1>
               <p style={{ fontSize: "16px", marginBottom: "30px", color: "var(--color-ink-2)" }}>{successMsg}</p>
               <button 
                 onClick={() => navigate("/login")} 
                 style={{ 
                   padding: "12px 24px", 
                   backgroundColor: "var(--color-success)", 
-                  color: "white", 
+                  color: "var(--color-paper)", 
                   border: "none", 
                   borderRadius: "4px", 
                   cursor: "pointer",
@@ -86,11 +86,12 @@ const ResetPassword: React.FC = () => {
               <p style={{ color: "var(--color-muted)", fontSize: "14px", marginBottom: "20px" }}>
                 Enter your new secure password below.
               </p>
-              {errorMsg && <p style={{ color: "red", fontSize: "14px", marginBottom: "15px" }}>{errorMsg}</p>}
+              {errorMsg && <p role="alert" style={{ color: "var(--color-error)", fontSize: "14px", marginBottom: "15px" }}>{errorMsg}</p>}
               
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="New Password"
+                aria-label="New password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={loading}
@@ -99,6 +100,7 @@ const ResetPassword: React.FC = () => {
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="Confirm New Password"
+                aria-label="Confirm new password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 disabled={loading}
@@ -124,16 +126,17 @@ const ResetPassword: React.FC = () => {
             </form>
           )}
           <form onSubmit={handleResetSubmit}>
-            <h1>Reset Password</h1>
+            <h2>Reset Password</h2>
             <p style={{ color: "var(--color-muted)", fontSize: "14px", marginBottom: "20px" }}>
               Enter your new secure password below.
             </p>
-            {errorMsg && <p style={{ color: "red", fontSize: "14px", marginBottom: "15px" }}>{errorMsg}</p>}
-            {successMsg && <p style={{ color: "green", fontSize: "14px", marginBottom: "15px" }}>{successMsg}</p>}
+            {errorMsg && <p role="alert" style={{ color: "var(--color-error)", fontSize: "14px", marginBottom: "15px" }}>{errorMsg}</p>}
+            {successMsg && <p role="status" style={{ color: "var(--color-success)", fontSize: "14px", marginBottom: "15px" }}>{successMsg}</p>}
             
             <input
               type="password"
               placeholder="New Password"
+                aria-label="New password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={loading || !!successMsg}
@@ -142,6 +145,7 @@ const ResetPassword: React.FC = () => {
             <input
               type="password"
               placeholder="Confirm New Password"
+                aria-label="Confirm new password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               disabled={loading || !!successMsg}

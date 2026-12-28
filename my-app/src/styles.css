@@ -73,6 +73,8 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    font: inherit;
+    text-align: left;
     padding-right: var(--space-md);
     font-size: 0.9rem;
     font-weight: 500;
@@ -103,12 +105,20 @@ header {
     background-size: cover;
   }
   
-  .profile-img i {
+  .profile-img .profile-status {
     position: absolute;
     right: 0;
     bottom: 0.3rem;
-    font-size: 0.5rem;
-    color: var(--color-mint-deep);
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background-color: var(--color-mint-deep);
+    border: 2px solid var(--color-paper);
+  }
+
+  .profile-dropdown-btn span svg {
+    vertical-align: middle;
+    margin-left: var(--space-2xs);
   }
   
   .profile-dropdown-btn span {
@@ -157,18 +167,22 @@ header {
     border: 1px solid var(--color-rule);
   }
 
-  .profile-dropdown-list-item a i {
+  .profile-dropdown-list-item a .dropdown-icon {
     display: flex;
     align-items: center;
     justify-content: center;
     flex: 0 0 auto;
     margin: 0;
-    font-size: 1rem;
-    line-height: 1;
     width: 2.3rem;
     height: 2.3rem;
     background-color: var(--color-accent-3);
     border-radius: 50%;
+    color: var(--color-paper);
+  }
+
+  .profile-dropdown-list-item a .dropdown-icon svg {
+    width: 1rem;
+    height: 1rem;
   }
   
   .profile-dropdown-list-item:hover {
@@ -255,6 +269,9 @@ header {
     z-index: 100;
 }
 .arrows button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background-color: color-mix(in oklab, var(--color-paper) 35%, transparent);
     border: none;
     font-family: var(--font-outlier);
@@ -295,6 +312,13 @@ header {
     filter: brightness(.5);
     transition: filter 0.5s ease;
     flex-shrink: 0;
+}
+.thumbnail button.item{
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    cursor: pointer;
 }
 .thumbnail .item img{
     width: 100%;
@@ -424,22 +448,41 @@ header {
     text-decoration: underline;
   }
   
-  /* Naming animations in hover */
-  .card__article:hover .card__data {
+  /* Naming animations in hover and keyboard focus */
+  .card__article:hover .card__data,
+  .card__article:focus-within .card__data {
     animation: show-data 1s forwards;
     opacity: 1;
     transition: opacity .3s;
   }
-  
-  .card__article:hover {
+
+  .card__article:hover,
+  .card__article:focus-within {
     animation: remove-overflow 2s forwards;
   }
-  
-  .card__article:not(:hover) {
-    animation: show-overflow 2s forwards;
+
+  /* Touch has no hover: keep the card content mounted and visible */
+  @media (hover: none) {
+    .card__article {
+      overflow: visible;
+      animation: none !important;
+    }
+    .card__article:not(:hover) {
+      animation: none !important;
+    }
+    .card__article .card__data {
+      animation: none !important;
+      opacity: 1;
+      transform: translateY(-7rem);
+      transition: none;
+    }
   }
   
-  .card__article:not(:hover) .card__data {
+  .card__article:not(:hover):not(:focus-within) {
+    animation: show-overflow 2s forwards;
+  }
+
+  .card__article:not(:hover):not(:focus-within) .card__data {
     animation: remove-data 1s forwards;
   }
   
@@ -488,20 +531,11 @@ header {
     margin-bottom: var(--space-xl); /* Adjust as needed */
 }
 
-.heading h1 { text-wrap: balance;
+.heading h1, .heading h2 { text-wrap: balance;
     font-size: 2rem; /* Adjust as needed */
     font-weight: 500;
     text-align: center;
-
-}
-
-.heading a {
-    color: var(--color-paper); /* Adjust color */
-    text-decoration: none;
-}
-
-.heading a:hover {
-    text-decoration: underline;
+    color: var(--color-ink);
 }
 
 .field {
@@ -534,7 +568,7 @@ header {
     border: 1px solid var(--color-rule);
 }
 
-.searchresult .field .heading h1 a{
+.searchresult .field .heading h1{
   color:var(--color-ink)
 }
 
@@ -839,43 +873,53 @@ input[type="password"] {
 
 /**************Navbar********************/
 .navbar {
-  background-color: var(--color-ink) !important;/* Temporary background color for testing */
-  padding: var(--space-sm) var(--space-xl) !important; 
+  background-color: var(--color-ink);
+  padding: var(--space-sm) var(--space-xl);
 }
 
 .navbar ul {
-  background-color:  var(--color-ink) !important; /* Temporary background color for testing */
-  list-style-type: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  text-align: left !important;
+  background-color: var(--color-ink);
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
 }
 
 .navbar ul li {
-  background-color: var(--color-ink) !important; /* Temporary background color for testing */
-  display: inline-block !important;
+  background-color: var(--color-ink);
+  display: inline-block;
   vertical-align: middle;
-  margin-right: var(--space-lg) !important;
+  margin-right: var(--space-lg);
 }
 
 .navbar ul li:last-child {
-  margin-right: 0 !important;
+  margin-right: 0;
 }
 
-.navbar ul li a {
+.navbar ul li a,
+.navbar ul li button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
-  text-decoration: none !important;
-  color: var(--color-paper) !important;
-  padding: var(--space-sm) var(--space-lg) !important;
-  border-radius: 5px !important;
-  transition: background-color 0.3s ease !important;
+  text-decoration: none;
+  color: var(--color-paper);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.navbar ul li button {
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .navbar ul li a:hover,
-.navbar ul li a.active {
-  background-color: var(--color-accent-2) !important;
+.navbar ul li button:hover,
+.navbar ul li a.active,
+.navbar ul li button.active {
+  background-color: var(--color-accent-2);
 }
 
 .overlay {

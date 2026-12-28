@@ -54,7 +54,7 @@ const Bookmark: React.FC = () => {
     <div>
       <div className="field">
         <div className="heading">
-          <h1><a href="#">Bookmarks</a></h1>
+          <h1>Bookmarks</h1>
         </div>
         <div className="container">
           <div className="card__container">

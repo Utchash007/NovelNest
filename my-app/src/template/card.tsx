@@ -19,11 +19,15 @@ const Card: React.FC<CardProps> = ({ id, image, title, description, genres }) =>
         className="card__img"
         data-novel-id={id}
         onError={handleImgError}
+        loading="lazy"
+        decoding="async"
       />
       <div className="card__data">
         <span className="card__description">{genres.join(" ")}</span>
-        <h2 className="card__title">{title}</h2>
-        <Link to={`/novel/${id}`} className="card__button">Read More</Link>
+        <h3 className="card__title">{title}</h3>
+        <Link to={`/novel/${id}`} className="card__button" aria-label={`Read ${title}`}>
+          Read More
+        </Link>
       </div>
     </article>
   );

@@ -18,6 +18,7 @@ const LoginSignup: React.FC = () => {
   const [forgotLoading, setForgotLoading] = useState(false);
 
   const navigate = useNavigate();
+
   const { isAuthenticated, login, register } = useAuth();
 
   // Redirect authenticated users away from login page
@@ -82,37 +83,60 @@ const LoginSignup: React.FC = () => {
     }
   };
 
+  // Exactly one visible form heading is the page h1; the hidden form's is h2.
+  const SignInHeading = (showForgot ? "h2" : isActive ? "h2" : "h1") as "h1" | "h2";
+  const SignUpHeading = (isActive ? "h1" : "h2") as "h1" | "h2";
+
   return (
     <div>
       <div className="loginWrap">
         <div className="img">
-          <img src="/Assets/logo.png" width="150" height="80" alt="Logo" />
+          <img src="/Assets/logo.png" width="150" height="80" alt="NovelNest logo" />
         </div>
         <div className={`container ${isActive ? "active" : ""}`} id="container">
-          <div className="form-container sign-up">
+          <div className="form-container sign-up" inert={!isActive}>
             <form onSubmit={handleRegisterSubmit}>
-              <h1>Create Account</h1>
-              {errorMsg && <p className="error-text" style={{ color: "red", fontSize: "14px" }}>{errorMsg}</p>}
+              <SignUpHeading>Create Account</SignUpHeading>
+              {errorMsg && isActive && (
+                <p className="form-error" role="alert">
+                  {errorMsg}
+                </p>
+              )}
+              <label className="visually-hidden" htmlFor="signup-name">
+                Name
+              </label>
               <input
+                id="signup-name"
                 type="text"
                 placeholder="Name"
+                autoComplete="name"
                 value={signupName}
                 onChange={(e) => setSignupName(e.target.value)}
               />
+              <label className="visually-hidden" htmlFor="signup-email">
+                Email
+              </label>
               <input
+                id="signup-email"
                 type="email"
                 placeholder="Email"
+                autoComplete="email"
                 value={signupEmail}
                 onChange={(e) => setSignupEmail(e.target.value)}
               />
+              <label className="visually-hidden" htmlFor="signup-password">
+                Password
+              </label>
               <input
+                id="signup-password"
                 type="password"
                 placeholder="Password"
+                autoComplete="new-password"
                 value={signupPassword}
                 onChange={(e) => setSignupPassword(e.target.value)}
               />
-              <label>Sign Up as:</label>
-              <select>
+              <label htmlFor="signup-role">Sign Up as:</label>
+              <select id="signup-role">
                 <option value="reader">Reader</option>
                 <option value="author">Author</option>
               </select>
@@ -120,15 +144,28 @@ const LoginSignup: React.FC = () => {
             </form>
           </div>
 
-          <div className="form-container sign-in">
+          <div className="form-container sign-in" inert={isActive}>
             {showForgot ? (
               <form onSubmit={handleForgotSubmit}>
                 <h1>Forgot Password</h1>
-                {errorMsg && <p className="error-text" style={{ color: "red", fontSize: "14px" }}>{errorMsg}</p>}
-                {successMsg && <p className="success-text" style={{ color: "green", fontSize: "14px" }}>{successMsg}</p>}
+                {errorMsg && (
+                  <p className="form-error" role="alert">
+                    {errorMsg}
+                  </p>
+                )}
+                {successMsg && (
+                  <p className="form-success" role="status">
+                    {successMsg}
+                  </p>
+                )}
+                <label className="visually-hidden" htmlFor="forgot-email">
+                  Email
+                </label>
                 <input
+                  id="forgot-email"
                   type="email"
                   placeholder="Enter your Email"
+                  autoComplete="email"
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
                   disabled={forgotLoading}
@@ -136,29 +173,61 @@ const LoginSignup: React.FC = () => {
                 <button type="submit" disabled={forgotLoading}>
                   {forgotLoading ? "Sending..." : "Send Reset Link"}
                 </button>
-                <a href="#" onClick={(e) => { e.preventDefault(); setShowForgot(false); setErrorMsg(""); setSuccessMsg(""); }}>
+                <button
+                  type="button"
+                  className="text-action"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setShowForgot(false);
+                    setErrorMsg("");
+                    setSuccessMsg("");
+                  }}
+                >
                   Back to Sign In
-                </a>
+                </button>
               </form>
             ) : (
               <form onSubmit={handleLoginSubmit}>
-                <h1>Sign In</h1>
-                {errorMsg && <p className="error-text" style={{ color: "red", fontSize: "14px" }}>{errorMsg}</p>}
+                <SignInHeading>Sign In</SignInHeading>
+                {errorMsg && !isActive && (
+                  <p className="form-error" role="alert">
+                    {errorMsg}
+                  </p>
+                )}
+                <label className="visually-hidden" htmlFor="login-email">
+                  Email
+                </label>
                 <input
+                  id="login-email"
                   type="email"
                   placeholder="Email"
+                  autoComplete="email"
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                 />
+                <label className="visually-hidden" htmlFor="login-password">
+                  Password
+                </label>
                 <input
+                  id="login-password"
                   type="password"
                   placeholder="Password"
+                  autoComplete="current-password"
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                 />
-                <a href="#" onClick={(e) => { e.preventDefault(); setShowForgot(true); setErrorMsg(""); setSuccessMsg(""); }}>
+                <button
+                  type="button"
+                  className="text-action"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setShowForgot(true);
+                    setErrorMsg("");
+                    setSuccessMsg("");
+                  }}
+                >
                   Forget Your Password?
-                </a>
+                </button>
                 <button type="submit">Sign In</button>
               </form>
             )}
@@ -166,17 +235,31 @@ const LoginSignup: React.FC = () => {
 
           <div className="toggle-container">
             <div className="toggle">
-              <div className="toggle-panel toggle-left">
-                <h1>Welcome Back!</h1>
+              <div className="toggle-panel toggle-left" inert={!isActive}>
+                <h2>Welcome Back!</h2>
                 <p>Enter your personal details to use all of site features</p>
-                <button className="hidden" onClick={() => { setIsActive(false); setErrorMsg(""); }} id="login">
+                <button
+                  className="hidden"
+                  onClick={() => {
+                    setIsActive(false);
+                    setErrorMsg("");
+                  }}
+                  id="login"
+                >
                   Sign In
                 </button>
               </div>
-              <div className="toggle-panel toggle-right">
-                <h1>Don’t have an account?</h1>
+              <div className="toggle-panel toggle-right" inert={isActive}>
+                <h2>Don’t have an account?</h2>
                 <p>Register with your personal details to read novels</p>
-                <button className="hidden" onClick={() => { setIsActive(true); setErrorMsg(""); }} id="register">
+                <button
+                  className="hidden"
+                  onClick={() => {
+                    setIsActive(true);
+                    setErrorMsg("");
+                  }}
+                  id="register"
+                >
                   Sign Up
                 </button>
               </div>

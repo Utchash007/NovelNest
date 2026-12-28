@@ -1,31 +1,36 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const SearchBar: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      navigate(`/search/${searchQuery}`);
-      setSearchQuery("");
-    }
+  const goToSearch = () => {
+    navigate(`/search/${searchQuery}`);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    goToSearch();
+    setSearchQuery("");
   };
 
   return (
-    <div className="search-bar">
+    <form className="search-bar" onSubmit={handleSubmit} role="search">
+      <label className="visually-hidden" htmlFor="searchInput">
+        Search novels
+      </label>
       <input
-        type="text"
+        type="search"
         id="searchInput"
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        onKeyDown={handleKeyDown}
         placeholder="Search novels..."
       />
-      <Link to={`/search/${searchQuery}`}>
-        <button id="searchButton">Search</button>
-      </Link>
-    </div>
+      <button type="submit" id="searchButton">
+        Search
+      </button>
+    </form>
   );
 };
 

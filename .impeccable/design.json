@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T18:24:10.000Z",
+  "title": "Design System: NovelNest",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(97% 0.012 95)",
+        "tonalRamp": [
+          "oklch(15% 0.008 95)",
+          "oklch(30% 0.009 95)",
+          "oklch(50% 0.01 95)",
+          "oklch(70% 0.011 95)",
+          "oklch(82% 0.011 95)",
+          "oklch(89% 0.011 95)",
+          "oklch(94% 0.012 95)",
+          "oklch(97% 0.012 95)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(20% 0.014 255)",
+        "tonalRamp": [
+          "oklch(15% 0.01 255)",
+          "oklch(20% 0.014 255)",
+          "oklch(29% 0.014 255)",
+          "oklch(40% 0.013 255)",
+          "oklch(55% 0.012 255)",
+          "oklch(70% 0.011 255)",
+          "oklch(85% 0.008 255)",
+          "oklch(95% 0.005 255)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "oklch(47% 0.014 255)",
+        "tonalRamp": [
+          "oklch(15% 0.01 255)",
+          "oklch(25% 0.011 255)",
+          "oklch(35% 0.012 255)",
+          "oklch(47% 0.014 255)",
+          "oklch(60% 0.012 255)",
+          "oklch(72% 0.011 255)",
+          "oklch(85% 0.008 255)",
+          "oklch(95% 0.005 255)"
+        ]
+      },
+      "pear": {
+        "role": "primary",
+        "displayName": "Pear",
+        "canonical": "oklch(87% 0.175 96)",
+        "tonalRamp": [
+          "oklch(15% 0.06 96)",
+          "oklch(30% 0.1 96)",
+          "oklch(50% 0.14 96)",
+          "oklch(65% 0.165 96)",
+          "oklch(76% 0.175 96)",
+          "oklch(87% 0.175 96)",
+          "oklch(93% 0.13 96)",
+          "oklch(97% 0.06 96)"
+        ]
+      },
+      "action-blue": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "oklch(50% 0.17 250)",
+        "tonalRamp": [
+          "oklch(15% 0.07 250)",
+          "oklch(28% 0.12 250)",
+          "oklch(40% 0.155 250)",
+          "oklch(50% 0.17 250)",
+          "oklch(62% 0.16 250)",
+          "oklch(74% 0.13 250)",
+          "oklch(86% 0.08 250)",
+          "oklch(95% 0.03 250)"
+        ]
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Coral",
+        "canonical": "oklch(70% 0.2 22)",
+        "tonalRamp": [
+          "oklch(15% 0.08 22)",
+          "oklch(30% 0.13 22)",
+          "oklch(48% 0.175 22)",
+          "oklch(60% 0.195 22)",
+          "oklch(70% 0.2 22)",
+          "oklch(80% 0.17 22)",
+          "oklch(89% 0.11 22)",
+          "oklch(96% 0.05 22)"
+        ]
+      },
+      "error": {
+        "role": "semantic",
+        "displayName": "Error",
+        "canonical": "oklch(52% 0.19 27)",
+        "tonalRamp": [
+          "oklch(15% 0.08 27)",
+          "oklch(30% 0.14 27)",
+          "oklch(42% 0.175 27)",
+          "oklch(52% 0.19 27)",
+          "oklch(64% 0.17 27)",
+          "oklch(76% 0.13 27)",
+          "oklch(88% 0.08 27)",
+          "oklch(96% 0.03 27)"
+        ]
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "Success",
+        "canonical": "oklch(50% 0.12 150)",
+        "tonalRamp": [
+          "oklch(15% 0.05 150)",
+          "oklch(28% 0.09 150)",
+          "oklch(40% 0.11 150)",
+          "oklch(50% 0.12 150)",
+          "oklch(62% 0.11 150)",
+          "oklch(74% 0.09 150)",
+          "oklch(86% 0.06 150)",
+          "oklch(95% 0.025 150)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page h1 titles only."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles and secondary headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text and UI copy."
+      },
+      "label-mono": {
+        "displayName": "Label Mono",
+        "purpose": "Utility glyphs such as slider arrows; never body copy."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px oklch(20% 0.014 255 / 0.06), 0 12px 28px -14px oklch(20% 0.014 255 / 0.22)",
+        "purpose": "Cards, dropdowns, raised panels."
+      },
+      {
+        "name": "paper",
+        "value": "drop-shadow(0 0 0.6px oklch(20% 0.014 255 / 0.32)) drop-shadow(1.5px 2.5px 1.5px oklch(20% 0.014 255 / 0.1)) drop-shadow(6px 14px 16px oklch(20% 0.014 255 / 0.13))",
+        "purpose": "Auth card lift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Confident arrivals; standard state easing."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Panel slides and routine transitions."
+      },
+      {
+        "name": "duration-micro",
+        "value": "120ms",
+        "purpose": "Immediate feedback."
+      },
+      {
+        "name": "duration-short",
+        "value": "220ms",
+        "purpose": "Routine state change."
+      },
+      {
+        "name": "duration-long",
+        "value": "420ms",
+        "purpose": "Layout and overlay transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "slider",
+        "value": "1200px"
+      },
+      {
+        "name": "card-grid-2col",
+        "value": "900px"
+      },
+      {
+        "name": "auth-stack",
+        "value": "640px"
+      },
+      {
+        "name": "card-grid-1col",
+        "value": "560px"
+      },
+      {
+        "name": "gutter-md",
+        "value": "60rem"
+      },
+      {
+        "name": "gutter-sm",
+        "value": "40rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single primary action style: Action Blue fill, Paper text.",
+      "html": "<button class=\"ds-btn-primary\">Sign In</button>",
+      "css": ".ds-btn-primary { background: oklch(50% 0.17 250); color: oklch(97% 0.012 95); border: 1px solid transparent; border-radius: 8px; padding: 12px 40px; font-family: Chillax, ui-rounded, sans-serif; font-weight: 600; cursor: pointer; transition: background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: color-mix(in oklab, oklch(50% 0.17 250) 82%, oklch(20% 0.014 255)); transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid oklch(50% 0.17 250); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Paper 2 filled field with Muted placeholder; always paired with a real label.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email</span><input class=\"ds-input\" type=\"email\" placeholder=\"Email\" /></label>",
+      "css": ".ds-field { display: block; font-family: Chillax, ui-rounded, sans-serif; } .ds-field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .ds-input { background: oklch(94.5% 0.018 95); color: oklch(20% 0.014 255); border: none; border-radius: 14px; padding: 12px 16px; min-height: 44px; width: 100%; box-sizing: border-box; font: inherit; } .ds-input::placeholder { color: oklch(47% 0.014 255); opacity: 1; } .ds-input:focus-visible { outline: 2px solid oklch(50% 0.17 250); outline-offset: 2px; }"
+    },
+    {
+      "name": "Novel Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Cover-first novel card whose data panel rises on hover/focus and stays up on touch.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-cover\"></div><div class=\"ds-card-data\"><span class=\"ds-card-genres\">Action Fantasy</span><h3 class=\"ds-card-title\">A Novel Title</h3><a class=\"ds-card-link\" href=\"#\">Read More</a></div></article>",
+      "css": ".ds-card { position: relative; font-family: Chillax, ui-rounded, sans-serif; color: oklch(20% 0.014 255); } .ds-card-cover { aspect-ratio: 328 / 200; border-radius: 24px; background: oklch(89% 0.035 236); } .ds-card-data { width: 85%; max-width: 320px; margin-inline: auto; background: oklch(98.8% 0.007 95); border-radius: 16px; padding: 24px; box-shadow: 0 1px 2px oklch(20% 0.014 255 / 0.06), 0 12px 28px -14px oklch(20% 0.014 255 / 0.22); } .ds-card-genres { display: block; font-size: 0.813rem; margin-bottom: 4px; } .ds-card-title { font-size: 1.25rem; font-weight: 500; margin: 0 0 12px; } .ds-card-link { color: oklch(50% 0.17 250); text-decoration: none; font-weight: 500; } .ds-card-link:hover { text-decoration: underline; } .ds-card-link:focus-visible { outline: 2px solid oklch(50% 0.17 250); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Ink bar link; Action Blue when hovered or active.",
+      "html": "<nav class=\"ds-nav\"><ul class=\"ds-nav-list\"><li><a class=\"ds-nav-link\" href=\"#\">Novel List</a></li><li><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\">Advanced Filter</a></li></ul></nav>",
+      "css": ".ds-nav { background: oklch(20% 0.014 255); padding: 12px 40px; font-family: Chillax, ui-rounded, sans-serif; } .ds-nav-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; } .ds-nav-link { display: inline-flex; align-items: center; color: oklch(97% 0.012 95); text-decoration: none; padding: 12px 24px; border-radius: 5px; transition: background-color 0.3s ease; } .ds-nav-link:hover, .ds-nav-link-active { background: oklch(50% 0.17 250); } .ds-nav-link:focus-visible { outline: 2px solid oklch(97% 0.012 95); outline-offset: 2px; }"
+    },
+    {
+      "name": "Profile Menu Item",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Full-width pill row with a coral circular icon badge.",
+      "html": "<ul class=\"ds-menu\"><li class=\"ds-menu-item\"><a class=\"ds-menu-link\" href=\"#\"><span class=\"ds-menu-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\" /></svg></span>Bookmarks</a></li></ul>",
+      "css": ".ds-menu { list-style: none; margin: 0; padding: 8px; width: 220px; background: oklch(98.8% 0.007 95); border-radius: 10px; box-shadow: 0 1px 2px oklch(20% 0.014 255 / 0.06), 0 12px 28px -14px oklch(20% 0.014 255 / 0.22); font-family: Chillax, ui-rounded, sans-serif; } .ds-menu-link { display: flex; align-items: center; gap: 12px; padding: 4px 12px 4px 4px; min-height: 44px; background: oklch(29% 0.014 255); color: oklch(97% 0.012 95); border: 1px solid oklch(87% 0.016 95); border-radius: 999px; text-decoration: none; font-size: 0.9rem; font-weight: 500; } .ds-menu-icon { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: oklch(70% 0.2 22); color: oklch(97% 0.012 95); } .ds-menu-link:focus-visible { outline: 2px solid oklch(50% 0.17 250); outline-offset: 2px; }"
+    },
+    {
+      "name": "Slider Thumbnail Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Real button thumbnail; inactive slides dim, active slide is full brightness.",
+      "html": "<button type=\"button\" class=\"ds-thumb\" aria-label=\"Show slide 1: A Novel Title\" aria-current=\"true\"><span class=\"ds-thumb-cover\"></span></button>",
+      "css": ".ds-thumb { padding: 0; border: none; background: none; font: inherit; cursor: pointer; width: 150px; height: 220px; flex-shrink: 0; filter: brightness(1.5); transition: filter 0.5s ease; } .ds-thumb-cover { display: block; width: 100%; height: 100%; border-radius: 10px; background: oklch(89% 0.035 236); } .ds-thumb:focus-visible { outline: 2px solid oklch(50% 0.17 250); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cozy Reading Nook",
+    "overview": "NovelNest is a warm, rounded reading room. Cream paper surfaces and ink text set a quiet page-under-lamplight calm, while a single confident blue carries every primary action and a pear-yellow accent marks the moments that belong to the reader — trending labels, ratings, and selection. Corners are generous, shadows are soft and lifted, and type is a rounded sans that reads like a well-kept paperback rather than a dashboard.\n\nThe system is deliberately light-only: `color-scheme: light` is declared in `tokens.css`, and the warm paper background is an intentional Hum-theme commitment, not an unfinished dark-mode placeholder. Discovery is curated — a trending slider over real covers, then genre shelves — so imagery is always real novel artwork, never decoration standing in for content.",
+    "keyCharacteristics": [
+      "Warm cream paper canvas with ink text; one blue action color, one pear accent.",
+      "Rounded geometry everywhere: pill controls, 24px cards, soft lifted shadows.",
+      "Chillax rounded sans for display and body; Geist Mono reserved for utility glyphs.",
+      "Real covers and real catalog data as the signature imagery."
+    ],
+    "rules": [
+      {
+        "name": "The Light-Only Rule",
+        "body": "The theme is light by declaration (`color-scheme: light`); do not add a dark variant or invert mechanically. The cream paper is the committed Hum palette, not a missing dark mode.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Blue Rule",
+        "body": "Action Blue owns primary actions, active nav, and focus. Pear never fills a primary button; it marks selection and reader-owned state (rating, trending label, bookmark active state).",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use Action Blue for primary actions, active nav, and focus rings — and nothing else at that saturation.",
+      "Do keep surfaces on the Paper/Card/Paper 2 tonal steps and text in Ink/Ink 2/Muted.",
+      "Do pair Pear with ink text; reserve it for selection, ratings, and trending labels.",
+      "Do give every interactive element a visible `:focus-visible` state and a real accessible name.",
+      "Do keep card content reachable without hover: `:focus-within` on desktop, always visible on touch.",
+      "Do use the semantic Error/Success tokens for form states, announced via live regions."
+    ],
+    "donts": [
+      "Don't add a dark-mode variant or invert the palette; the theme is light-only by declaration.",
+      "Don't hard-code colors in TSX inline styles; use the tokens in `tokens.css`.",
+      "Don't fill primary buttons with Pear — blue is the house primary action color.",
+      "Don't hide functionality behind hover-only reveals, `opacity: 0` focusable panels, or placeholder-as-label forms.",
+      "Don't use `!important` to win cascade fights in component styles; fix specificity instead.",
+      "Don't substitute stock decoration for real covers; imagery is the backend catalog or a bundled fallback."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "e9d700479bc625b9b3fd3c41a438dfa497522acf2bcff8d51010d746aa24522b"
+  }
+}

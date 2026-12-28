@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import api from "../api";
-import { handleImgError } from "../utils";
+import { handleImgError, unwrapList } from "../utils";
 
 interface Novel {
   novel_id?: string;
@@ -20,7 +20,7 @@ const Slider: React.FC = () => {
   useEffect(() => {
     api
       .get("/api/novels/top")
-      .then((res) => setTopNovels(res.data?.data || res.data || []))
+      .then((res) => setTopNovels(unwrapList(res)))
       .catch(() => {});
   }, []);
 

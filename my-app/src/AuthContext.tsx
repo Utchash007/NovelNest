@@ -26,8 +26,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const fetchProfile = async () => {
     try {
       const response = await api.get("/api/auth/me");
-      if (response.status === 200 && response.data) {
-        const user = response.data.data || response.data.user || response.data;
+      const body = response.data;
+      if (response.status === 200 && body && typeof body === "object") {
+        const user = body.data || body.user || body;
+        if (!user || typeof user !== "object") {
+          clearStoredAuth();
+          setIsAuthenticated(false);
+          return;
+        }
         const resolvedUserId = user.id || user.user_id || user.userId;
         const resolvedName = user.displayName || user.name || user.email || "User";
         setStoredAuth(

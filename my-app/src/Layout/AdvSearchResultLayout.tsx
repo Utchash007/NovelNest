@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import api from "../api";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import Card from "../template/card";
-import { getGenres } from "../utils";
+import { getGenres, unwrapList } from "../utils";
 
 interface Novel {
   novel_id?: string;
@@ -37,7 +37,7 @@ const AdvSearchResultLayout: React.FC = () => {
     const url = `/api/novels/advanced_search?action=${action}&adventure=${adventure}&isekai=${isekai}&slice_of_life=${slice_of_life}&fantasy=${fantasy}&novel_name=${search}`;
     api
       .get(url)
-      .then((res) => setAdvSearchResult(res.data?.data || res.data || []))
+      .then((res) => setAdvSearchResult(unwrapList(res)))
       .catch(() => {});
   }, [action, adventure, isekai, fantasy, slice_of_life, search]);
 

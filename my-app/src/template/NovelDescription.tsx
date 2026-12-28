@@ -4,7 +4,7 @@ import { useParams } from "react-router-dom";
 import { getStoredAuth } from "../storage";
 import { Del_bookmark } from "../Generic_API/Del_bookmark";
 import { Create_bookmark } from "../Generic_API/Create_bookmark";
-import { handleImgError } from "../utils";
+import { handleImgError, unwrapList, unwrapListOrSingle } from "../utils";
 
 interface NovelDescriptionProps {
   id?: string;
@@ -72,9 +72,7 @@ const NovelDescription: React.FC<NovelDescriptionProps> = ({
         userRating: value / 2, // Map 10-point scale to 5-star scale
       })
       .then((res) => {
-        const payload = res.data?.data !== undefined ? res.data.data : res.data;
-        const mappedData = Array.isArray(payload) ? payload : [payload];
-        setRatingData(mappedData);
+        setRatingData(unwrapListOrSingle(res));
       })
       .catch(() => {});
   };
@@ -84,7 +82,7 @@ const NovelDescription: React.FC<NovelDescriptionProps> = ({
     api
       .get(bookmarkUrl)
       .then((res) => {
-        const payload = res.data?.data || res.data || [];
+        const payload = unwrapList(res);
         setNovelBook(payload);
         setIsActive(res.status === 200 && payload.length > 0);
       })
@@ -95,10 +93,8 @@ const NovelDescription: React.FC<NovelDescriptionProps> = ({
       api.get(`/api/rating/avgrate?novel_id=${novel_id}`),
     ])
       .then(([userRatingRes, avgRatingRes]) => {
-        const userPayload = userRatingRes.data?.data !== undefined ? userRatingRes.data.data : userRatingRes.data;
-        const avgPayload = avgRatingRes.data?.data !== undefined ? avgRatingRes.data.data : avgRatingRes.data;
-        const mappedUser = Array.isArray(userPayload) ? userPayload : [userPayload];
-        const mappedAvg = Array.isArray(avgPayload) ? avgPayload : [avgPayload];
+        const mappedUser = unwrapListOrSingle(userRatingRes);
+        const mappedAvg = unwrapListOrSingle(avgRatingRes);
         setRatingData(mappedUser);
         setRate(mappedAvg);
       })

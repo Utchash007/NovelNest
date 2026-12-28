@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import api from "../api";
 import { useNavigate } from "react-router-dom";
 import Card from "../template/card";
-import { getGenres } from "../utils";
+import { getGenres, unwrapList } from "../utils";
 
 interface Novel {
   novel_id?: string;
@@ -28,7 +28,7 @@ const AllNovels: React.FC = () => {
   useEffect(() => {
     api
       .get("/api/novels")
-      .then((res) => setAllNovels(res.data?.data || res.data || []))
+      .then((res) => setAllNovels(unwrapList(res)))
       .catch(() => {});
   }, []);
 

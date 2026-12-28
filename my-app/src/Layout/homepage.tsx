@@ -3,7 +3,7 @@ import api from "../api";
 import Card from "../template/card";
 import Slider from "../template/Slider";
 import { getStoredAuth } from "../storage";
-import { getGenres } from "../utils";
+import { getGenres, unwrapList, unwrapListOrSingle } from "../utils";
 
 interface Novel {
   novel_id?: string;
@@ -47,23 +47,20 @@ const Homepage: React.FC = () => {
       api.get("/api/history/get_history"),
     ])
       .then(([actionRes, solRes, advRes, isekaiRes, fantasyRes, historyRes]) => {
-        setActionNovels(actionRes.data?.data || actionRes.data || []);
-        setSliceoflifeNovels(solRes.data?.data || solRes.data || []);
-        setAdventureNovels(advRes.data?.data || advRes.data || []);
-        setIsekaiNovels(isekaiRes.data?.data || isekaiRes.data || []);
-        setFantasyNovels(fantasyRes.data?.data || fantasyRes.data || []);
+        setActionNovels(unwrapList(actionRes));
+        setSliceoflifeNovels(unwrapList(solRes));
+        setAdventureNovels(unwrapList(advRes));
+        setIsekaiNovels(unwrapList(isekaiRes));
+        setFantasyNovels(unwrapList(fantasyRes));
 
         // Chain history → novel details in one pass (no waterfall)
-        const historyEntries: HistoryEntry[] = historyRes.data?.data || historyRes.data || [];
-        if (historyEntries && historyEntries.length > 0) {
+        const historyEntries: HistoryEntry[] = unwrapList(historyRes);
+        if (historyEntries.length > 0) {
           Promise.all(
             historyEntries.map((entry) =>
               api
                 .get(`/api/novels/${entry.novelId}`)
-                .then((r) => {
-                  const d = r.data?.data !== undefined ? r.data.data : r.data;
-                  return Array.isArray(d) ? d[0] : d;
-                })
+                .then((r) => unwrapListOrSingle(r)[0])
             )
           ).then((novels) => setNovelHistory(novels.filter(Boolean)));
         }

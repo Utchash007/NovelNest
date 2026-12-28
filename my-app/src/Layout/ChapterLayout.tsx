@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import CptIntro from "../template/CptIntro";
 import CptContent from "../template/CptContent";
 import { getStoredAuth, clearStoredAuth } from "../storage";
+import { unwrapListOrSingle, unwrapObject } from "../utils";
 import { create_read } from "../Generic_API/Create_Read_history";
 
 interface ChapterData {
@@ -56,12 +57,9 @@ const ChapterLayout: React.FC = () => {
       api.get(`/api/chapter/chapter_rank?novel_id=${novel_id}&cpt_no=${cpt_no}`),
     ])
       .then(([chapterRes, novelRes, , statusRes]) => {
-        const chapterPayload = chapterRes.data?.data !== undefined ? chapterRes.data.data : chapterRes.data;
-        setChapterData(Array.isArray(chapterPayload) ? chapterPayload : [chapterPayload]);
-        const novelPayload = novelRes.data?.data !== undefined ? novelRes.data.data : novelRes.data;
-        const novelsList = Array.isArray(novelPayload) ? novelPayload : [novelPayload];
-        setNovelData(novelsList.filter(Boolean));
-        setChapterStatus(statusRes.data?.data || statusRes.data);
+        setChapterData(unwrapListOrSingle(chapterRes));
+        setNovelData(unwrapListOrSingle(novelRes).filter(Boolean));
+        setChapterStatus(unwrapObject(statusRes) as ChapterStatus | null);
       })
       .catch((error) => {
         if (error.response?.status === 401) {

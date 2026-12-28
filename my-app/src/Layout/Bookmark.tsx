@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import api from "../api";
 import Card from "../template/card";
 import { getStoredAuth } from "../storage";
-import { getGenres } from "../utils";
+import { getGenres, unwrapList, unwrapListOrSingle } from "../utils";
 
 interface BookmarkEntry {
   novelId: string;
@@ -36,14 +36,11 @@ const Bookmark: React.FC = () => {
     api
       .get(`/api/bookmarks/get`)
       .then((res) => {
-        const bookmarks: BookmarkEntry[] = res.data?.data || res.data || [];
+        const bookmarks: BookmarkEntry[] = unwrapList(res);
         if (!bookmarks || bookmarks.length === 0) return;
         return Promise.all(
           bookmarks.map((b) =>
-            api.get(`/api/novels/${b.novelId}`).then((r) => {
-              const d = r.data?.data !== undefined ? r.data.data : r.data;
-              return Array.isArray(d) ? d[0] : d;
-            })
+            api.get(`/api/novels/${b.novelId}`).then((r) => unwrapListOrSingle(r)[0])
           )
         );
       })

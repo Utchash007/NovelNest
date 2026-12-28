@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import api from "../api";
 import { useParams, useNavigate } from "react-router-dom";
 import Card from "../template/card";
-import { getGenres } from "../utils";
+import { getGenres, unwrapList } from "../utils";
 
 interface Novel {
   novel_id?: string;
@@ -34,7 +34,7 @@ const SearchResultLayout: React.FC = () => {
 
     api
       .get(url)
-      .then((res) => setSearchNovels(res.data?.data || res.data || []))
+      .then((res) => setSearchNovels(unwrapList(res)))
       .catch(() => {});
   }, [searchQuery]);
 

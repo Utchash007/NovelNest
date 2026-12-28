@@ -139,33 +139,36 @@ header {
   }
   
   .profile-dropdown-list-item {
-    padding: var(--space-xs) 0rem var(--space-xs) var(--space-md);
+    padding: var(--space-xs);
     transition: background-color 0.2s ease-in, transform 0.2s ease-in;
   }
-  
+
   .profile-dropdown-list-item a {
-    margin-left: var(--space-2xl);
     display: flex;
     align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-2xs) var(--space-sm) var(--space-2xs) var(--space-2xs);
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
     color: var(--color-paper);
     background-color: var(--color-ink-2);
-    border-radius: 17px;
+    border-radius: var(--radius-pill);
     border: 1px solid var(--color-rule);
   }
-  
+
   .profile-dropdown-list-item a i {
-    margin-right: var(--space-sm);
-    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1;
     width: 2.3rem;
     height: 2.3rem;
     background-color: var(--color-accent-3);
-    line-height: 2.3rem;
-    text-align: center;
-    margin-right: var(--space-md);
-    border-radius: 50%;
+    border-radius: 50%;
   }
   
   .profile-dropdown-list-item:hover {
@@ -851,6 +854,7 @@ input[type="password"] {
 .navbar ul li {
   background-color: var(--color-ink) !important; /* Temporary background color for testing */
   display: inline-block !important;
+  vertical-align: middle;
   margin-right: var(--space-lg) !important;
 }
 
@@ -859,6 +863,9 @@ input[type="password"] {
 }
 
 .navbar ul li a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
   text-decoration: none !important;
   color: var(--color-paper) !important;
   padding: var(--space-sm) var(--space-lg) !important;
@@ -1013,9 +1020,10 @@ body.lock-scroll {
 
 
 .dropdown{
-  margin-top: calc(-1 * var(--space-xl));
-  height: 30px;
-  width: 30px;
+  flex: none;
+  margin-top: 0;
+  height: 14px;
+  width: 14px;
 }
 
 .checkmark_textfield input{

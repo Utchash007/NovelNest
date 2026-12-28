@@ -54,6 +54,15 @@ const Slider: React.FC = () => {
   const pause = () => setIsPaused(true);
   const resume = () => setIsPaused(false);
 
+  // Mount only the active slide and its neighbours; thumbnails stay the full list.
+  const visibleIndexes = new Set<number>();
+  if (topnovels.length > 0) {
+    const len = topnovels.length;
+    visibleIndexes.add(activeIndex);
+    visibleIndexes.add((activeIndex - 1 + len) % len);
+    visibleIndexes.add((activeIndex + 1) % len);
+  }
+
   return (
     <div
       className="slider"
@@ -67,6 +76,7 @@ const Slider: React.FC = () => {
     >
       <div className="list">
         {topnovels.map((novel, index) => {
+          if (!visibleIndexes.has(index)) return null;
           const id = novel.novel_id || novel.novelId;
           const title = novel.novel_name || novel.novelName || "";
           const isActive = activeIndex === index;

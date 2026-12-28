@@ -35,6 +35,7 @@ const App: React.FC = () => {
   return (
     <BrowserRouter>
       {isAuthenticated ? <Header /> : null}
+      <main id="main-content" tabIndex={-1}>
       <Suspense fallback={<LoadingFallback />}>
         <Routes>
           <Route element={<ProtectedRoute />}>
@@ -52,6 +53,7 @@ const App: React.FC = () => {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      </main>
     </BrowserRouter>
   );
 };

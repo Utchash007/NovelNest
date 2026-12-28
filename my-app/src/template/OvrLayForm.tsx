@@ -24,7 +24,12 @@ const OvrLayForm: React.FC = () => {
   return (
     <div>
       <div className="overlayForm">
-        <form>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSearch();
+          }}
+        >
           {[
             { label: "Action", value: action, setter: setAction },
             { label: "Slice of Life", value: sliceoflife, setter: setSliceOfLife },
@@ -43,9 +48,11 @@ const OvrLayForm: React.FC = () => {
             </label>
           ))}
           <label className="checkmark_textfield">
+            <span className="visually-hidden">Search novels</span>
             <input
               type="text"
               placeholder="Search"
+              aria-label="Search novels"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />

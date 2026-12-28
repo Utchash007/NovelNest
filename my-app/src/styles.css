@@ -44,7 +44,7 @@ header {
     align-items: center; /* Center vertically */
 }
 
-.search-bar input[type="text"] {
+.search-bar input[type="search"] {
     padding: var(--space-xs);
     width: 70%;
     border: 1px solid var(--color-rule);
@@ -58,6 +58,38 @@ header {
     color: var(--color-paper);
     border-radius: 5px;
     cursor: pointer;
+}
+
+/* Phone header: logo + profile on row one, search full-width on row two. */
+@media (max-width: 640px) {
+    header {
+        flex-wrap: wrap;
+        row-gap: var(--space-sm);
+        padding: var(--space-sm) var(--space-md);
+    }
+    .logo img {
+        width: 96px;
+    }
+    .search-bar {
+        order: 3;
+        flex-basis: 100%;
+        margin: 0;
+        justify-content: stretch;
+    }
+    .search-bar input[type="search"] {
+        flex: 1;
+        min-width: 0;
+    }
+    .profile-dropdown-btn {
+        width: auto;
+        max-width: 160px;
+    }
+    .profile-dropdown-btn > span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+    }
 }
 
 /* .navbar {

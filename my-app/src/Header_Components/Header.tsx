@@ -7,6 +7,9 @@ import { Link } from "react-router-dom";
 const Header: React.FC = () => {
   return (
     <div>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <header>
         <Link to="/" className="logo">
           <img src="/Assets/NovelNestLogo.png" alt="NovelNest Logo" />

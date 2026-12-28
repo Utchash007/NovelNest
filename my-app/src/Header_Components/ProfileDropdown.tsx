@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getStoredAuth, getStoredUsername } from "../storage";
 import { useAuth } from "../AuthContext";
@@ -25,16 +25,22 @@ const ProfileDropdown: React.FC = () => {
   const user_name = getStoredUsername();
   void storedAuth;
 
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
   const toggleDropdown = () => setIsActive((prev) => !prev);
   const closeDropdown = () => setIsActive(false);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") closeDropdown();
+    if (e.key === "Escape") {
+      closeDropdown();
+      buttonRef.current?.focus();
+    }
   };
 
   return (
     <div className="profile-dropdown" onKeyDown={handleKeyDown}>
       <button
+        ref={buttonRef}
         type="button"
         className="profile-dropdown-btn"
         onClick={toggleDropdown}
@@ -57,6 +63,7 @@ const ProfileDropdown: React.FC = () => {
         className={`profile-dropdown-list ${isActive ? "active" : ""}`}
         role="menu"
         aria-label="Profile"
+        inert={!isActive}
       >
         <li className="profile-dropdown-list-item" role="none">
           <Link to="/profile/edit" role="menuitem" onClick={closeDropdown}>

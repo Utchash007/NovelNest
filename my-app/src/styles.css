@@ -1,5 +1,4 @@
 /* Reset CSS */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500&display=swap");
 * {
     margin: 0;
     padding: 0;
@@ -7,15 +6,14 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #c9d6ff;
-    background: linear-gradient(to right, #e2e2e2, #c9d6ff);
+    font-family: var(--font-body);
+    background-color: var(--color-paper);
 }
 
 header {
-    background-color: #762ef3;
-    color: #ffffff;
-    padding: 10px 20px;
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    padding: var(--space-sm) var(--space-lg);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -24,7 +22,7 @@ header {
 .logo {
     font-size: 1.5rem;
     text-decoration: none;
-    color: #000000;
+    color: var(--color-paper);
 }
 .logo img {
   filter: brightness(70%); /* Adjust brightness to make it darker */
@@ -38,8 +36,8 @@ header {
 }
 .search-bar {
     flex-grow: 1;
-    /*margin: 0 20px;*/
-    margin: 20px auto; /* Center horizontally */
+    /*margin: 0 var(--space-lg);*/
+    margin: var(--space-lg) auto; /* Center horizontally */
     overflow: hidden;
     display: flex; /* Use flexbox for centering */
     justify-content: center; /* Center horizontally */
@@ -47,17 +45,17 @@ header {
 }
 
 .search-bar input[type="text"] {
-    padding: 8px;
+    padding: var(--space-xs);
     width: 70%;
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-rule);
     border-radius: 5px;
 }
 
 .search-bar button {
-    padding: 8px 12px;
-    border: none;
-    background-color: #007bff;
-    color: #fff;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-paper);
+    background-color: transparent;
+    color: var(--color-paper);
     border-radius: 5px;
     cursor: pointer;
 }
@@ -75,15 +73,15 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-right: 1rem;
+    padding-right: var(--space-md);
     font-size: 0.9rem;
     font-weight: 500;
     width: 150px;
     border-radius: 25px; /* Adjust the value to create an oval shape */
     overflow: hidden; /* Hide overflow to maintain oval shape */
-    background-color:#762ef3 #1f064a;/* Set background color */
+    background-color: var(--color-accent-2);/* Set background color */
     cursor: pointer;
-    border: 2px solid black;
+    border: 2px solid var(--color-ink);
     transition: box-shadow 0.2s ease-in, background-color 0.2s ease-in,
       border 0.3s;
 
@@ -92,8 +90,8 @@ header {
   }
   
   .profile-dropdown-btn:hover {
-    background-color:#caabff;;
-    box-shadow: var(--shadow);
+    background-color: var(--color-paper-2);
+    box-shadow: var(--shadow-card);
   }
   
   .profile-img {
@@ -110,13 +108,13 @@ header {
     right: 0;
     bottom: 0.3rem;
     font-size: 0.5rem;
-    color: var(--green);
+    color: var(--color-mint-deep);
   }
   
   .profile-dropdown-btn span {
-    margin: 0 0.5rem;
+    margin: 0 var(--space-xs);
     margin-right: 0;
-    color: #000000;
+    color: var(--color-paper);
     font-size: 1.1rem;
   }
   
@@ -125,12 +123,12 @@ header {
     top: 68px;
     width: 220px;
     right: 0;
-    background-color: var(--white);
+    background-color: var(--color-card);
     border-radius: 10px;
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-card);
     transition: opacity 0.3s ease, max-height 0.3s ease;
     z-index: 9999;
   }
@@ -141,41 +139,38 @@ header {
   }
   
   .profile-dropdown-list-item {
-    padding: 0.5rem 0rem 0.5rem 1rem;
-    transition: background-color 0.2s ease-in, padding-left 0.2s;
+    padding: var(--space-xs) 0rem var(--space-xs) var(--space-md);
+    transition: background-color 0.2s ease-in, transform 0.2s ease-in;
   }
   
   .profile-dropdown-list-item a {
-    margin-left: 56px;
+    margin-left: var(--space-2xl);
     display: flex;
     align-items: center;
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
-    color: rgb(248, 248, 248);
-    backdrop-filter: blur(3px) saturate(167%);
-    -webkit-backdrop-filter: blur(3px) saturate(167%);
-    background-color: rgba(63, 63, 63, 0.43);
+    color: var(--color-paper);
+    background-color: var(--color-ink-2);
     border-radius: 17px;
-    border: 1px solid rgba(255, 255, 255, 0.125);
+    border: 1px solid var(--color-rule);
   }
   
   .profile-dropdown-list-item a i {
-    margin-right: 0.8rem;
+    margin-right: var(--space-sm);
     font-size: 1.1rem;
     width: 2.3rem;
     height: 2.3rem;
-    background-color: rgb(27, 26, 26);
+    background-color: var(--color-accent-3);
     line-height: 2.3rem;
     text-align: center;
-    margin-right: 1rem;
-    border-radius: 50%;
-    transition: margin-right 0.3s;
+    margin-right: var(--space-md);
+    border-radius: 50%;
   }
   
   .profile-dropdown-list-item:hover {
-    padding-left: 1.5rem;
-    background-color: var(--secondary-light);
+    transform: translateX(var(--space-sm));
+    background-color: var(--color-paper-2);
   }
   
 
@@ -184,9 +179,9 @@ header {
   .slider{
     height: 130vh;
     position: relative;
-    color: #ffffff;
+    color: var(--color-paper);
 }
-.slider .list .item{
+.js .slider .list .item{
     position: absolute;
     inset: 0 0 0 0;
     overflow: hidden;
@@ -205,9 +200,7 @@ header {
     position: absolute;
     left: 0;
     bottom: 0;
-    background-image: linear-gradient(
-        to top, #000 30%, transparent
-    );
+    background-image: linear-gradient(to top, color-mix(in oklab, var(--color-ink) 60%, transparent) 30%, transparent);
 }
 .slider .list .item .content{
     position: absolute;
@@ -218,10 +211,10 @@ header {
     z-index: 1;
 }
 .slider .list .item .content p:nth-child(1){
-    text-transform: uppercase;
-    letter-spacing: 10px;
+    color: var(--color-accent);
+    font-weight: 600;
 }
-.slider .list .item .content h2{
+.slider .list .item .content h2{ text-wrap: balance;
     
     font-size: 100px;
     margin: 0;
@@ -259,20 +252,20 @@ header {
     z-index: 100;
 }
 .arrows button{
-    background-color: #eee5;
+    background-color: color-mix(in oklab, var(--color-paper) 35%, transparent);
     border: none;
-    font-family: monospace;
+    font-family: var(--font-outlier);
     width: 50px;
     height: 50px;
     border-radius: 5px;
     font-size: x-large;
-    color: #eee;
-    transition: .5s;
+    color: var(--color-ink);
+    transition: background-color 0.5s ease, color 0.5s ease;
 }
 .arrows button:hover{
   text-decoration: none;
-    background-color: #eee;
-    color: black;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
 }
 
 
@@ -282,10 +275,10 @@ header {
     bottom: -10px;
     z-index: 11;
     display: flex;
-    gap: 10px;
+    gap: var(--space-sm);
     width: 100%;
     height: 250px;
-    padding: 0 50px;
+    padding: 0 var(--space-xl);
     box-sizing: border-box;
     overflow: auto;
     justify-content: center;
@@ -297,7 +290,7 @@ header {
     width: 150px;
     height: 220px;
     filter: brightness(.5);
-    transition: .5s;
+    transition: filter 0.5s ease;
     flex-shrink: 0;
 }
 .thumbnail .item img{
@@ -318,7 +311,7 @@ header {
     .thumbnail{
         justify-content: start;
     }
-    .slider .list .item .content h2{
+    .slider .list .item .content h2{ text-wrap: balance;
         font-size: 40px;
     }
     .arrows{
@@ -333,15 +326,15 @@ header {
 :root {
     /*========== Colors ==========*/
     /*Color mode HSL(hue, saturation, lightness)*/
-    --first-color: hsl(269, 59%, 28%);
-    --title-color: hsl(0, 0%, 15%);
-    --text-color: hsl(0, 0%, 35%);
-    --body-color: hsl(0, 0%, 95%);
-    --container-color: hsl(0, 0%, 100%);
+    --first-color: var(--color-accent-2);
+    --title-color: var(--color-ink);
+    --text-color: var(--color-ink-2);
+    --body-color: var(--color-paper-2);
+    --container-color: var(--color-card);
   
     /*========== Font and typography ==========*/
     /*.5rem = 8px | 1rem = 16px ...*/
-    --body-font: "Poppins", sans-serif;
+    --body-font: var(--font-body);
     --h2-font-size: 1.25rem;
     --small-font-size: .813rem;
   }
@@ -349,14 +342,14 @@ header {
   .container {
     display: grid;
     place-items: center;
-    margin-inline: 1.5rem;
-    padding-block: 2rem;
+    margin-inline: var(--space-lg);
+    padding-block: var(--space-xl);
   }
   
   .card__container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    gap: var(--space-lg);
     width: 100%;
   }
 
@@ -385,15 +378,15 @@ header {
     object-fit: cover;
     border-radius: 1.5rem;
     display: block;
-    background-color: hsl(240, 10%, 85%);
+    background-color: var(--color-sugar);
   }
   
   .card__data {
     width: 85%;
     max-width: 320px;
     background-color: var(--container-color);
-    padding: 1.25rem 1.5rem;
-    box-shadow: 0 8px 24px hsla(0, 0%, 0%, .15);
+    padding: var(--space-lg) var(--space-lg);
+    box-shadow: var(--shadow-card);
     border-radius: 1rem;
     position: absolute;
     bottom: -9rem;
@@ -407,14 +400,14 @@ header {
   .card__description {
     display: block;
     font-size: var(--small-font-size);
-    margin-bottom: .25rem;
+    margin-bottom: var(--space-2xs);
   }
   
-  .card__title {
+  .card__title { text-wrap: balance;
     font-size: var(--h2-font-size);
     font-weight: 500;
     color: var(--title-color);
-    margin-bottom: .75rem;
+    margin-bottom: var(--space-sm);
   }
   
   .card__button {
@@ -487,12 +480,12 @@ header {
   
 
 .heading {
-    margin-left: 30px;
+    margin-left: var(--space-lg);
     text-align: left;
-    margin-bottom: 2rem; /* Adjust as needed */
+    margin-bottom: var(--space-xl); /* Adjust as needed */
 }
 
-.heading h1 {
+.heading h1 { text-wrap: balance;
     font-size: 2rem; /* Adjust as needed */
     font-weight: 500;
     text-align: center;
@@ -500,7 +493,7 @@ header {
 }
 
 .heading a {
-    color: #ffffff; /* Adjust color */
+    color: var(--color-paper); /* Adjust color */
     text-decoration: none;
 }
 
@@ -509,41 +502,37 @@ header {
 }
 
 .field {
-    margin-top: 20px;
-    margin-left: 1rem;
-    margin-right: 1rem;
-    margin-bottom: 1rem; /* Adjust as needed */
-    border: 2px solid #2b0b93; /* Set border color */
+    margin-top: var(--space-lg);
+    margin-left: var(--space-md);
+    margin-right: var(--space-md);
+    margin-bottom: var(--space-md); /* Adjust as needed */
+    border: 2px solid var(--color-accent-2); /* Set border color */
     border-radius: 10px; /* Adjust border radius */
-    padding: 1rem; /* Adjust padding */
+    padding: var(--space-md); /* Adjust padding */
     
-    backdrop-filter: blur(11px) saturate(148%);
-    -webkit-backdrop-filter: blur(11px) saturate(148%);
-    background-color: rgba(97, 129, 169, 0.43);
+    background-color: var(--color-sugar);
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.125);
+    border: 1px solid var(--color-rule);
 
 
 }
 
 .searchresult .field{
-  margin-top: 20px;
-    margin-left: 1rem;
-    margin-right: 1rem;
-    margin-bottom: 1rem; /* Adjust as needed */
-    border: 2px solid #f7f3f300; /* Set border color */
+  margin-top: var(--space-lg);
+    margin-left: var(--space-md);
+    margin-right: var(--space-md);
+    margin-bottom: var(--space-md); /* Adjust as needed */
+    border: 2px solid var(--color-rule); /* Set border color */
     border-radius: 10px; /* Adjust border radius */
-    padding: 1rem; /* Adjust padding */
+    padding: var(--space-md); /* Adjust padding */
   
-    backdrop-filter: blur(7px) saturate(29%);
-    -webkit-backdrop-filter: blur(7px) saturate(29%);
-    background-color: rgba(255, 255, 255, 0.705);
+    background-color: var(--color-paper-2);
     border-radius: 12px;
-    border: 1px solid rgba(209, 213, 219, 0.3);
+    border: 1px solid var(--color-rule);
 }
 
 .searchresult .field .heading h1 a{
-  color:#000
+  color:var(--color-ink)
 }
 
 
@@ -551,11 +540,11 @@ header {
 .novel_container {
   
   max-width: 800px;
-  margin: 5px auto;
-  background-color: #fff;
-  padding: 20px;
+  margin: var(--space-2xs) auto;
+  background-color: var(--color-card);
+  padding: var(--space-lg);
   border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--color-ink) 10%, transparent);
 }
 
 .novel-header {
@@ -571,10 +560,10 @@ header {
 }
 
 .novel-info {
-  margin-left: 30px;
+  margin-left: var(--space-lg);
 }
 
-.novel-info h1 {
+.novel-info h1 { text-wrap: balance;
   font-size: 24px;
   margin: 0;
 }
@@ -583,8 +572,8 @@ header {
   width: 100px;
   height: 40px;
   border-radius: 40px;
-  border: 1px solid rgba(255, 255, 255, 0.349);
-  background-color: rgb(12, 12, 12);
+  border: 1px solid color-mix(in oklab, var(--color-paper) 35%, transparent);
+  background-color: var(--color-ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -631,7 +620,7 @@ header {
 .novel-info .IconContainer {
   width: 30px;
   height: 30px;
-  background: linear-gradient(to bottom, rgb(255, 136, 255), rgb(172, 70, 255));
+  background: var(--color-accent-3);
   border-radius: 50px;
   display: flex;
   align-items: center;
@@ -648,56 +637,56 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--color-paper);
   z-index: 1;
   transition-duration: 0.3s;
   font-size: 1.04em;
 }
 
 .rating {
-  background-color: #ffc107;
-  color: #333;
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
   font-size: 16px;
-  padding: 5px 10px;
+  padding: var(--space-2xs) var(--space-sm);
   border-radius: 5px;
-  margin-top: 5px;
+  margin-top: var(--space-2xs);
 }
 
 .status, .author {
   font-size: 18px;
-  margin: 10px 0;
+  margin: var(--space-sm) 0;
 }
 
 .status span {
-  color: #28a745; /* green for completed, adjust as needed */
+  color: var(--color-success); /* green for completed, adjust as needed */
 }
 
 .author span {
-  color: #007bff; /* blue for author name, adjust as needed */
+  color: var(--color-accent-2); /* blue for author name, adjust as needed */
 }
 
 .novel-description {
   
-  margin-top: 20px;
-  margin-left: 10px;
+  margin-top: var(--space-lg);
+  margin-left: var(--space-sm);
 }
 
-.novel-description h2 {
+.novel-description h2 { text-wrap: balance;
   font-size: 20px;
-  margin-bottom: 10px;
+  margin-bottom: var(--space-sm);
 }
 
 .chapter-list {
-  margin-top: 20px;
-margin-left: 50px
+  margin-top: var(--space-lg);
+margin-left: var(--space-xl)
 
     
   
 }
 
-.chapter-list h2 {
-  font-size: 20px;
-  margin-bottom: 10px;
+.chapter-list h2 { text-wrap: balance;
+  font-size: var(--space-lg);
+  margin-bottom: var(--space-sm);
 }
 
 .chapter-list ul {
@@ -707,11 +696,11 @@ margin-left: 50px
 
 .chapter-list ul li {
   font-size: 18px;
-  margin-bottom: 5px;
+  margin-bottom: var(--space-2xs);
 }
 
 .chapter-list ul li a {
-  color: #007bff; /* blue for chapter links, adjust as needed */
+  color: var(--color-accent-2); /* blue for chapter links, adjust as needed */
   text-decoration: none;
 }
 
@@ -720,41 +709,27 @@ margin-left: 50px
 }
 
 /************Chapter_Content************/
-/*
-
-border-radius: 25px;
-backdrop-filter: blur(14.8px);
-padding: 2rem;
-box-shadow: 0 2px 10px rgb(0 0 0 / 10%), 0 10px 15px rgb(0 0 0 / 20%);
-box-sizing: border-box;
-background-image: linear-gradient(45deg, rgba(32,152,255,0.6), rgba(172,50,249,0.6));
-width: 100%;
-min-height: 70px;
-mix-blend-mode: hard-light;
-
-
-*/
 .content-wrap {
   margin: 0 auto;
   max-width: 1500px;
-  padding: 30px;
+  padding: var(--space-lg);
 }
 
 .titles {
-  background-color: #070707;
-  color: #c9d6ff;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
   text-align: center;
-  padding: 30px;
+  padding: var(--space-lg);
 }
 
-.titles h1 {
+.titles h1 { text-wrap: balance;
   font-size: 2.5em;
   margin: 0.5em 0;
 }
 
 .booktitle {
   text-decoration: none;
-  color: #fff; /* White text */
+  color: var(--color-paper); /* White text */
 }
 
 .chapter-title {
@@ -763,32 +738,32 @@ mix-blend-mode: hard-light;
 }
 
 .chapter-content {
-  background-color: #090909;
-  color: whitesmoke;
-  margin-top: 20px;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  margin-top: var(--space-lg);
   line-height: 1.6;
-  padding: 40px; 
+  padding: var(--space-xl); 
 }
 
 
 .chapternav {
   display: flex;
   justify-content: space-between;
-  margin-top: 30px;
+  margin-top: var(--space-lg);
 }
 
 /*********************edit_Profile*****************/
 .editProfilecontainer {
   max-width: 500px;
-  margin: 50px auto;
-  background-color: #c2c2c2;
-  padding: 30px;
+  margin: var(--space-xl) auto;
+  background-color: var(--color-paper-2);
+  padding: var(--space-lg);
   border-radius: 5px;
-  box-shadow: 0 0 10px rgba(135, 134, 134, 0.1);
+  box-shadow: var(--shadow-card);
 }
-.editProfilecontainer h1{
+.editProfilecontainer h1{ text-wrap: balance;
   text-align: center;
-  color: #535353;
+  color: var(--color-muted);
 }
 
 .editProfilecontainer form{
@@ -798,35 +773,35 @@ mix-blend-mode: hard-light;
 
 .editProfilecontainer label {
   font-weight: bold;
-  margin-top: 10px;
+  margin-top: var(--space-sm);
 }
 
 .editProfilecontainer input[type="text"],
 input[type="email"],
 input[type="password"] {
-  padding: 10px;
-  border: 1px solid #ccc;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-rule);
   border-radius: 3px;
 }
 
 .editProfilecontainer input[type="submit"] {
-  margin-top: 20px;
-  padding: 10px;
-  background-color: #762ef3;
-  color: #ffffff;
+  margin-top: var(--space-lg);
+  padding: var(--space-sm);
+  background-color: var(--color-accent-2);
+  color: var(--color-paper);
   border: none;
   border-radius: 3px;
   cursor: pointer;
 }
 
 .editProfilecontainer input[type="submit"]:hover {
-  background-color: #5f23c1;
+  background-color: color-mix(in oklab, var(--color-accent-2) 82%, var(--color-ink));
 }
 
 .navbutton{
-  margin-top: 10px;
-  margin-bottom: 10px;
-  padding: 10px;
+  margin-top: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  padding: var(--space-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -834,40 +809,39 @@ input[type="password"] {
 
 
 .buttonBack {
-  margin-left: 5px;
-  margin-right: 5px;
-  padding: 6px 14px; /* Reduce padding for a smaller button */
+  margin-left: var(--space-2xs);
+  margin-right: var(--space-2xs);
+  padding: var(--space-xs) var(--space-md); /* Reduce padding for a smaller button */
   font-size: 20px; /* Smaller font size */
   font-weight: 500; /* Keep text bold */
-  text-transform: uppercase; /* Capitalize text */
-  color: #ffffff; /* White text for contrast */
-  background-color: #762ef3; /* Button background color */
+  color: var(--color-paper); /* White text for contrast */
+  background-color: var(--color-accent-2); /* Button background color */
   border: none; /* Remove border */
   border-radius: 20px; /* Slightly smaller rounded edges */
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  box-shadow: 0 3px 5px color-mix(in oklab, var(--color-ink) 10%, transparent); /* Subtle shadow */
   cursor: pointer; /* Change cursor to pointer on hover */
   transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s; /* Smooth transitions */
 }
 
 .buttonBack:hover {
-  background-color: #5f23c1; /* Darken background on hover */
+  background-color: color-mix(in oklab, var(--color-accent-2) 82%, var(--color-ink)); /* Darken background on hover */
   transform: translateY(-1px); /* Slight lift effect */
-  box-shadow: 0 5px 7px rgba(0, 0, 0, 0.2); /* Enhance shadow */
+  box-shadow: 0 5px 7px color-mix(in oklab, var(--color-ink) 20%, transparent); /* Enhance shadow */
 }
 
 .buttonBack:active {
   transform: translateY(0); /* Subtle pressed effect */
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2); /* Reduce shadow */
+  box-shadow: 0 2px 3px color-mix(in oklab, var(--color-ink) 20%, transparent); /* Reduce shadow */
 }
 
 /**************Navbar********************/
 .navbar {
-  background-color: #000000 !important;/* Temporary background color for testing */
-  padding: 10px 40px !important; 
+  background-color: var(--color-ink) !important;/* Temporary background color for testing */
+  padding: var(--space-sm) var(--space-xl) !important; 
 }
 
 .navbar ul {
-  background-color:  #000000 !important; /* Temporary background color for testing */
+  background-color:  var(--color-ink) !important; /* Temporary background color for testing */
   list-style-type: none !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -875,9 +849,9 @@ input[type="password"] {
 }
 
 .navbar ul li {
-  background-color: #000000 !important; /* Temporary background color for testing */
+  background-color: var(--color-ink) !important; /* Temporary background color for testing */
   display: inline-block !important;
-  margin-right: 20px !important;
+  margin-right: var(--space-lg) !important;
 }
 
 .navbar ul li:last-child {
@@ -886,15 +860,15 @@ input[type="password"] {
 
 .navbar ul li a {
   text-decoration: none !important;
-  color: #fff !important;
-  padding: 10px 20px !important;
+  color: var(--color-paper) !important;
+  padding: var(--space-sm) var(--space-lg) !important;
   border-radius: 5px !important;
   transition: background-color 0.3s ease !important;
 }
 
 .navbar ul li a:hover,
 .navbar ul li a.active {
-  background-color: #b80193 !important;
+  background-color: var(--color-accent-2) !important;
 }
 
 .overlay {
@@ -903,12 +877,11 @@ input[type="password"] {
     left: 0;
     width: 100%;
     height: calc(100% - 60px); /* Adjust based on the height of your navbar */
-    background-color: rgba(0, 0, 0, 0.803);
+    background-color: color-mix(in oklab, var(--color-ink) 80%, transparent);
     z-index: 1000;
     display: none;
     opacity: 0;
     transform: scale(1.05);
-    backdrop-filter: blur(5px);
     transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
 }
 
@@ -920,7 +893,7 @@ input[type="password"] {
 }
 
 body.lock-scroll {
-    overflow: hidden;
+    overflow-y: hidden;
 }
 
 
@@ -936,33 +909,27 @@ body.lock-scroll {
   cursor: pointer;
   font-size: 20px;
   user-select: none;
-  margin-top: 30px;
-  margin-bottom: 30px;
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-lg);
   -webkit-tap-highlight-color: transparent;
 }
 
 .checkmark_container .checkmark {
-  margin-right: 10px;
+  margin-right: var(--space-sm);
   position: relative;
   top: 0;
   left: 0;
   height: 1.3em;
   width: 1.3em;
-  background-color: rgb(255, 253, 253);
+  background-color: var(--color-card);
   border-radius: 0.3em;
-  transition: all 0.25s;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   --spread: 50px;
 }
 
 .checkmark_container input:checked ~ .checkmark {
-  background-color: #000000;
-  box-shadow: -10px -10px var(--spread) 0px rgb(17, 0, 248),
-    0 -10px var(--spread) 0px rgb(243, 11, 243),
-    10px -10px var(--spread) 0px rgb(253, 228, 0),
-    10px 0 var(--spread) 0px rgb(107, 255, 21),
-    10px 10px var(--spread) 0px rgb(76, 0, 255),
-    0 10px var(--spread) 0px rgb(255, 196, 0),
-    -10px 10px var(--spread) 0px rgb(90, 105, 240);
+  background-color: var(--color-accent-2);
+  box-shadow: var(--shadow-card);
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
@@ -970,13 +937,13 @@ body.lock-scroll {
   content: "";
   position: absolute;
   transform: rotate(0deg);
-  border: 0.1em solid rgba(0, 0, 0, 0.863);
+  border: 0.1em solid color-mix(in oklab, var(--color-ink) 86%, transparent);
   left: 0;
   top: 0;
   width: 1.1em;
   height: 1.1em;
   border-radius: 0.25em;
-  transition: all 0.25s, border-width 0.1s;
+  transition: border-color 0.25s ease, transform 0.25s ease, border-width 0.1s ease;
 }
 
 /* Show the checkmark when checked */
@@ -985,7 +952,7 @@ body.lock-scroll {
   top: 0.25em;
   width: 0.25em;
   height: 0.5em;
-  border-color: rgba(238, 238, 238, 0) white white #fff0;
+  border-color: transparent var(--color-paper) var(--color-paper) transparent;
   border-width: 0 0.15em 0.15em 0;
   border-radius: 0em;
   transform: rotate(45deg);
@@ -993,29 +960,29 @@ body.lock-scroll {
 
 .overlayForm {
   margin: 0 auto;
-  padding: 50px;
+  padding: var(--space-xl);
   display: flex;
   
 }
 
 .checkmark_container span{
-  color : rgb(255, 253, 253)
+  color : var(--color-paper)
 }
 
 
 .overlayForm button {
   display: inline-block;
   border-radius: 4px;
-  background-color: #3d405b;
-  border: none;
-  color: #FFFFFF;
+  background-color: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
   text-align: center;
   font-size: 17px;
-  padding: 16px;
+  padding: var(--space-md);
   width: 130px;
-  transition: all 0.5s;
+  transition: background-color 0.5s ease, transform 0.5s ease;
   cursor: pointer;
-  margin: 5px;
+  margin: var(--space-2xs);
  }
  
 .overlayForm button span {
@@ -1035,7 +1002,7 @@ body.lock-scroll {
  }
  
  .overlayForm button:hover span {
-  padding-right: 15px;
+  padding-right: var(--space-md);
  }
  
  .overlayForm button:hover span:after {
@@ -1046,14 +1013,14 @@ body.lock-scroll {
 
 
 .dropdown{
-  margin-top: -50px;
+  margin-top: calc(-1 * var(--space-xl));
   height: 30px;
   width: 30px;
 }
 
 .checkmark_textfield input{
-  background-color: #121111f6;
-  color: #ffffff;
+  background-color: var(--color-ink-2);
+  color: var(--color-paper);
   height: 30px;
   border-radius: 5px;
 
@@ -1065,15 +1032,15 @@ body.lock-scroll {
   display: flex;
   flex-direction: row;
   align-items: center;
-  margin-top: 10px;
+  margin-top: var(--space-sm);
   
 }
 
 .UserRating span {
-  margin-right: 10px;
+  margin-right: var(--space-sm);
   font-size: 16px;
   margin-left: 0px;
-  color: #333;
+  color: var(--color-ink-2);
 }
 
 .UserRating input {

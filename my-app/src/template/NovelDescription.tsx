@@ -131,7 +131,7 @@ const NovelDescription: React.FC<NovelDescriptionProps> = ({
               onClick={handleClick}
             >
               <span className="IconContainer">
-                <svg viewBox="0 0 384 512" height="0.9em" className="icon">
+                <svg viewBox="0 0 384 512" height="0.9em" className="icon" aria-hidden="true">
                   <path d="M0 48V487.7C0 501.1 10.9 512 24.3 512c5 0 9.9-1.5 14-4.4L192 400 345.7 507.6c4.1 2.9 9 4.4 14 4.4c13.4 0 24.3-10.9 24.3-24.3V48c0-26.5-21.5-48-48-48H48C21.5 0 0 21.5 0 48z"></path>
                 </svg>
               </span>
@@ -152,7 +152,8 @@ const NovelDescription: React.FC<NovelDescriptionProps> = ({
                     <svg
                       className="star"
                       viewBox="0 0 24 24"
-                      fill={ratingValue <= displayedRating ? "#ffc107" : "#e4e5e9"}
+                      aria-hidden="true"
+                      style={{ fill: ratingValue <= displayedRating ? "var(--color-accent)" : "var(--color-paper-3)" }}
                     >
                       <path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.897l-7.334 3.868 1.4-8.168L.132 9.21l8.2-1.192z" />
                     </svg>

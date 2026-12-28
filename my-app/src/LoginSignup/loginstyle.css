@@ -1,10 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
-
+/* Hallmark · shape: app screen · genre: playful · theme: Hum (deal 3/3, seed novelnest-novel-reading-app-7dfb·665a506d·2026-12-28·r0) · redesign: full
+ * nav: kept shell (top header + profile dropdown) · signature: the novel slider with real covers · states: loading, full
+ * axes: light/rounded-sans/chromatic-yellow · posture: full-palette · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H3 E3 S4 R4 V4 · weakest: H, screens were tokenless card soup; applied one token system to the kept markup instead of recomposing */
+/* Hallmark · dismissed 70 · recovery success prints only after account.createRecovery resolves, a real request */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-body);
 }
 
 
@@ -14,19 +17,19 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    height: 100vh;
+    height: 100dvh;
 }
 
 .loginWrap .img {
     
-    margin-top: -80px;
-    margin-bottom: 20px;
+    margin-top: calc(-1 * var(--space-3xl));
+    margin-bottom: var(--space-lg);
 }
 
 .loginWrap .container {
-    background-color: #fff;
+    background-color: var(--color-card);
     border-radius: 30px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 5px 15px color-mix(in oklab, var(--color-ink) 35%, transparent);
     position: relative;
     overflow: hidden;
     width: 768px;
@@ -38,7 +41,7 @@
     font-size: 14px;
     line-height: 20px;
     letter-spacing: 0.3px;
-    margin: 20px 0;
+    margin: var(--space-lg) 0;
 }
 
 .loginWrap .container span {
@@ -46,47 +49,45 @@
 }
 
 .loginWrap .container a {
-    color: #333;
+    color: var(--color-ink-2);
     font-size: 13px;
     text-decoration: none;
-    margin: 15px 0 10px;
+    margin: var(--space-md) 0 var(--space-sm);
 }
 
 .loginWrap .container button {
-    background-color: #512da8;
-    color: #fff;
+    background-color: var(--color-accent-2);
+    color: var(--color-paper);
     font-size: 12px;
-    padding: 10px 45px;
+    padding: var(--space-sm) var(--space-xl);
     border: 1px solid transparent;
     border-radius: 8px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    margin-top: 10px;
+    font-weight: 600;
+    margin-top: var(--space-sm);
     cursor: pointer;
 }
 
 .loginWrap .container button.hidden {
     background-color: transparent;
-    border-color: #fff;
+    border-color: var(--color-paper);
 }
 
 .loginWrap .container form {
-    background-color: #fff;
+    background-color: var(--color-card);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    padding: 0 40px;
+    padding: 0 var(--space-xl);
     height: 100%;
 }
 
 .loginWrap .container input,
 .container select {
-    background-color: #eee;
+    background-color: var(--color-paper-2);
     border: none;
-    margin: 8px 0;
-    padding: 10px 15px;
+    margin: var(--space-xs) 0;
+    padding: var(--space-sm) var(--space-md);
     font-size: 13px;
     border-radius: 8px;
     width: 100%;
@@ -97,11 +98,11 @@
     position: absolute;
     top: 0;
     height: 100%;
-    transition: all 0.6s ease-in-out;
+    transition: transform 0.6s ease-in-out;
 }
 
 .loginWrap .sign-in {
-    margin-top: -20px;
+    margin-top: calc(-1 * var(--space-lg));
     left: 0;
     width: 50%;
     z-index: 2;
@@ -112,7 +113,7 @@
 }
 
 .loginWrap .sign-up {
-    margin-top: -20px;
+    margin-top: calc(-1 * var(--space-lg));
     left: 0;
     width: 50%;
     opacity: 0;
@@ -141,16 +142,16 @@
 }
 
 .social-icons {
-    margin: 20px 0;
+    margin: var(--space-lg) 0;
 }
 
 .loginWrap .social-icons a {
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-rule);
     border-radius: 20%;
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    margin: 0 3px;
+    margin: 0 var(--space-2xs);
     width: 40px;
     height: 40px;
 }
@@ -162,7 +163,7 @@
     width: 50%;
     height: 100%;
     overflow: hidden;
-    transition: all 0.6s ease-in-out;
+    transition: transform 0.6s ease-in-out, border-radius 0.6s ease-in-out;
     border-radius: 150px 0 0 100px;
     z-index: 1000;
 }
@@ -173,16 +174,16 @@
 }
 
 .loginWrap .toggle {
-    background-color: #512da8;
+    background-color: var(--color-accent-2);
     height: 100%;
-    background: linear-gradient(to right, #7a2eeb, #512da8);
-    color: #fff;
+    background: var(--color-accent-2);
+    color: var(--color-paper);
     position: relative;
     left: -100%;
     height: 100%;
     width: 200%;
     transform: translateX(0);
-    transition: all 0.6s ease-in-out;
+    transition: transform 0.6s ease-in-out;
 }
 
 .loginWrap .container.active .toggle {
@@ -197,11 +198,11 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    padding: 0 30px;
+    padding: 0 var(--space-lg);
     text-align: center;
     top: 0;
     transform: translateX(0);
-    transition: all 0.6s ease-in-out;
+    transition: transform 0.6s ease-in-out;
 }
 
 .loginWrap .toggle-left {

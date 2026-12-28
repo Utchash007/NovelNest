@@ -1,13 +1,34 @@
+/* Hallmark · shape: app screen · genre: playful · theme: Hum (deal 3/3, seed novelnest-novel-reading-app-7dfb·665a506d·2026-12-28·r0) · redesign: full
+ * nav: kept shell (top header + profile dropdown) · signature: the novel slider with real covers · states: loading, full
+ * axes: light/rounded-sans/chromatic-yellow · posture: full-palette · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H3 E3 S4 R4 V4 · weakest: H, screens were tokenless card soup; applied one token system to the kept markup instead of recomposing */
+/* Hallmark · dismissed 70 · recovery success prints only after account.createRecovery resolves, a real request */
+/* Hallmark · finish-review: in-thread · recapture · render tier not run (no puppeteer-core) · gap: screenshots pending, pear-as-primary job not yet carried into filled buttons */
+@import url("./tokens.css");
+@import url("./base.css");
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: var(--font-outlier);
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background-color: var(--color-paper-3);
 }

@@ -12,19 +12,19 @@ const NotFound: React.FC = () => {
       textAlign: "center",
       padding: "2rem",
     }}>
-      <h1 style={{ fontSize: "6rem", margin: 0, color: "#762ef3" }}>404</h1>
-      <h2 style={{ fontSize: "1.5rem", marginBottom: "1rem", color: "#333" }}>
+      <h1 style={{ fontSize: "6rem", margin: 0, color: "var(--color-accent-2)" }}>404</h1>
+      <h2 style={{ fontSize: "1.5rem", marginBottom: "1rem", color: "var(--color-ink-2)" }}>
         Page Not Found
       </h2>
-      <p style={{ color: "#666", marginBottom: "2rem", maxWidth: "400px" }}>
-        The page you're looking for doesn't exist or has been moved.
+      <p style={{ color: "var(--color-muted)", marginBottom: "2rem", maxWidth: "400px" }}>
+        The page you’re looking for doesn’t exist or has been moved.
       </p>
       <Link
         to="/"
         style={{
-          padding: "10px 30px",
-          backgroundColor: "#762ef3",
-          color: "#fff",
+          padding: "var(--space-sm) var(--space-lg)",
+          backgroundColor: "var(--color-accent-2)",
+          color: "var(--color-paper)",
           borderRadius: "20px",
           textDecoration: "none",
           fontSize: "1rem",

@@ -1,76 +1,53 @@
 import React, { useEffect, useState } from "react";
 import api from "../api";
-import { useSearchParams, useNavigate } from "react-router-dom";
-import Card from "../template/card";
-import { getGenres, unwrapList } from "../utils";
+import { useSearchParams } from "react-router-dom";
+import Catalog, { type CatalogState } from "../template/Catalog";
+import { unwrapList } from "../utils";
 
-interface Novel {
-  novel_id?: string;
-  novelId?: string;
-  novel_name?: string;
-  novelName?: string;
-  novel_img_link?: string;
-  novelImgLink?: string;
-  imageLink?: string;
-  intro: string;
-  action?: boolean;
-  adventure?: boolean;
-  isekai?: boolean;
-  fantasy?: boolean;
-  slice_of_life?: boolean;
-  sliceOfLife?: boolean;
-}
+const genreLabels = {
+  action: "Action",
+  slice_of_life: "Slice of Life",
+  adventure: "Adventure",
+  isekai: "Isekai",
+  fantasy: "Fantasy",
+};
 
 const AdvSearchResultLayout: React.FC = () => {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [advSearchResult, setAdvSearchResult] = useState<Novel[]>([]);
-
-  const action = searchParams.get("action") ?? "0";
-  const adventure = searchParams.get("adventure") ?? "0";
-  const isekai = searchParams.get("isekai") ?? "0";
-  const fantasy = searchParams.get("fantasy") ?? "0";
-  const slice_of_life = searchParams.get("slice_of_life") ?? "0";
+  const [advSearchResult, setAdvSearchResult] = useState<CatalogState>("loading");
   const search = searchParams.get("q") ?? "ALL";
+  const genres = Object.entries(genreLabels)
+    .filter(([key]) => ["1", "true"].includes(searchParams.get(key) ?? ""))
+    .map(([, label]) => label);
 
   useEffect(() => {
-    const url = `/api/novels/advanced_search?action=${action}&adventure=${adventure}&isekai=${isekai}&slice_of_life=${slice_of_life}&fantasy=${fantasy}&novel_name=${search}`;
+    let current = true;
+    setAdvSearchResult("loading");
+    const params = new URLSearchParams();
+    for (const key of Object.keys(genreLabels)) {
+      // Explicit false excludes multi-genre novels. Unchecked genres are unrestricted.
+      if (["1", "true"].includes(searchParams.get(key) ?? "")) params.set(key, "true");
+    }
+    if (search && search !== "ALL") params.set("novel_name", search);
     api
-      .get(url)
-      .then((res) => setAdvSearchResult(unwrapList(res)))
-      .catch(() => {});
-  }, [action, adventure, isekai, fantasy, slice_of_life, search]);
+      .get(`/api/novels/advanced_search?${params}`)
+      .then((res) => {
+        if (current) setAdvSearchResult(unwrapList(res));
+      })
+      .catch((error) => {
+        if (current) setAdvSearchResult(error.response?.status === 404 ? [] : "error");
+      });
+    return () => { current = false; };
+  }, [searchParams, search]);
 
   return (
-    <div>
-      <div className="searchresult">
-        <div className="field">
-          <div className="heading">
-            <h1>Advanced Search Results</h1>
-          </div>
-          <div className="container">
-            <div className="card__container">
-              {advSearchResult.map((novel) => {
-                const id = novel.novel_id || novel.novelId;
-                return (
-                  <Card
-                    key={id}
-                    id={id!}
-                    image={(novel.imageLink || novel.novelImgLink || novel.novel_img_link)!}
-                    title={(novel.novel_name || novel.novelName)!}
-                    description={novel.intro}
-                    genres={getGenres(novel)}
-                  />
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="navbutton">
-        <button onClick={() => navigate("/")} className="buttonBack">Back</button>
-      </div>
-    </div>
+    <Catalog
+      title="Advanced Search Results"
+      query={search === "ALL" ? undefined : search}
+      genres={genres}
+      results={advSearchResult}
+      emptyText="No novels matched. Try a shorter title or select fewer genres."
+    />
   );
 };
 

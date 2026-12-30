@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Icon from "../Icon";
 import { useNavigate } from "react-router-dom";
 
 const SearchBar: React.FC = () => {
@@ -6,7 +7,10 @@ const SearchBar: React.FC = () => {
   const navigate = useNavigate();
 
   const goToSearch = () => {
-    navigate(`/search/${searchQuery}`);
+    const query = searchQuery.trim();
+    if (!query) return navigate("/novels");
+    const encoded = encodeURIComponent(query);
+    navigate(/^(advanced|\.{1,2})$/i.test(query) ? `/search/advanced?q=${encoded}` : `/search/${encoded}`);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -25,10 +29,10 @@ const SearchBar: React.FC = () => {
         id="searchInput"
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        placeholder="Search novels..."
+        placeholder="Search"
       />
       <button type="submit" id="searchButton">
-        Search
+        <Icon name="search" /><span className="visually-hidden">Search</span>
       </button>
     </form>
   );

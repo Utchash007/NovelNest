@@ -14,6 +14,7 @@ interface Novel {
   novelImgLink?: string;
   imageLink?: string;
   intro: string;
+  chapter?: number;
   action?: boolean;
   adventure?: boolean;
   isekai?: boolean;
@@ -24,6 +25,8 @@ interface Novel {
 
 interface HistoryEntry {
   novelId: string;
+  chapterNo?: number;
+  chapter_no?: number;
 }
 
 const Homepage: React.FC = () => {
@@ -36,113 +39,106 @@ const Homepage: React.FC = () => {
   const [fantasyNovels, setFantasyNovels] = useState<Novel[]>([]);
   const [novelHistory, setNovelHistory] = useState<Novel[]>([]);
   const [loading, setLoading] = useState(true);
+  const [historyLoading, setHistoryLoading] = useState(true);
+  const [historyFailed, setHistoryFailed] = useState(false);
 
   useEffect(() => {
-    Promise.all([
-      api.get("/api/novels/novel_action"),
-      api.get("/api/novels/novel_slice_of_life"),
-      api.get("/api/novels/novel_adventure"),
-      api.get("/api/novels/novel_isekai"),
-      api.get("/api/novels/novel_fantasy"),
-      api.get("/api/history/get_history"),
-    ])
-      .then(([actionRes, solRes, advRes, isekaiRes, fantasyRes, historyRes]) => {
-        setActionNovels(unwrapList(actionRes));
-        setSliceoflifeNovels(unwrapList(solRes));
-        setAdventureNovels(unwrapList(advRes));
-        setIsekaiNovels(unwrapList(isekaiRes));
-        setFantasyNovels(unwrapList(fantasyRes));
+    let current = true;
+    const shelves = [
+      ["action", setActionNovels],
+      ["slice_of_life", setSliceoflifeNovels],
+      ["adventure", setAdventureNovels],
+      ["isekai", setIsekaiNovels],
+      ["fantasy", setFantasyNovels],
+    ] as const;
 
-        // Chain history → novel details in one pass (no waterfall)
-        const historyEntries: HistoryEntry[] = unwrapList(historyRes);
-        if (historyEntries.length > 0) {
-          Promise.all(
-            historyEntries.map((entry) =>
-              api
-                .get(`/api/novels/${entry.novelId}`)
-                .then((r) => unwrapListOrSingle(r)[0])
-            )
-          ).then((novels) => setNovelHistory(novels.filter(Boolean)));
-        }
+    Promise.allSettled(shelves.map(async ([genre, setNovels]) => {
+      const response = await api.get(`/api/novels/novel_${genre}`);
+      if (current) setNovels(unwrapList(response));
+    })).then(() => { if (current) setLoading(false); });
 
-        setLoading(false);
+    api.get("/api/history/get_history")
+      .then(async (response) => {
+        const entries: HistoryEntry[] = unwrapList(response);
+        const books = await Promise.all(entries.map(async (entry) => {
+          const result = await api.get(`/api/novels/${entry.novelId}`);
+          const novel = unwrapListOrSingle(result)[0];
+          const chapter = Number(entry.chapterNo ?? entry.chapter_no);
+          return novel && { ...novel, chapter: chapter > 0 ? chapter : undefined };
+        }));
+        if (current) setNovelHistory(books.filter(Boolean));
       })
-      .catch(() => setLoading(false));
+      .catch(() => { if (current) setHistoryFailed(true); })
+      .finally(() => { if (current) setHistoryLoading(false); });
+
+    return () => { current = false; };
   }, [user_id]);
 
-  if (loading) {
-    return (
-      <div className="spinner-box">
-        <div className="circle-border">
-          <div className="circle-core"></div>
-        </div>
-      </div>
-    );
-  }
-
   const renderSection = (title: string, novels: Novel[]) => (
-    <div className="field">
-      <div className="heading">
-        <h2>{title}</h2>
+    <section className="shelf">
+      <h2>{title}</h2>
+      {!novels.length && (
+        <p className="shelf-note">
+          {loading ? "Loading novels…" : "No novels available in this genre right now."}
+        </p>
+      )}
+      <div className="card__container">
+        {novels.map((novel) => {
+          const id = novel.novel_id || novel.novelId;
+          return (
+            <Card
+              key={id}
+              id={id!}
+              image={(novel.imageLink || novel.novelImgLink || novel.novel_img_link)!}
+              title={(novel.novel_name || novel.novelName)!}
+              description={novel.intro}
+              genres={getGenres(novel)}
+            />
+          );
+        })}
       </div>
-      <div className="container">
-        <div className="card__container">
-          {novels.map((novel) => {
-            const id = novel.novel_id || novel.novelId;
-            return (
-              <Card
-                key={id}
-                id={id!}
-                image={(novel.imageLink || novel.novelImgLink || novel.novel_img_link)!}
-                title={(novel.novel_name || novel.novelName)!}
-                description={novel.intro}
-                genres={getGenres(novel)}
-              />
-            );
-          })}
-        </div>
-      </div>
-    </div>
+    </section>
   );
 
   return (
-    <div>
+    <div className="wrap home">
       <h1 className="visually-hidden">Discover novels on NovelNest</h1>
       <Slider />
+      {novelHistory.length > 0 && (
+        <section className="shelf history">
+          <h2>Continue Reading</h2>
+          <div className="history-list">
+            {novelHistory.map((novel) => {
+              const id = novel.novel_id || novel.novelId;
+              return (
+                <Card
+                  key={id}
+                  id={id!}
+                  image={(novel.imageLink || novel.novelImgLink || novel.novel_img_link)!}
+                  title={(novel.novel_name || novel.novelName)!}
+                  description={novel.intro}
+                  genres={getGenres(novel)}
+                  chapter={novel.chapter}
+                />
+              );
+            })}
+          </div>
+        </section>
+      )}
       {renderSection("Action", actionNovels)}
       {renderSection("Slice of Life", sliceoflifeNovels)}
       {renderSection("Adventure", adventureNovels)}
       {renderSection("Isekai", isekaiNovels)}
       {renderSection("Fantasy", fantasyNovels)}
 
-      <div className="field">
-        <div className="heading">
+      {!historyLoading && !novelHistory.length && (
+        <section className="shelf">
           <h2>Continue Reading</h2>
-        </div>
-        <div className="container">
-          <div className="card__container">
-            {novelHistory.length > 0 ? (
-              novelHistory.map((novel) => {
-                const id = novel.novel_id || novel.novelId;
-                return (
-                  <Card
-                    key={id}
-                    id={id!}
-                    image={(novel.imageLink || novel.novelImgLink || novel.novel_img_link)!}
-                    title={(novel.novel_name || novel.novelName)!}
-                    description={novel.intro}
-                    genres={getGenres(novel)}
-                  />
-                );
-              })
-            ) : (
-              <div className="placeholder-message">
-                <p>No books in your reading history yet! Explore novels and start reading to see them here.</p>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
+          <p className="shelf-note">{historyFailed
+            ? "Couldn’t load your reading history. Refresh to try again."
+            : "No books in your reading history yet! Explore novels and start reading to see them here."}</p>
+        </section>
+      )}
     </div>
   );
 };

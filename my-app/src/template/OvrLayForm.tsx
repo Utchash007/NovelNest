@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const OvrLayForm: React.FC = () => {
+const OvrLayForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const [action, setAction] = useState(false);
   const [sliceoflife, setSliceOfLife] = useState(false);
   const [adventure, setAdventure] = useState(false);
@@ -17,7 +17,8 @@ const OvrLayForm: React.FC = () => {
     params.set("isekai", Number(isekai).toString());
     params.set("fantasy", Number(fantasy).toString());
     params.set("slice_of_life", Number(sliceoflife).toString());
-    params.set("q", search || "ALL");
+    params.set("q", search.trim() || "ALL");
+    onClose();
     navigate(`/search/advanced?${params.toString()}`);
   };
 
@@ -30,6 +31,8 @@ const OvrLayForm: React.FC = () => {
             handleSearch();
           }}
         >
+          <fieldset>
+          <legend>Genres</legend>
           {[
             { label: "Action", value: action, setter: setAction },
             { label: "Slice of Life", value: sliceoflife, setter: setSliceOfLife },
@@ -43,22 +46,21 @@ const OvrLayForm: React.FC = () => {
                 checked={value}
                 onChange={() => setter((prev) => !prev)}
               />
-              <div className="checkmark"></div>
               <span>{label}</span>
             </label>
           ))}
+          </fieldset>
           <label className="checkmark_textfield">
-            <span className="visually-hidden">Search novels</span>
+            <span>Novel title (optional)</span>
             <input
               type="text"
-              placeholder="Search"
+              placeholder="Any title"
               aria-label="Search novels"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
           </label>
-          <br />
-          <button className="ovrButton" type="button" onClick={handleSearch}>
+          <button className="button ovrButton" type="button" onClick={handleSearch}>
             <span>Search</span>
           </button>
         </form>

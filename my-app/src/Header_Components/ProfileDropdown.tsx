@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { getStoredAuth, getStoredUsername } from "../storage";
+import { getStoredUsername } from "../storage";
 import { useAuth } from "../AuthContext";
 
 const iconProps = {
@@ -21,9 +21,8 @@ const ProfileDropdown: React.FC = () => {
   const navigate = useNavigate();
   const { logout } = useAuth();
 
-  const storedAuth = getStoredAuth();
   const user_name = getStoredUsername();
-  void storedAuth;
+
 
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -38,21 +37,23 @@ const ProfileDropdown: React.FC = () => {
   };
 
   return (
-    <div className="profile-dropdown" onKeyDown={handleKeyDown}>
+    <div className="profile-dropdown" onKeyDown={handleKeyDown}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) closeDropdown(); }}>
       <button
         ref={buttonRef}
         type="button"
         className="profile-dropdown-btn"
         onClick={toggleDropdown}
         aria-expanded={isActive}
+        aria-label={`Profile for ${user_name || "reader"}`}
         aria-haspopup="menu"
         aria-controls="profile-menu"
       >
         <span className="profile-img" aria-hidden="true">
-          <span className="profile-status"></span>
+          {user_name?.slice(0, 1).toUpperCase() || "N"}
         </span>
         <span>
-          {user_name}
+          <span className="profile-name">{user_name}</span>
           <svg {...iconProps} aria-hidden="true" focusable="false" width={14} height={14}>
             <polyline points="6 9 12 15 18 9" />
           </svg>

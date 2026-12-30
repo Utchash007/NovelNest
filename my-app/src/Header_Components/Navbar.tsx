@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import Icon from "../Icon";
+import { NavLink } from "react-router-dom";
 import OvrLayForm from "../template/OvrLayForm";
 
 const FOCUSABLE =
@@ -18,11 +19,9 @@ const Navbar: React.FC = () => {
   const isFilterOpen = activeLink === "advancedFilter";
 
   useEffect(() => {
-    if (isFilterOpen) {
-      document.body.classList.add("lock-scroll");
-    } else {
-      document.body.classList.remove("lock-scroll");
-    }
+    if (!isFilterOpen) return;
+    document.body.classList.add("lock-scroll");
+    return () => document.body.classList.remove("lock-scroll");
   }, [isFilterOpen]);
 
   // Move focus into the panel on open; return it to the trigger on close.
@@ -65,11 +64,14 @@ const Navbar: React.FC = () => {
   }, [isFilterOpen]);
 
   return (
-    <div>
+    <div className="navigation">
       <nav className="navbar" aria-label="Primary">
         <ul>
           <li>
-            <Link to="/novels">Novel List</Link>
+            <NavLink to="/novels">Novel List</NavLink>
+          </li>
+          <li>
+            <NavLink to="/bookmarks">Bookmarks</NavLink>
           </li>
           <li>
             <button
@@ -81,13 +83,7 @@ const Navbar: React.FC = () => {
               aria-controls="advanced-filter-panel"
               aria-haspopup="dialog"
             >
-              Advanced Filter
-              <img
-                className="dropdown"
-                src="./Assets/arrow-drop-down-svgrepo-com.png"
-                alt=""
-                aria-hidden="true"
-              />
+              <Icon name="filter" size={18} />Advanced Filter
             </button>
           </li>
         </ul>
@@ -96,13 +92,22 @@ const Navbar: React.FC = () => {
         ref={panelRef}
         id="advanced-filter-panel"
         className={`overlay ${isFilterOpen ? "active" : ""}`}
+        onClick={(event) => { if (event.target === event.currentTarget) setActiveLink(""); }}
         role="dialog"
         aria-modal="true"
         aria-label="Advanced filter"
         inert={!isFilterOpen}
         aria-hidden={!isFilterOpen}
       >
-        <OvrLayForm />
+        <div className="filter-sheet">
+          <div className="filter-heading">
+            <h2>Advanced Filter</h2>
+            <button type="button" className="round" aria-label="Close filter" onClick={() => setActiveLink("")}>
+              <Icon name="close" />
+            </button>
+          </div>
+          <OvrLayForm onClose={() => setActiveLink("")} />
+        </div>
       </div>
     </div>
   );

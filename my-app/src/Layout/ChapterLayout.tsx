@@ -4,8 +4,9 @@ import { useNavigate, useParams } from "react-router-dom";
 import CptIntro from "../template/CptIntro";
 import CptContent from "../template/CptContent";
 import { getStoredAuth, clearStoredAuth } from "../storage";
-import { unwrapListOrSingle, unwrapObject } from "../utils";
+import { unwrapListOrSingle } from "../utils";
 import { create_read } from "../Generic_API/Create_Read_history";
+import "../reader.css";
 
 interface ChapterData {
   descript_id?: string;
@@ -26,11 +27,11 @@ interface NovelData {
 }
 
 interface ChapterStatus {
-  chapter: string;
+  chapter?: string;
+  rank?: string;
 }
 
 const ChapterLayout: React.FC = () => {
-  const user_id = getStoredAuth()?.user_id;
   const { novel_id, cpt_no } = useParams<{ novel_id: string; cpt_no: string }>();
   const navigate = useNavigate();
 
@@ -38,16 +39,23 @@ const ChapterLayout: React.FC = () => {
   const [noveldata, setNovelData] = useState<NovelData[]>([]);
   const [isUnauthorized, setIsUnauthorized] = useState(false);
   const [chapterStatus, setChapterStatus] = useState<ChapterStatus | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   const nxt_cpt_no = String(parseInt(cpt_no ?? "0") + 1);
   const prev_cpt_no = String(parseInt(cpt_no ?? "0") - 1);
 
-  const statusString = chapterStatus?.chapter;
+  const statusString = chapterStatus?.rank ?? chapterStatus?.chapter;
 
   useEffect(() => {
     const parsedToken = getStoredAuth();
     if (!parsedToken?.access) { setIsUnauthorized(true); return; }
 
+    let current = true;
+    setLoading(true);
+    setFailed(false);
+    setChapterStatus(null);
+    window.scrollTo(0, 0);
     create_read(novel_id!, parseInt(cpt_no!, 10));
 
     Promise.all([
@@ -57,29 +65,45 @@ const ChapterLayout: React.FC = () => {
       api.get(`/api/chapter/chapter_rank?novel_id=${novel_id}&cpt_no=${cpt_no}`),
     ])
       .then(([chapterRes, novelRes, , statusRes]) => {
+        if (!current) return;
         setChapterData(unwrapListOrSingle(chapterRes));
         setNovelData(unwrapListOrSingle(novelRes).filter(Boolean));
-        setChapterStatus(unwrapObject(statusRes) as ChapterStatus | null);
+        setChapterStatus(unwrapListOrSingle(statusRes)[0] ?? null);
       })
       .catch((error) => {
+        if (!current) return;
+        setFailed(true);
         if (error.response?.status === 401) {
           clearStoredAuth();
           setIsUnauthorized(true);
         }
-      });
+      })
+      .finally(() => { if (current) setLoading(false); });
+    return () => { current = false; };
   }, [novel_id, cpt_no]);
 
-  if (isUnauthorized) return null;
+  if (isUnauthorized) {
+    return <p className="wrap reader-message" role="alert">Your session has expired. Sign in again to read this chapter.</p>;
+  }
+  if (loading) {
+    return (
+      <div className="spinner-box" role="status">
+        <span className="visually-hidden">Loading chapter…</span>
+        <div className="circle-border"><div className="circle-core" /></div>
+      </div>
+    );
+  }
 
   return (
-    <div>
-      <div className="content-wrap">
+    <div className="wrap reader-page">
+      {failed || !chapterdata.length ? (
+        <p role="alert">{failed ? "Couldn’t load this chapter. Try refreshing the page." : "This chapter is unavailable."}</p>
+      ) : (
         <article id="chapter-article">
-          <section className="page-in content-wrap" />
           {chapterdata.map((data) => {
             const descId = data.descript_id || data.descriptId;
             const title = data.chapter_title || data.chapterTitle;
-            const nid = data.novel_id || data.novelId;
+            const nid = data.novel_id || data.novelId || novel_id;
             return (
               <CptIntro
                 key={descId}
@@ -95,21 +119,16 @@ const ChapterLayout: React.FC = () => {
             return <CptContent key={descId} cpt_text={text!} />;
           })}
         </article>
-      </div>
-      <div className="navbutton">
-        {statusString === "First" && (
-          <button onClick={() => navigate(`/novel/${novel_id}/chapter/${nxt_cpt_no}`)} className="buttonBack">Next</button>
+      )}
+      <nav className="reader-nav" aria-label="Chapters">
+        {(statusString === "Middle" || statusString === "Last") && Number(cpt_no) > 1 && (
+          <button type="button" onClick={() => navigate(`/novel/${novel_id}/chapter/${prev_cpt_no}`)} className="button secondary">Previous</button>
         )}
-        {statusString === "Middle" && (
-          <div>
-            <button onClick={() => navigate(`/novel/${novel_id}/chapter/${prev_cpt_no}`)} className="buttonBack">Prev</button>
-            <button onClick={() => navigate(`/novel/${novel_id}/chapter/${nxt_cpt_no}`)} className="buttonBack">Next</button>
-          </div>
+        <button type="button" onClick={() => navigate(`/novel/${novel_id}`)} className="reader-index">Back to chapters</button>
+        {(statusString === "First" || statusString === "Middle") && (
+          <button type="button" onClick={() => navigate(`/novel/${novel_id}/chapter/${nxt_cpt_no}`)} className="button reader-next">Next</button>
         )}
-      </div>
-      <div className="navbutton">
-        <button onClick={() => navigate(`/novel/${novel_id}`)} className="buttonBack">Back</button>
-      </div>
+      </nav>
     </div>
   );
 };

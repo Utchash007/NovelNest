@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import "./App.css";
 import "./styles.css";
 import Header from "./Header_Components/Header";
@@ -19,8 +19,17 @@ const NotFound = lazy(() => import("./Layout/NotFound"));
 const ResetPassword = lazy(() => import("./Layout/ResetPassword"));
 const ProtectedRoute = lazy(() => import("./PrivateRouter"));
 
+function PagePosition() {
+  const { pathname } = useLocation();
+  const navigation = useNavigationType();
+  React.useEffect(() => {
+    if (navigation !== "POP") window.scrollTo(0, 0);
+  }, [pathname, navigation]);
+  return null;
+}
+
 const LoadingFallback = () => (
-  <div className="spinner-box">
+  <div className="spinner-box" role="status" aria-label="Loading">
     <div className="circle-border">
       <div className="circle-core"></div>
     </div>
@@ -34,6 +43,7 @@ const App: React.FC = () => {
 
   return (
     <BrowserRouter>
+      <PagePosition />
       {isAuthenticated ? <Header /> : null}
       <main id="main-content" tabIndex={-1}>
       <Suspense fallback={<LoadingFallback />}>

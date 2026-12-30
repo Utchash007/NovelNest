@@ -10,11 +10,11 @@ export interface NovelGenres {
 
 export function getGenres(novel: NovelGenres): string[] {
   return [
-    novel.action && "#action",
-    novel.adventure && "#adventure",
-    novel.isekai && "#isekai",
-    novel.fantasy && "#fantasy",
-    (novel.slice_of_life || novel.sliceOfLife) && "#slice_of_life",
+    novel.action && "Action",
+    novel.adventure && "Adventure",
+    novel.isekai && "Isekai",
+    novel.fantasy && "Fantasy",
+    (novel.slice_of_life || novel.sliceOfLife) && "Slice of Life",
   ].filter(Boolean) as string[];
 }
 

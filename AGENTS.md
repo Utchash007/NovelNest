@@ -17,7 +17,7 @@ All app code and commands live in `my-app/` — there is no root `package.json`.
 - The real `.env` is at the **repo root**, not in `my-app/`: `vite.config.ts` sets `envDir: '../'` and `loadEnv(mode, '../', '')`. The empty prefix loads *all* root `.env` vars into the Vite config process — keep non-`VITE_` secrets (e.g. tokens for other services) out of that file; only `VITE_*` values reach the client.
 - `VITE_BACKEND_URL` is used **only** as the dev proxy target in `vite.config.ts`. The client's API base URL is `VITE_API_URL` (`src/URLs.js`), defaulting to `""` (same-origin). Template: `my-app/.env.example` (note it omits `VITE_API_URL`).
 - Production/Vercel: `vercel.json` only rewrites everything to `index.html` (required for `BrowserRouter` deep links) — it does **not** proxy `/api`. Deployed builds therefore need `VITE_API_URL` pointing at the backend, or a same-origin proxy in front.
-- Root `.gitignore` is UTF-16LE-encoded and silently ineffective: the root `.env` is **not** ignored (verified with `git check-ignore`). Never `git add -A` blindly — check `git status` and keep `.env` out of commits. (`my-app/.gitignore` is UTF-8 and does cover `my-app/.env`.)
+- Root .gitignore was converted from UTF-16LE to UTF-8; the existing .env pattern now works (verified using git check-ignore .env). Never git add -A blindly; keep environment files, local tooling, and unrelated work out of commits.
 
 ## Auth & API rules (preserve these behaviors)
 

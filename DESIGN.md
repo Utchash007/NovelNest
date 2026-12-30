@@ -1,49 +1,50 @@
 ---
 name: NovelNest
-description: A deep-green reading room for discovering novels by genre and continuing serialized reading.
+description: Garden-inspired editorial reading room with warm paper, moss-green controls and real novel covers.
 colors:
-  paper: "oklch(41% 0.100 154)"
-  paper-2: "oklch(47% 0.105 154)"
-  paper-3: "oklch(34% 0.090 156)"
-  ink: "oklch(99% 0.005 90)"
-  ink-2: "oklch(94% 0.020 120)"
-  muted: "oklch(90% 0.030 150)"
-  rule: "oklch(55% 0.100 154)"
-  accent: "oklch(83% 0.115 56)"
-  accent-2: "oklch(74% 0.150 46)"
-  accent-ink: "oklch(30% 0.070 40)"
-  focus: "oklch(88% 0.14 85)"
-  card: "oklch(97% 0.012 85)"
-  card-ink: "oklch(24% 0.05 160)"
-  error: "oklch(52% 0.19 27)"
-  success: "oklch(50% 0.12 150)"
+  paper: "oklch(97.6% 0.015 90)"
+  paper-2: "oklch(92.6% 0.030 90)"
+  paper-3: "oklch(89% 0.034 90)"
+  ink: "oklch(23% 0.050 152)"
+  ink-2: "oklch(33% 0.048 150)"
+  muted: "oklch(46% 0.034 142)"
+  rule: "oklch(83% 0.024 112)"
+  rule-2: "oklch(56% 0.042 138)"
+  accent: "oklch(46% 0.135 142)"
+  accent-2: "oklch(86% 0.075 128)"
+  accent-ink: "oklch(97% 0.015 95)"
+  focus: "oklch(46% 0.135 142)"
+  feature: "oklch(92.6% 0.039 117)"
+  sheet: "oklch(99% 0.01 90)"
+  hover: "oklch(37% 0.098 145)"
+  error: "oklch(46% 0.17 27)"
+  success: "oklch(43% 0.12 150)"
 typography:
   display:
-    fontFamily: "Gabarito, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.728rem"
-    fontWeight: 800
+    fontFamily: "Vollkorn, ui-serif, Georgia, serif"
+    fontSize: "2.488rem"
+    fontWeight: 600
     lineHeight: 1.05
-    letterSpacing: "-0.025em"
+    letterSpacing: "-0.012em"
   title:
-    fontFamily: "Gabarito, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 800
+    fontFamily: "Vollkorn, ui-serif, Georgia, serif"
+    fontSize: "1.2rem"
+    fontWeight: 600
     lineHeight: 1.2
   body:
-    fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
-    fontWeight: 500
     lineHeight: 1.55
   label:
-    fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
-    fontWeight: 700
-    lineHeight: 1.4
+    fontWeight: 600
 rounded:
-  card: "24px"
-  control: "16px"
+  card: "4px"
+  control: "8px"
   pill: "999px"
 spacing:
+  "3xs": "2px"
   "2xs": "4px"
   xs: "8px"
   sm: "12px"
@@ -52,137 +53,61 @@ spacing:
   xl: "40px"
   "2xl": "64px"
   "3xl": "96px"
+  "4xl": "144px"
 components:
   button-primary:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.accent-ink}"
-    rounded: "{rounded.control}"
-    padding: "12px 40px"
+    rounded: "{rounded.pill}"
+    padding: "8px 24px"
   button-primary-hover:
-    backgroundColor: "{colors.accent-2}"
+    backgroundColor: "{colors.hover}"
   input:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.card-ink}"
-    rounded: "{rounded.control}"
-    padding: "12px 16px"
-  nav-link:
-    backgroundColor: "{colors.paper-3}"
+    backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
-    padding: "12px 24px"
-  nav-link-active:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.accent-ink}"
+    rounded: "{rounded.control}"
   card:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.card-ink}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.card}"
 ---
 
 # Design System: NovelNest
 
-## Overview
+## Creative North Star: The Garden Reading Room
 
-**Creative North Star: "The Green Reading Room"**
+A quiet, editorial web-novel library. Warm ivory paper replaces the old saturated green canvas; deep leafy ink, moss accents, restrained borders, and book-cover photography make discovery and long reading comfortable. The Garden theme now applies throughout the app, including the trending feature (the old Hum slider exception is retired). The implementation in **my-app/src/tokens.css** is authoritative.
 
-NovelNest is drenched in forest green: the page ground is a real-chroma green (`--color-paper`) with warm-white ink, and every screen reads as a market stall for stories — trending covers set large, genre shelves in lighter green tiles, and juicy peach controls that are the only warm accent in the room. Gabarito 800 heads over Manrope 500/700 body make the catalog feel cheerful and direct rather than quiet or bookish. The theme is Squeeze, picked for the playful genre.
+## Color and typography
 
-The system is a light scheme by declaration (`color-scheme: light` in `tokens.css`); the green ground is the committed palette, not a dark-mode surface. One exception is pinned by the product owner: the homepage hero slider keeps its previous Hum look — cream text, chillax display type, yellow accent — scoped under `.slider` using `--hero-*` tokens in `tokens.css`. Everything else uses Squeeze.
+- Warm paper is the page surface, paper-2/3 provide graduated wells and loading states, and near-white sheet is used for fields/dropdowns.
+- Moss accent is reserved for primary actions, selected states, links/focus and ratings; use accent-ink over accent. Hover uses deeper green. Tints are translucent moss and clay; semantic error/success colors always accompany text.
+- Vollkorn at 600 for the editorial hierarchy, novel names and reading prose. The feature headline starts at 2.986rem; display 2.488rem, section 1.728rem and title 1.2rem. Hanken Grotesk for UI, metadata, fields and actions (1rem body, 0.875rem labels). Use system serif/sans fallbacks; never use text embedded in illustration for UI.
+- Hairline separators (1px), 4px cover corners, 8px controls, pill buttons/tags and 16px auth/filter panels. Reserve the panel shadow for floating sheets; avoid heavy card shadows.
 
-**Key Characteristics:**
+## Layout and responsive navigation
 
-- Drenched forest-green canvas with warm-white ink; peach controls with dark-brown ink.
-- One warm-white raised card (`--color-card`) for content that must stay readable: novel detail, chapters, auth, profile, bookmarks.
-- Gabarito 800 display over Manrope 500/700 body; no third face outside the pinned hero.
-- Rounded geometry: 24px tiles/cards, 16px controls, pill chips and menu rows; 2px rules, shadows only on raised surfaces.
-- Real covers and catalog data from the backend; bundled covers only as fallbacks.
+- Center content in a 1280px container with 48px gutters, 24px below 60rem and 16px below 40rem.
+- Shared masthead: logo, Home/Novel List/Advanced Search navigation, search field and profile. Below 55rem move navigation to its own row; compact at 40rem, remove nav icons below 23rem. Keep keyboard focus, native labels, 44px controls and profile access.
+- Trending feature starts the home page. One active slide, text on the left with real cover on the right; the dithered edge is applied using src/Assets/dither.svg. At 760px and below stack the cover above controls and title. Thumbnails select a slide, arrows navigate, manual pause can resume, hover/focus pause autoplay, and reduced motion disables it. Clamp only synopsis, never essential title/action.
+- Genre shelves have 5 columns on wide screens, 4 at 1050px, 3 at 760px, 2 at 540px; Continue Reading uses 3, 2 and then 1 row/card columns. Use real catalog covers and local fallback assets only when imagery fails. Continue Reading links directly to the saved chapter.
+- Catalog views share title, result count, genre tags, loading/empty/error states and grid; preserve search filters and accessible cover/title links.
 
-## Colors
+## Novel and reading views
 
-### Primary
+- Detail uses a cover adjacent to title, metadata and synopsis; on compact widths adapt the grid; bookmark and rating controls sit under a divider. Rating visual has five native radio choices, labelled on the 10-point scale (API receives half that value).
+- Chapter index uses ruled rows with chapter numbers, titles, and actionable links. Reader content is a single 42rem maximum column: Vollkorn 1.25rem, line-height 1.8, compact screen size 1.125rem. Previous, Next, and Back to chapters preserve the reading path; chapter changes open at the top.
+- Keep focus-visible outlines and reduced-motion handling. A formal accessibility conformance target is not yet adopted.
 
-- **Peach** (`--color-accent`, oklch(83% 0.115 56)): primary buttons, active nav, profile button, chosen states; always paired with `--color-accent-ink`.
-- **Peach Deep** (`--color-accent-2`, oklch(74% 0.150 46)): hover/pressed step for peach controls only.
-- **Accent Ink** (`--color-accent-ink`, oklch(30% 0.070 40)): text and icons on peach; never white on peach.
+## Account and profile
 
-### Surfaces and neutrals
+- Landing artwork: public/Assets/reading-hill.png, a dithered anime-inspired seaside reading illustration. Desktop places the pale auth sheet on its right; portrait/narrow screens stack artwork above the form so controls don't cover the image.
+- Brand is NovelNest; the existing logo asset is cropped consistently with Brand.tsx and index.css. Sign-in and reset share the same sheet styling. Labels, pending states, errors and recovery confirmation must remain explicit.
+- Reader/Author is a visible registration choice but not saved by the backend. Profile editing remains disabled with an explanatory note until a supported backend route is available. Do not introduce fake content, pricing, metrics or invented account capability.
 
-- **Paper** (oklch(41% 0.100 154)): page ground and body background.
-- **Paper 2** (oklch(47% 0.105 154)): lighter green tiles, search input fill, menu pills.
-- **Paper 3** (oklch(34% 0.090 156)): deep bands — header, footer-ish nav bar, chapter content, auth toggle panel, sunk wells.
-- **Card** (oklch(97% 0.012 85)): the one warm-white raised surface for novel detail, auth card, profile edit, bookmark rows and filter overlay.
-- **Card Ink** (oklch(24% 0.05 160)): all text and icons on the warm-white card, including links and headings.
-- **Ink** (oklch(99% 0.005 90)): warm-white text on green surfaces.
-- **Ink 2** (oklch(94% 0.020 120)) / **Muted** (oklch(90% 0.030 150)): secondary text on green; `--color-placeholder` is the darker placeholder on light fields.
-- **Rule** (oklch(55% 0.100 154)): 2px borders and dividers on green surfaces; `--rule-hair` only between list rows.
-- **Error / Success**: form errors and recovery confirmations, always paired with text and a live region.
+## Implementation references
 
-### Named Rules
-
-**The Green-Ground Rule.** Never a neutral page. White is only the warm-white card; grey does not exist. Bands are `--color-paper-2` or `--color-paper-3`, never white, grey, or peach.
-
-**The Peach-on-Controls Rule.** Peach stays on controls: primary buttons, active nav, chosen rings, link hover underlines. Never peach body type and never a peach field.
-
-**The Card-Itself Rule.** Any component that sits on `--color-card` must swap its text to `--color-card-ink`; the light `--color-ink`/`--color-muted` tokens are for green grounds only.
-
-**The Pinned Hero Exception.** The `.slider` keeps the previous Hum palette and type (cream paper, navy ink, Chillax display, Geist Mono outlier, yellow accent) via `--hero-*` tokens scoped under `.slider`; do not extend that look to any other screen.
-
-## Typography
-
-**Display:** Gabarito 800 (`--font-display`), `--tracking-display` -0.025em, line-height 1.05, sentence case. **Body:** Manrope 500/700 (`--font-body`); links, labels and row titles at 700. **Pinned hero only:** Chillax 600/500 with Geist Mono outlier.
-
-### Hierarchy
-
-- **Display** (Gabarito 800, 1.728rem, line-height 1.05): page h1 titles.
-- **Section** (Gabarito 800, 1.2rem): h2 headings ("Synopsis", "Chapters", shelf titles).
-- **Title** (Gabarito 800, 1rem): card titles and h3s.
-- **Body** (Manrope 500, 1rem, line-height 1.55): reading text, prose capped near 65ch; labels and controls at Manrope 700 one step smaller (0.875rem).
-
-## Layout
-
-Centered container (max 1440px, 64px gutter stepping to 24px at ≤60rem and 16px at ≤40rem). Homepage rhythm: pinned hero slider, then green-tile genre shelves each holding a 3-column card grid (2 columns ≤900px, 1 column ≤560px). Spacing follows the token scale (2/4/8/12/16/24/40/64/96/144px). Breakpoints: 1200px (slider), 900px (card grid), 640px (auth stack), 560px (card single column), 60rem/40rem gutters.
-
-## Elevation & Depth
-
-Depth comes from green lightness steps: page `paper` (bottom) → tiles `paper-2` → sunk wells `paper-3`. Shadows belong only to the warm-white `--color-card` and raised panels: `--shadow-card: 0 14px 32px -16px oklch(22% 0.05 160 / 0.5)`. Green tiles carry no border and no shadow; rules are 2px `--color-rule`.
-
-## Shapes
-
-24px card and tile radius (`--radius-card`), 16px controls (`--radius-control`), 999px pills (`--radius-pill`) for chips, menu rows and avatars. Auth toggle keeps its asymmetric radius on desktop and squares off on phones. Borders are 2px `--color-rule`; hairline rules only between list rows.
-
-## Components
-
-**Primary buttons** — Peach fill, `--color-accent-ink` text, 16px radius, Manrope 700; hover steps to `--color-accent-2`, active presses 1px; focus uses the 2px `--color-focus` outline. Secondary buttons are 2px ink-outlined with transparent fill.
-
-**Inputs and search** — 2px `--color-rule` border at 16px radius; on the warm-white card, fill is `--color-well` with `--color-card-ink` text and `--color-placeholder` placeholder; on green, fill is `--color-paper-2` with `--color-ink` text. Every input has a real label; mobile inputs are ≥44px at 16px.
-
-**Novel cards** — cover image (328/200 aspect, 24px radius) above a warm-white data panel (`--color-card`, `--color-card-ink`, `--shadow-card`) that rises on hover/focus-within and stays up on touch. Genre label in Manrope 700, Gabarito title; "Read More" is a real link named "Read {title}" with a peach hover underline.
-
-**Trending slider (pinned hero)** — full-bleed active cover with Hum-era scrim, yellow "Trending" label, oversized Chillax title and intro; thumbnails are real buttons with slide names. Autoplay pauses on hover/focus and never runs under reduced motion. Do not restyle outside `.slider`.
-
-**Navigation and profile menu** — deep-green header and nav bar (`--color-paper-3`) with warm-white links in 16px-radius pills; active/hover fills peach with accent ink. Profile button is a real button with `aria-expanded`; menu rows are 2px-rule pills carrying the icon at text size in currentColor.
-
-**Auth screens** — one warm-white card beside a deep-green toggle panel with warm-white text and an outlined ghost button. Under 640px the card stacks with the active form above the mode switch.
-
-**Novel, chapter and profile surfaces** — warm-white `.novel_container` with 24px radius and `--shadow-card`; chapter reading sits on the deep-green band with warm-white ink; profile edit uses the warm-white card with well-filled inputs and peach submit.
-
-**Rating and bookmark** — five native radio stars filled peach when selected; bookmark is a toggle button with `aria-pressed` and a Save label.
-
-## Do's and Don'ts
-
-### Do:
-
-- **Do** keep the page ground green and draw cards and bands from `--color-paper-2` / `--color-paper-3` / `--color-card`.
-- **Do** pair peach with `--color-accent-ink` and use `--color-accent-2` only for hover/pressed.
-- **Do** swap text to `--color-card-ink` inside every warm-white card.
-- **Do** give every interactive element a visible `:focus-visible` state and a real accessible name.
-- **Do** keep card content reachable without hover and use the semantic Error/Success tokens with live regions.
-- **Do** leave the `.slider` hero exactly as pinned; scope any future hero work to `--hero-*`.
-
-### Don't:
-
-- **Don't** introduce a neutral/white page, grey text, or a peach band/type.
-- **Don't** hard-code colours outside `tokens.css`; lift any needed value into the token block.
-- **Don't** use a third font face outside the pinned hero (Gabarito + Manrope only).
-- **Don't** add a dark-mode variant or invert the palette mechanically.
-- **Don't** hide functionality behind hover-only reveals or placeholder-as-label forms.
-- **Don't** substitute stock decoration for real covers; imagery is the backend catalog or a bundled fallback.
+- my-app/src/tokens.css, base.css, index.css: tokens, typography, sizing, focus and motion.
+- my-app/src/App.css and styles.css: masthead, filters, carousel and shelves.
+- my-app/src/template/catalog.css and src/reader.css: catalogs, novel details, reader.
+- my-app/src/LoginSignup/loginstyle.css: landing, auth, profile and 404.

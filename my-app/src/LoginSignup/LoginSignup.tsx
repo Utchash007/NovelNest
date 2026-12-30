@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./loginstyle.css";
+import Brand from "../Brand";
 import { useAuth } from "../AuthContext";
 import { account } from "../appwrite";
 
@@ -15,6 +16,7 @@ const LoginSignup: React.FC = () => {
   const [showForgot, setShowForgot] = useState(false);
   const [forgotEmail, setForgotEmail] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [forgotLoading, setForgotLoading] = useState(false);
 
   const navigate = useNavigate();
@@ -35,7 +37,9 @@ const LoginSignup: React.FC = () => {
       setErrorMsg("Please fill in all fields.");
       return;
     }
+    setSubmitting(true);
     const success = await login(loginEmail, loginPassword);
+    setSubmitting(false);
     if (success) {
       navigate("/");
     } else {
@@ -75,7 +79,9 @@ const LoginSignup: React.FC = () => {
       setErrorMsg("Please fill in all fields.");
       return;
     }
+    setSubmitting(true);
     const success = await register(signupEmail, signupPassword, signupName);
+    setSubmitting(false);
     if (success) {
       navigate("/");
     } else {
@@ -88,12 +94,11 @@ const LoginSignup: React.FC = () => {
   const SignUpHeading = (isActive ? "h1" : "h2") as "h1" | "h2";
 
   return (
-    <div>
-      <div className="loginWrap">
-        <div className="img">
-          <img src="/Assets/logo.png" width="150" height="80" alt="NovelNest logo" />
-        </div>
-        <div className={`container ${isActive ? "active" : ""}`} id="container">
+    <div className="loginWrap">
+      <img className="hill" src="/Assets/reading-hill.png" fetchPriority="high" alt="A reader and a sleeping cat above a seaside village" />
+      <div className="auth-layout">
+        <div className={`auth-sheet ${isActive ? "active" : ""}`} id="container">
+          <Brand light />
           <div className="form-container sign-up" inert={!isActive}>
             <form onSubmit={handleRegisterSubmit}>
               <SignUpHeading>Create Account</SignUpHeading>
@@ -102,45 +107,48 @@ const LoginSignup: React.FC = () => {
                   {errorMsg}
                 </p>
               )}
-              <label className="visually-hidden" htmlFor="signup-name">
+              <label htmlFor="signup-name">
                 Name
               </label>
               <input
                 id="signup-name"
                 type="text"
-                placeholder="Name"
+                placeholder="Your name"
                 autoComplete="name"
                 value={signupName}
                 onChange={(e) => setSignupName(e.target.value)}
               />
-              <label className="visually-hidden" htmlFor="signup-email">
+              <label htmlFor="signup-email">
                 Email
               </label>
               <input
                 id="signup-email"
                 type="email"
-                placeholder="Email"
+                placeholder="you@example.com"
                 autoComplete="email"
                 value={signupEmail}
                 onChange={(e) => setSignupEmail(e.target.value)}
               />
-              <label className="visually-hidden" htmlFor="signup-password">
+              <label htmlFor="signup-password">
                 Password
               </label>
               <input
                 id="signup-password"
                 type="password"
-                placeholder="Password"
+                placeholder="Choose a password"
                 autoComplete="new-password"
                 value={signupPassword}
                 onChange={(e) => setSignupPassword(e.target.value)}
               />
-              <label htmlFor="signup-role">Sign Up as:</label>
-              <select id="signup-role">
+              <label htmlFor="signup-role">Sign up as</label>
+              <select id="signup-role" aria-describedby="role-note">
                 <option value="reader">Reader</option>
                 <option value="author">Author</option>
               </select>
-              <button type="submit">Sign Up</button>
+              <p className="role-note" id="role-note">This demo doesn’t save your role.</p>
+              <button className="button" type="submit" disabled={submitting}>
+                {submitting ? "Creating account…" : "Sign Up"}
+              </button>
             </form>
           </div>
 
@@ -158,19 +166,19 @@ const LoginSignup: React.FC = () => {
                     {successMsg}
                   </p>
                 )}
-                <label className="visually-hidden" htmlFor="forgot-email">
+                <label htmlFor="forgot-email">
                   Email
                 </label>
                 <input
                   id="forgot-email"
                   type="email"
-                  placeholder="Enter your Email"
+                  placeholder="you@example.com"
                   autoComplete="email"
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
                   disabled={forgotLoading}
                 />
-                <button type="submit" disabled={forgotLoading}>
+                <button className="button" type="submit" disabled={forgotLoading}>
                   {forgotLoading ? "Sending..." : "Send Reset Link"}
                 </button>
                 <button
@@ -188,37 +196,39 @@ const LoginSignup: React.FC = () => {
               </form>
             ) : (
               <form onSubmit={handleLoginSubmit}>
-                <SignInHeading>Sign In</SignInHeading>
+                <SignInHeading>Welcome back</SignInHeading>
+                <p className="auth-note">Sign in to continue reading.</p>
                 {errorMsg && !isActive && (
                   <p className="form-error" role="alert">
                     {errorMsg}
                   </p>
                 )}
-                <label className="visually-hidden" htmlFor="login-email">
+                <label htmlFor="login-email">
                   Email
                 </label>
                 <input
                   id="login-email"
                   type="email"
-                  placeholder="Email"
+                  placeholder="you@example.com"
                   autoComplete="email"
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                 />
-                <label className="visually-hidden" htmlFor="login-password">
+                <label htmlFor="login-password">
                   Password
                 </label>
                 <input
                   id="login-password"
                   type="password"
-                  placeholder="Password"
+                  placeholder="Your password"
                   autoComplete="current-password"
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                 />
                 <button
                   type="button"
-                  className="text-action"
+                  className="text-action forgot-link"
+                  disabled={submitting}
                   onClick={(e) => {
                     e.preventDefault();
                     setShowForgot(true);
@@ -226,20 +236,22 @@ const LoginSignup: React.FC = () => {
                     setSuccessMsg("");
                   }}
                 >
-                  Forget Your Password?
+                  Forgot your password?
                 </button>
-                <button type="submit">Sign In</button>
+                <button className="button" type="submit" disabled={submitting}>
+                  {submitting ? "Signing in…" : "Sign In"}
+                </button>
               </form>
             )}
           </div>
 
-          <div className="toggle-container">
+          <div className="toggle-container" hidden={showForgot}>
             <div className="toggle">
               <div className="toggle-panel toggle-left" inert={!isActive}>
-                <h2>Welcome Back!</h2>
-                <p>Enter your personal details to use all of site features</p>
+                <p>Already have an account?</p>
                 <button
-                  className="hidden"
+                  className="text-action"
+                  disabled={submitting}
                   onClick={() => {
                     setIsActive(false);
                     setErrorMsg("");
@@ -250,10 +262,10 @@ const LoginSignup: React.FC = () => {
                 </button>
               </div>
               <div className="toggle-panel toggle-right" inert={isActive}>
-                <h2>Don’t have an account?</h2>
-                <p>Register with your personal details to read novels</p>
+                <p>Don’t have an account?</p>
                 <button
-                  className="hidden"
+                  className="text-action"
+                  disabled={submitting}
                   onClick={() => {
                     setIsActive(true);
                     setErrorMsg("");

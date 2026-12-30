@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Brand from "../Brand";
 import { account } from "../appwrite";
 
 const ResetPassword: React.FC = () => {
@@ -44,7 +45,6 @@ const ResetPassword: React.FC = () => {
     setLoading(true);
     try {
       await account.updateRecovery({ userId, secret, password });
-      setSuccessMsg("Password has been reset successfully.");
       setSuccessMsg("Password reset successfully! Redirecting to login...");
       setTimeout(() => {
         navigate("/login");
@@ -58,69 +58,56 @@ const ResetPassword: React.FC = () => {
 
   return (
     <div className="loginWrap">
-      <div className="container" style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <div className="form-container" style={{ width: "100%", padding: "40px" }}>
+      <img className="hill" src="/Assets/reading-hill.png" alt="" fetchPriority="high" />
+      <div className="auth-layout">
+        <div className="auth-sheet">
+          <Brand light />
           {successMsg ? (
-            <div style={{ textAlign: "center" }}>
-              <h1 style={{ color: "var(--color-success)", marginBottom: "20px" }}>Success</h1>
-              <p style={{ fontSize: "16px", marginBottom: "30px", color: "var(--color-card-ink)" }}>{successMsg}</p>
-              <button 
-                onClick={() => navigate("/login")} 
-                style={{ 
-                  padding: "12px 24px", 
-                  backgroundColor: "var(--color-success)", 
-                  color: "var(--color-card)", 
-                  border: "none", 
-                  borderRadius: "var(--radius-control)", 
-                  cursor: "pointer",
-                  fontSize: "16px",
-                  fontWeight: "bold"
-                }}
-              >
-                Go to Login
-              </button>
+            <div role="status">
+              <h1>Success</h1>
+              <p className="form-success">{successMsg}</p>
+              <button className="button" onClick={() => navigate("/login")}>Go to Login</button>
             </div>
           ) : (
             <form onSubmit={handleResetSubmit}>
               <h1>Reset Password</h1>
-              <p style={{ color: "var(--color-card-ink)", fontSize: "14px", marginBottom: "20px" }}>
-                Enter your new secure password below.
+              <p className="auth-note">
+                Use at least 8 characters.
               </p>
-              {errorMsg && <p role="alert" style={{ color: "var(--color-error)", fontSize: "14px", marginBottom: "15px" }}>{errorMsg}</p>}
-              
-              <input
+              {errorMsg && <p className="form-error" role="alert">{errorMsg}</p>}
+
+              <label htmlFor="new-password">New password</label>
+              <input id="new-password" autoComplete="new-password"
                 type={showPassword ? "text" : "password"}
                 placeholder="New Password"
                 aria-label="New password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={loading}
-                style={{ width: "100%", padding: "10px", margin: "8px 0" }}
               />
-              <input
+              <label htmlFor="confirm-password">Confirm new password</label>
+              <input id="confirm-password" autoComplete="new-password"
                 type={showPassword ? "text" : "password"}
                 placeholder="Confirm New Password"
                 aria-label="Confirm new password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 disabled={loading}
-                style={{ width: "100%", padding: "10px", margin: "8px 0" }}
               />
 
-              <div style={{ display: "flex", alignItems: "center", margin: "10px 0", cursor: "pointer" }}>
+              <div className="show-password">
                 <input
                   type="checkbox"
                   id="show-password-checkbox"
                   checked={showPassword}
                   onChange={() => setShowPassword(!showPassword)}
-                  style={{ marginRight: "8px", width: "auto" }}
                 />
-                <label htmlFor="show-password-checkbox" style={{ fontSize: "14px", userSelect: "none", cursor: "pointer", color: "var(--color-card-ink)" }}>
+                <label htmlFor="show-password-checkbox">
                   Show Password
                 </label>
               </div>
-              
-              <button type="submit" disabled={loading} style={{ marginTop: "20px", width: "100%" }}>
+
+              <button className="button" type="submit" disabled={loading}>
                 {loading ? "Resetting..." : "Update Password"}
               </button>
             </form>

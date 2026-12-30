@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 interface CptIntroProps {
   chapter_title: string;
@@ -6,16 +7,11 @@ interface CptIntroProps {
   novelName?: string;
 }
 
-const CptIntro: React.FC<CptIntroProps> = ({ chapter_title, novelName }) => {
+const CptIntro: React.FC<CptIntroProps> = ({ chapter_title, novel_id, novelName }) => {
   return (
-    <div>
-      <div className="titles">
-        <h1 itemProp="headline">
-          <a className="booktitle">{novelName}</a>
-          <br /><br />
-          <span className="chapter-title">{chapter_title}</span>
-        </h1>
-      </div>
+    <div className="reader-heading">
+      <h1 itemProp="headline">{chapter_title}</h1>
+      {novelName && <Link className="booktitle" to={`/novel/${novel_id}`}>{novelName}</Link>}
     </div>
   );
 };

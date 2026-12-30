@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 4" preserveAspectRatio="none" shape-rendering="crispEdges">
+  <!-- Each four-pixel strip adds one threshold of a 4x4 Bayer matrix. -->
+  <defs>
+    <path id="tone1" d="M0 0h1v1H0z"/>
+    <g id="tone2"><use href="#tone1"/><path d="M2 2h1v1h-1z"/></g>
+    <g id="tone3"><use href="#tone2"/><path d="M0 2h1v1h-1z"/></g>
+    <g id="tone4"><use href="#tone3"/><path d="M2 0h1v1h-1z"/></g>
+    <g id="tone5"><use href="#tone4"/><path d="M1 1h1v1h-1z"/></g>
+    <g id="tone6"><use href="#tone5"/><path d="M3 3h1v1h-1z"/></g>
+    <g id="tone7"><use href="#tone6"/><path d="M1 3h1v1h-1z"/></g>
+    <g id="tone8"><use href="#tone7"/><path d="M3 1h1v1h-1z"/></g>
+    <g id="tone9"><use href="#tone8"/><path d="M3 0h1v1h-1z"/></g>
+    <g id="tone10"><use href="#tone9"/><path d="M1 2h1v1h-1z"/></g>
+    <g id="tone11"><use href="#tone10"/><path d="M3 2h1v1h-1z"/></g>
+    <g id="tone12"><use href="#tone11"/><path d="M1 0h1v1h-1z"/></g>
+    <g id="tone13"><use href="#tone12"/><path d="M2 1h1v1h-1z"/></g>
+    <g id="tone14"><use href="#tone13"/><path d="M0 3h1v1h-1z"/></g>
+    <g id="tone15"><use href="#tone14"/><path d="M2 3h1v1h-1z"/></g>
+  </defs>
+  <use href="#tone1" x="20"/>
+  <use href="#tone2" x="24"/>
+  <use href="#tone3" x="28"/>
+  <use href="#tone4" x="32"/>
+  <use href="#tone5" x="36"/>
+  <use href="#tone6" x="40"/>
+  <use href="#tone7" x="44"/>
+  <use href="#tone8" x="48"/>
+  <use href="#tone9" x="52"/>
+  <use href="#tone10" x="56"/>
+  <use href="#tone11" x="60"/>
+  <use href="#tone12" x="64"/>
+  <use href="#tone13" x="68"/>
+  <use href="#tone14" x="72"/>
+  <use href="#tone15" x="76"/>
+  <rect x="80" width="140" height="4"/>
+</svg>

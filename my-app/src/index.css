@@ -1,36 +1,71 @@
-/* Hallmark · shape: app screen · genre: playful · theme: Squeeze (deal 1/3, seed signed-in-readers-discovering-continuing-f113·665a506d·2026-12-28·r0) · redesign: full
- * nav: kept shell (deep-green header bar + profile dropdown) · signature: the novel slider with real covers, pinned by user exception · states: loading, empty, error, full
- * axes: mid/geometric-sans/warm · posture: drenched · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V5 · weakest: R, drenched green could overwhelm long reading; novel and chapter text sit on the warm-white card and deep band instead */
-/* Hallmark · waive 37 · hero fonts live only in --hero-* tokens scoped under .slider · the hero stays pinned per the user exception */
-/* Hallmark · dismissed 28a · first card image is lazy below the pinned hero; the hero cover itself carries fetchpriority high */
-/* Hallmark · dismissed 70 · recovery success prints only after account.createRecovery resolves, a real request */
-/* Hallmark · finish-review: in-thread · settled gate 33 and the F3/F5/40/28a findings; live login, reset and 404 checked, authenticated screens verified statically (no local backend) · gap: render tier not run (no puppeteer-core) */
+/* Hallmark · shape: app screen · genre: editorial · theme: Garden (deal 1/3, seed signed-in-readers-discover-illustrated-9651·665a506d·2026-12-29·r0) · redesign: full
+ * nav: horizontal library masthead · signature: the dithered reading hill and the illustrated trending shelf · states: loading, empty, error, full
+ * axes: light/roman-serif/chromatic-green · posture: committed · imagery: catalog and original dithered landscape · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: R, reserved the detailed hillside for account access to give the covers room in the library */
+/* Hallmark · reworded "Sign In" to "Welcome back" · the active form takes the single heading and retains Sign In as its action */
+/* Hallmark · reworded "Welcome Back!" to "Already have an account?" · the registration switch is now a prompt rather than a competing heading */
+/* Hallmark · dropped "Don’t have an account?" · keep the prompt as body text next to the Sign Up control */
+/* Hallmark · dismissed 70 · Recovery email confirmation only appears when Appwrite accepts createRecovery. */
 @import url("./tokens.css");
 @import url("./base.css");
 
-body {
-  margin: 0;
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+button, input, select { color: inherit; }
+button, select, input[type="checkbox"], input[type="radio"] { cursor: pointer; }
+button { padding: 0; background: none; border: none; font-weight: 600; }
+button:disabled, input:disabled, select:disabled, [aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+button:active:not(:disabled), .button:active { transform: translateY(1px); }
+ul { list-style: none; padding: 0; margin: 0; }
+a { text-decoration-color: var(--color-rule-2); }
+input, select { accent-color: var(--color-accent); }
+input:not([type="checkbox"], [type="radio"], [type="submit"]), select {
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-control);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-sheet);
 }
-
-code {
-  font-family: var(--font-outlier);
+input::placeholder { color: var(--color-muted); opacity: 1; }
+input:focus-visible, select:focus-visible { outline-offset: 1px; }
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-lg);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform var(--dur-micro) var(--ease-out);
 }
-
-button:disabled,
-input:disabled,
-select:disabled,
-textarea:disabled,
-[aria-disabled="true"] {
-  opacity: 0.55;
-  cursor: not-allowed;
+.button.secondary {
+  background: transparent;
+  border-color: var(--color-rule-2);
+  color: var(--color-ink);
 }
-
-input:disabled,
-select:disabled,
-textarea:disabled {
-  background-color: color-mix(in oklab, var(--color-card-ink) 10%, transparent);
+@media (hover: hover) {
+  a:hover, .text-action:hover { text-decoration-color: currentColor; }
+  .button:hover:not(:disabled) { background: var(--color-hover); }
+  .button.secondary:hover:not(:disabled) { background: var(--tint-moss); }
+  input:hover:not(:disabled), select:hover:not(:disabled) { border-color: var(--color-muted); }
 }
+.brand { display: inline-flex; gap: var(--space-xs); align-items: center; font: 600 1.728rem/1 var(--font-display); letter-spacing: -.04em; }
+.brand-symbol { width: 48px; height: 36px; overflow: clip; display: block; }
+.brand-symbol img {
+  width: 80px;
+  max-width: none;
+  transform: translate(-16px, -7px);
+  filter: brightness(.18) sepia(1) hue-rotate(86deg);
+}
+.auth-symbol img { width: 88px; transform: translate(-20px, -3px); }
+.skip-link { position: absolute; z-index: var(--z-toast); padding: var(--space-sm); background: var(--color-sheet); transform: translateY(-150%); }
+.skip-link:focus-visible { transform: none; }
+.spinner-box { min-height: 50svh; display: grid; place-items: center; }
+.circle-border { width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--color-rule); border-top-color: var(--color-accent); animation: loading 800ms linear infinite; }
+@keyframes loading { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .circle-border { animation: none; } }

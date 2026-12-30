@@ -32,7 +32,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (!user || typeof user !== "object") {
           clearStoredAuth();
           setIsAuthenticated(false);
-          return;
+          return false;
         }
         const resolvedUserId = user.id || user.user_id || user.userId;
         const resolvedName = user.displayName || user.name || user.email || "User";
@@ -41,6 +41,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           resolvedName
         );
         setIsAuthenticated(true);
+        return true;
       } else {
         clearStoredAuth();
         setIsAuthenticated(false);
@@ -49,6 +50,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       clearStoredAuth();
       setIsAuthenticated(false);
     }
+    return false;
   };
 
   useEffect(() => {
@@ -68,38 +70,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const login = useCallback(async (email: string, password: string) => {
     try {
-      setIsLoading(true);
       // Clear any stale Appwrite session before creating a new one
       // This prevents "user_session_already_exists" (Appwrite 401)
       try { await account.deleteSession("current"); } catch { /* no existing session — safe to ignore */ }
       await account.createEmailPasswordSession(email, password);
-      await fetchProfile();
-      return true;
+      return await fetchProfile();
     } catch (error) {
       console.error("Login failed:", error);
       return false;
-    } finally {
-      setIsLoading(false);
     }
   }, []);
 
   const register = useCallback(async (email: string, password: string, name: string) => {
     try {
-      setIsLoading(true);
       const response = await api.post("/api/auth/register", { email, password, name });
       if (response.status === 201 || response.status === 200) {
         // Clear any stale Appwrite session before creating a new one
         try { await account.deleteSession("current"); } catch { /* ignore */ }
         await account.createEmailPasswordSession(email, password);
-        await fetchProfile();
-        return true;
+        return await fetchProfile();
       }
       return false;
     } catch (error) {
       console.error("Registration failed:", error);
       return false;
-    } finally {
-      setIsLoading(false);
     }
   }, []);
 

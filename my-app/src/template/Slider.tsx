@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import Icon from "../Icon";
 import api from "../api";
 import { handleImgError, unwrapList } from "../utils";
 
@@ -16,7 +18,11 @@ interface Novel {
 const Slider: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [topnovels, setTopNovels] = useState<Novel[]>([]);
-  const [isPaused, setIsPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [stopped, setStopped] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const isPaused = hovered || focused || stopped;
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(
     () =>
       typeof window !== "undefined" &&
@@ -27,7 +33,8 @@ const Slider: React.FC = () => {
     api
       .get("/api/novels/top")
       .then((res) => setTopNovels(unwrapList(res)))
-      .catch(() => {});
+      .catch(() => setTopNovels([]))
+      .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
@@ -44,15 +51,24 @@ const Slider: React.FC = () => {
     setActiveIndex((prev) => (prev - 1 + topnovels.length) % topnovels.length);
 
   useEffect(() => {
-    if (topnovels.length === 0 || isPaused || prefersReducedMotion) return;
+    if (topnovels.length < 2 || isPaused || prefersReducedMotion) return;
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % topnovels.length);
-    }, 5000);
+    }, 8500);
     return () => clearInterval(interval);
   }, [topnovels.length, isPaused, prefersReducedMotion]);
 
-  const pause = () => setIsPaused(true);
-  const resume = () => setIsPaused(false);
+  const pause = (event: React.SyntheticEvent) => {
+    if (event.type === "focus") setFocused(true);
+    else setHovered(true);
+  };
+  const resume = (event: React.FocusEvent | React.MouseEvent) => {
+    if (event.type === "mouseleave") setHovered(false);
+    else if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
+  };
+
+  if (loading) return <div className="feature-placeholder" role="status" aria-label="Loading trending novels" />;
+  if (!topnovels.length) return null;
 
   // Mount only the active slide and its neighbours; thumbnails stay the full list.
   const visibleIndexes = new Set<number>();
@@ -84,6 +100,8 @@ const Slider: React.FC = () => {
             <div
               key={id}
               className={`item ${isActive ? "active" : ""}`}
+              hidden={!isActive}
+              inert={!isActive}
               aria-hidden={!isActive}
               aria-roledescription="slide"
               aria-label={title ? `${index + 1} of ${topnovels.length}: ${title}` : undefined}
@@ -98,50 +116,35 @@ const Slider: React.FC = () => {
                 decoding="async"
               />
               <div className="content">
-                <p>Trending</p>
                 <h2>{title}</h2>
                 <p>{novel.intro}</p>
+                <Link className="button" to={`/novel/${id}`} aria-label={`Read ${title}`}>
+                  <Icon name="book" size={18} />Read More
+                </Link>
               </div>
             </div>
           );
         })}
       </div>
 
-      <div className="arrows">
-        <button type="button" onClick={handlePrev} aria-label="Previous slide">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-        </button>
-        <button type="button" onClick={handleNext} aria-label="Next slide">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-        </button>
+      <div className="slider-controls">
+        <div className="trend-title"><Icon name="trend" />Trending</div>
+        <div className="arrows">
+          <button className="round" type="button" onClick={handlePrev} aria-label="Previous slide">
+            <Icon name="prev" />
+          </button>
+          <span className="num">{activeIndex + 1} / {topnovels.length}</span>
+          <button className="round" type="button" onClick={handleNext} aria-label="Next slide">
+            <Icon name="next" />
+          </button>
+          {!prefersReducedMotion && (
+            <button className="round" type="button" onClick={() => setStopped(!stopped)}
+              aria-label={stopped ? "Resume slideshow" : "Pause slideshow"}>
+              <Icon name={stopped ? "play" : "pause"} size={18} />
+            </button>
+          )}
+        </div>
       </div>
-
       <div className="thumbnail">
         {topnovels.map((novel, index) => {
           const id = novel.novel_id || novel.novelId;

@@ -1,45 +1,95 @@
-/**************Loading_Screener************/
-.spinner-box {
+/* Hallmark · shape: app screen · genre: editorial · theme: Garden · redesign: full */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: H, group catalog links before search and keep profile separate. */
+.masthead { border-bottom: 1px solid var(--color-rule); }
+.masthead-inner, .navbar ul, .navbar button, .navbar a, .profile-dropdown-btn,
+.profile-dropdown-btn > span, .profile-dropdown-list a, .filter-heading {
+  display: flex;
+  align-items: center;
+}
+.masthead-inner { gap: var(--gap-columns); min-height: 80px; }
+.logo { display: flex; text-decoration: none; align-items: center; min-height: 44px; }
+.navbar ul { gap: var(--space-lg); }
+.navbar a, .navbar button {
+  gap: var(--space-xs);
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.navbar .active, .navbar :is(a,button):hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 6px; }
+.search-bar { flex: 1; margin-left: auto; position: relative; max-width: 340px; }
+.search-bar #searchInput { border-radius: var(--radius-pill); border-color: var(--color-rule-2); padding-inline: 20px 48px; min-height: 44px; background: var(--color-sheet); }
+#searchButton { position: absolute; inset: 0 0 0 auto; }
+.round, #searchButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+}
+.profile-dropdown { position: relative; }
+.profile-dropdown-btn { gap: var(--space-sm); min-height: 44px; }
+.profile-dropdown-btn > span { gap: var(--space-xs); }
+.profile-img { width: 38px; height: 38px; justify-content: center; background: var(--color-ink-2); color: var(--color-sheet); border-radius: 50%; }
+.profile-name { max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile-dropdown-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: var(--z-dropdown);
+  background: var(--color-sheet);
+  box-shadow: var(--panel-shadow);
+  width: 204px;
+  padding: var(--space-xs);
+  border-radius: var(--radius-control);
+}
+.profile-dropdown-list:not(.active), .overlay:not(.active) { display: none; }
+.profile-dropdown-list a { min-height: 46px; padding-inline: var(--space-sm); gap: var(--space-sm); text-decoration: none; border-radius: var(--radius-card); }
+.profile-dropdown-list li:last-child { border-top: 1px solid var(--color-rule); }
+.lock-scroll { overflow-y: hidden; }
+.overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100dvh;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--color-shade);
   display: flex;
-  justify-content: center;
-  align-items: center;
-  background: color-mix(in oklab, var(--color-paper-3) 88%, transparent); /* Deep-green overlay */
-  z-index: 99999;
+  padding: var(--space-md);
+  overflow-y: auto;
 }
-
-/* SPINNING CIRCLE */
-.circle-border {
-  width: 80px;
-  height: 80px;
-  padding: var(--space-2xs);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 50%;
-  background: var(--color-accent);
-  animation: spin 1s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
-  box-shadow: 0 0 20px color-mix(in oklab, var(--color-accent) 55%, transparent);
+.filter-sheet { width: min(100%, 446px); margin: auto; background: var(--color-paper); border-radius: 16px; padding: var(--space-lg); }
+.filter-heading { justify-content: space-between; gap: var(--space-md); }
+.overlayForm fieldset { margin: 20px 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.overlayForm legend, .checkmark_textfield span { display: block; padding: 0 0 var(--space-xs); font-weight: 600; }
+.checkmark_container { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); border: 1px solid var(--color-rule-2); cursor: pointer; min-height: 44px; }
+.checkmark_container input { width: 16px; height: 16px; margin: 0; }
+.checkmark_container:has(:checked) { background: var(--tint-moss); border-color: var(--color-accent); }
+.ovrButton { margin-top: var(--space-lg); width: 100%; }
+@media (hover:hover) {
+  .profile-dropdown-list a:hover, .checkmark_container:hover, .round:hover, #searchButton:hover { background: var(--tint-moss); }
+  .profile-dropdown-btn:hover .profile-img { background: var(--color-accent); }
 }
-
-.circle-core {
-  width: 100%;
-  height: 100%;
-  background-color: var(--color-paper);
-  border-radius: 50%;
+@media (max-width: 68rem) {
+  .masthead-inner, .navbar ul { gap: 20px; }
+  .profile-name { display: none; }
 }
-
-/* KEYFRAMES */
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+@media (max-width: 55rem) {
+  .masthead-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-2xs) 20px; padding-block: var(--space-sm) var(--space-2xs); }
+  .navigation { grid-row: 2; grid-column: 1 / -1; }
+  .navbar ul { gap: 28px; }
+  .search-bar { width: 100%; }
 }
-
+@media (max-width: 40rem) {
+  .masthead-inner { gap: var(--space-xs) var(--space-sm); }
+  .masthead .brand { font-size: var(--text-xl); gap: var(--space-2xs); }
+  .masthead .brand-symbol { display: none; }
+  .search-bar #searchInput { padding-inline: var(--space-sm) var(--space-xl); }
+  .profile-dropdown-btn { gap: 0; min-width: 44px; justify-content: flex-end; }
+  .profile-dropdown-btn > span:last-child { display: none; }
+  .navbar ul { gap: var(--space-sm); justify-content: space-between; max-width: 390px; font-size: var(--text-sm); }
+  .navbar button { font-size: inherit; gap: var(--space-2xs); }
+}
+@media (max-width: 23rem) {
+  .masthead-inner { gap: var(--space-2xs); }
+  .navbar svg { display: none; }
+  .navbar ul { gap: var(--space-xs); }
+}

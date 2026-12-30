@@ -1,73 +1,39 @@
 import React, { useEffect, useState } from "react";
 import api from "../api";
-import { useParams, useNavigate } from "react-router-dom";
-import Card from "../template/card";
-import { getGenres, unwrapList } from "../utils";
-
-interface Novel {
-  novel_id?: string;
-  novelId?: string;
-  novel_name?: string;
-  novelName?: string;
-  novel_img_link?: string;
-  novelImgLink?: string;
-  imageLink?: string;
-  intro: string;
-  action?: boolean;
-  adventure?: boolean;
-  isekai?: boolean;
-  fantasy?: boolean;
-  slice_of_life?: boolean;
-  sliceOfLife?: boolean;
-}
+import { useParams } from "react-router-dom";
+import Catalog, { type CatalogState } from "../template/Catalog";
+import { unwrapList } from "../utils";
 
 const SearchResultLayout: React.FC = () => {
-  const navigate = useNavigate();
-  const [searchNovels, setSearchNovels] = useState<Novel[]>([]);
+  const [searchNovels, setSearchNovels] = useState<CatalogState>("loading");
   const { searchQuery } = useParams<{ searchQuery: string }>();
 
   useEffect(() => {
-    const url =
-      !searchQuery || searchQuery.trim() === ""
-        ? "/api/novels"
-        : `/api/novels/search?novel_name=${searchQuery}`;
+    let current = true;
+    setSearchNovels("loading");
+    const url = searchQuery?.trim()
+      ? `/api/novels/search?novel_name=${encodeURIComponent(searchQuery)}`
+      : "/api/novels";
 
     api
       .get(url)
-      .then((res) => setSearchNovels(unwrapList(res)))
-      .catch(() => {});
+      .then((res) => {
+        if (current) setSearchNovels(unwrapList(res));
+      })
+      .catch((error) => {
+        // No matching titles is an expected 404 for the prefix search endpoint.
+        if (current) setSearchNovels(error.response?.status === 404 ? [] : "error");
+      });
+    return () => { current = false; };
   }, [searchQuery]);
 
   return (
-    <div>
-      <div className="searchresult">
-        <div className="field">
-          <div className="heading">
-            <h1>Search Results for <span>{searchQuery}</span></h1>
-          </div>
-          <div className="container">
-            <div className="card__container">
-              {searchNovels.map((novel) => {
-                const id = novel.novel_id || novel.novelId;
-                return (
-                  <Card
-                    key={id}
-                    id={id!}
-                    image={(novel.imageLink || novel.novelImgLink || novel.novel_img_link)!}
-                    title={(novel.novel_name || novel.novelName)!}
-                    description={novel.intro}
-                    genres={getGenres(novel)}
-                  />
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="navbutton">
-        <button onClick={() => navigate("/")} className="buttonBack">Back</button>
-      </div>
-    </div>
+    <Catalog
+      title="Search Results"
+      query={searchQuery}
+      results={searchNovels}
+      emptyText="No titles matched. Try the first few letters of the novel’s title."
+    />
   );
 };
 
